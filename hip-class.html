@@ -4,22 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>肌動學互動課堂｜第 1 課：徹底搞懂髖關節（為什麼最近髖卡卡的？）</title>
-  <meta name="theme-color" content="#0b1120" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       --background: #0b1120;
-      --card: #111827;
       --foreground: #f3f4f6;
-      --muted-foreground: #9ca3af;
-      --border: #263145;
+      --card: #111827;
+      --border: #1f2937;
       --primary: #3b82f6;
       --primary-foreground: #ffffff;
-      --success: #22c55e;
-      --warning: #f59e0b;
+      --muted-foreground: #9ca3af;
+      --success: #10b981;
       --error: #ef4444;
-      --link: #60a5fa;
     }
     .slide-enter { animation: slideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes slideIn {
@@ -85,8 +81,6 @@
       <div id="chapterNav" class="flex flex-wrap gap-1.5 text-[11px]"></div>
     </header>
 
-
-    <!-- Embedded MP4 Video + MP3 Podcast Player -->
     <details class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 text-xs">
       <summary class="cursor-pointer font-bold text-[var(--primary)] flex items-center justify-between gap-2 select-none">
         <span>🎬 展開本課影音：3 分 53 秒繁中老師講解影片（MP4）＋ 隨身聽音檔（MP3）</span>
@@ -233,70 +227,75 @@
     function svgMuscleGroupView(k) {
       const views = {
         front: {
-          viewLabel: '前側視角（Anterior View）',
+          viewLabel: '前側視角（Anterior View）｜箭頭＝抬腿方向',
           svg: `<rect width="300" height="230" rx="12" fill="#0b1220"/>
-            <!-- Lumbar + Pelvis + Femur -->
+            <defs><marker id="arrC" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#fbbf24"/></marker></defs>
             <rect x="138" y="20" width="24" height="62" rx="6" fill="#475569"/>
             <path d="M96,74 Q150,58 204,74 L190,124 Q150,136 110,124 Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
             <path d="M114,122 L106,214 M186,122 L194,214" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/>
-            <!-- Iliopsoas glowing cyan -->
             <path d="M140,36 Q128,84 118,136" stroke="#38bdf8" stroke-width="14" stroke-linecap="round" fill="none"/>
             <path d="M160,36 Q172,84 182,136" stroke="#38bdf8" stroke-width="14" stroke-linecap="round" fill="none"/>
-            <text x="150" y="18" text-anchor="middle" fill="#94a3b8" font-size="11">腰椎 L1–L5</text>
-            <text x="58" y="96" fill="#38bdf8" font-size="12" font-weight="700">髂腰肌</text>
-            <text x="48" y="112" fill="#7dd3fc" font-size="10">(斜穿骨盆前側)</text>`
+            <path d="M222,196 L222,136" stroke="#fbbf24" stroke-width="3.5" marker-end="url(#arrC)"/>
+            <text x="150" y="16" text-anchor="middle" fill="#94a3b8" font-size="11">腰椎 T12–L5</text>
+            <text x="54" y="94" fill="#38bdf8" font-size="12" font-weight="700">髂腰肌</text>
+            <text x="42" y="110" fill="#7dd3fc" font-size="10">(斜穿骨盆前側)</text>
+            <text x="234" y="168" fill="#fbbf24" font-size="11" font-weight="700">抬腿</text>`
         },
         back: {
-          viewLabel: '後側視角（Posterior View）',
+          viewLabel: '後側視角（Posterior View）｜箭頭＝後蹬伸髖',
           svg: `<rect width="300" height="230" rx="12" fill="#0b1220"/>
+            <defs><marker id="arrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#fbbf24"/></marker></defs>
             <rect x="140" y="20" width="20" height="58" rx="6" fill="#475569"/>
             <path d="M96,74 Q150,64 204,74 L196,130 L104,130 Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
             <path d="M116,128 L110,214 M184,128 L190,214" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/>
-            <!-- Gluteus Maximus big glowing fans -->
             <ellipse cx="122" cy="112" rx="34" ry="30" fill="#38bdf8" opacity="0.88"/>
             <ellipse cx="178" cy="112" rx="34" ry="30" fill="#38bdf8" opacity="0.88"/>
-            <text x="150" y="172" text-anchor="middle" fill="#38bdf8" font-size="12.5" font-weight="700">臀大肌（表層最大伸髖肌）</text>
-            <text x="150" y="190" text-anchor="middle" fill="#94a3b8" font-size="10.5">覆蓋整個臀部後方</text>`
+            <path d="M236,134 L236,184" stroke="#fbbf24" stroke-width="3.5" marker-end="url(#arrB)"/>
+            <text x="246" y="162" fill="#fbbf24" font-size="10.5" font-weight="700">推直</text>
+            <text x="150" y="176" text-anchor="middle" fill="#38bdf8" font-size="12.5" font-weight="700">臀大肌（最大伸髖引擎）</text>
+            <text x="150" y="194" text-anchor="middle" fill="#94a3b8" font-size="10.5">覆蓋整個臀部後方</text>`
         },
         side: {
-          viewLabel: '外側視角（Lateral View）',
+          viewLabel: '外側視角（Lateral View）｜防單腳骨盆側傾',
           svg: `<rect width="300" height="230" rx="12" fill="#0b1220"/>
+            <defs><marker id="arrS" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#fbbf24"/></marker></defs>
             <path d="M118,26 L124,96 Q150,114 176,96 L172,56 Q146,42 118,56 Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
             <path d="M148,108 L148,214" stroke="#cbd5e1" stroke-width="20" stroke-linecap="round"/>
             <circle cx="148" cy="114" r="11" fill="#fbbf24"/>
-            <!-- Gluteus Medius fan on outer ilium -->
             <path d="M122,58 Q150,48 176,66 L154,112 L142,112 Z" fill="#38bdf8" opacity="0.9"/>
-            <text x="218" y="76" fill="#38bdf8" font-size="12" font-weight="700">臀中／臀小肌</text>
-            <text x="218" y="92" fill="#7dd3fc" font-size="10">(褲子後口袋外上角)</text>
-            <text x="206" y="122" fill="#fbbf24" font-size="11" font-weight="700">← 大轉子止點</text>`
+            <path d="M106,184 L62,158" stroke="#fbbf24" stroke-width="3" marker-end="url(#arrS)"/>
+            <text x="58" y="146" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">側抬外展</text>
+            <text x="226" y="76" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">臀中／臀小肌</text>
+            <text x="226" y="92" text-anchor="middle" fill="#7dd3fc" font-size="10">(褲子後口袋外上角)</text>
+            <text x="228" y="120" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">← 大轉子止點</text>`
         },
         inner: {
-          viewLabel: '前內側視角（Medial Thigh）',
+          viewLabel: '前內側視角（Medial Thigh）｜箭頭＝夾腿內收',
           svg: `<rect width="300" height="230" rx="12" fill="#0b1220"/>
+            <defs><marker id="arrI" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#fbbf24"/></marker></defs>
             <path d="M96,42 Q150,28 204,42 L190,94 Q150,108 110,94 Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
             <path d="M112,92 L98,214 M188,92 L202,214" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/>
-            <!-- Adductors fanning from pubis down inner thigh -->
             <path d="M146,96 L108,144 L102,196 L146,112 Z" fill="#38bdf8" opacity="0.88"/>
             <path d="M154,96 L192,144 L198,196 L154,112 Z" fill="#38bdf8" opacity="0.88"/>
             <circle cx="150" cy="96" r="7" fill="#fbbf24"/>
-            <text x="150" y="24" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">起於骨盆恥骨（非腰椎！）</text>
+            <path d="M72,162 L92,162" stroke="#fbbf24" stroke-width="3" marker-end="url(#arrI)"/>
+            <path d="M228,162 L208,162" stroke="#fbbf24" stroke-width="3" marker-end="url(#arrI)"/>
+            <text x="150" y="22" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">起於骨盆恥骨（非腰椎！）</text>
             <text x="150" y="176" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">大腿內收肌群</text>
-            <text x="150" y="194" text-anchor="middle" fill="#7dd3fc" font-size="10">沿大腿內側往下走</text>`
+            <text x="150" y="194" text-anchor="middle" fill="#7dd3fc" font-size="10">往內夾腿＋深蹲協同伸髖</text>`
         },
         deep_rot: {
-          viewLabel: '後深層透視（剝開臀大肌）',
+          viewLabel: '後深層透視（剝開臀大肌）｜橫向穩定＆神經避雷',
           svg: `<rect width="300" height="230" rx="12" fill="#0b1220"/>
             <path d="M130,36 L170,36 L158,108 L142,108 Z" fill="#cbd5e1" opacity="0.85"/>
             <path d="M96,114 L92,214 M204,114 L208,214" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/>
-            <!-- Piriformis running horizontally from sacrum to greater trochanter -->
             <path d="M142,84 L96,112" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
             <path d="M158,84 L204,112" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-            <!-- Sciatic nerve passing right underneath in yellow -->
             <path d="M140,94 Q112,118 106,210" stroke="#fbbf24" stroke-width="5" fill="none"/>
             <path d="M160,94 Q188,118 194,210" stroke="#fbbf24" stroke-width="5" fill="none"/>
-            <text x="150" y="26" text-anchor="middle" fill="#cbd5e1" font-size="11">薦骨（倒三角）</text>
+            <text x="150" y="24" text-anchor="middle" fill="#cbd5e1" font-size="11">薦骨（倒三角）</text>
             <text x="64" y="84" fill="#38bdf8" font-size="12" font-weight="700">梨狀肌</text>
-            <text x="150" y="168" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">⚠️ 黃線：坐骨神經（從正下方穿出）</text>`
+            <text x="150" y="168" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">⚠️ 黃線：坐骨神經（正下方穿出）</text>`
         }
       };
       const v = views[k] || views.front;
@@ -304,6 +303,113 @@
         <div class="text-[11px] font-semibold text-sky-400 px-1">${v.viewLabel}</div>
         <svg viewBox="0 0 300 230" class="w-full h-56 block">${v.svg}</svg>
       </div>`;
+    }
+
+    function svgPassiveDiagrams(kind) {
+      if (kind === 'labrum') {
+        return `<svg viewBox="0 0 260 140" class="w-full h-32 rounded-lg bg-[#0b1220] border border-white/10 block">
+          <path d="M52,24 Q94,20 116,44 Q94,70 116,98 Q94,118 52,114 Z" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+          <!-- Glowing cyan suction seal = Labrum -->
+          <path d="M108,36 C126,52 126,88 108,104" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="134" cy="70" r="28" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M156,82 L208,106" stroke="#e2e8f0" stroke-width="20" stroke-linecap="round"/>
+          <!-- Pinch warning dot -->
+          <circle cx="116" cy="42" r="7" fill="#f87171"/>
+          <text x="192" y="34" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">青色：吸盤密封圈</text>
+          <text x="192" y="50" text-anchor="middle" fill="#f87171" font-size="10" font-weight="700">● 過度夾擠易刺激點</text>
+          <text x="64" y="74" fill="#cbd5e1" font-size="10">髖臼</text>
+        </svg>`;
+      }
+      if (kind === 'ligament') {
+        return `<svg viewBox="0 0 260 140" class="w-full h-32 rounded-lg bg-[#0b1220] border border-white/10 block">
+          <path d="M68,18 Q130,8 192,18 L178,66 Q130,78 82,66 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.8"/>
+          <path d="M98,64 L92,134 M162,64 L168,134" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/>
+          <!-- Strong Y-shaped Iliofemoral Ligament -->
+          <path d="M104,50 L94,88 M104,50 L114,88" stroke="#a78bfa" stroke-width="7" stroke-linecap="round"/>
+          <path d="M156,50 L146,88 M156,50 L166,88" stroke="#a78bfa" stroke-width="7" stroke-linecap="round"/>
+          <text x="130" y="114" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="700">倒 Y 字髂股韌帶</text>
+          <text x="130" y="130" text-anchor="middle" fill="#94a3b8" font-size="10">站立時幫你鎖穩防後仰</text>
+        </svg>`;
+      }
+      // sciatic nerve warning
+      return `<svg viewBox="0 0 260 140" class="w-full h-32 rounded-lg bg-[#0b1220] border border-red-500/30 block">
+        <path d="M112,18 L148,18 L138,66 L122,66 Z" fill="#475569"/>
+        <path d="M84,74 L80,134 M176,74 L180,134" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/>
+        <path d="M124,48 L84,68 M136,48 L176,68" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/>
+        <!-- Sciatic Nerve in bright yellow -->
+        <path d="M122,56 Q96,76 92,134" stroke="#fbbf24" stroke-width="5" fill="none"/>
+        <path d="M138,56 Q164,76 168,134" stroke="#fbbf24" stroke-width="5" fill="none"/>
+        <!-- Red danger target -->
+        <circle cx="102" cy="70" r="14" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="4 2"/>
+        <text x="130" y="112" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">黃線＝坐骨神經</text>
+        <text x="130" y="128" text-anchor="middle" fill="#f87171" font-size="10" font-weight="700">⛔ 壓到電麻請立刻移開</text>
+      </svg>`;
+    }
+
+    function svgHingeCompareMini() {
+      return `<svg viewBox="0 0 320 120" class="w-full h-28 rounded-xl bg-[#0b1220] border border-white/10 block">
+        <!-- Left: Good Hinge -->
+        <text x="80" y="18" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">✓ 髖鉸鏈（腰背打直）</text>
+        <path d="M68,108 L78,84 L58,64" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <line x1="58" y1="64" x2="108" y2="38" stroke="#34d399" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="116" cy="34" r="7" fill="#94a3b8"/>
+        <circle cx="58" cy="64" r="5" fill="#38bdf8"/>
+        <text x="80" y="116" text-anchor="middle" fill="#94a3b8" font-size="9.5">臀腿主導承重</text>
+        <!-- Divider -->
+        <line x1="160" y1="12" x2="160" y2="112" stroke="#334155" stroke-dasharray="3 3"/>
+        <!-- Right: Bad Rounded Back -->
+        <text x="240" y="18" text-anchor="middle" fill="#f87171" font-size="11" font-weight="700">✕ 圓背硬折（壓力壓腰）</text>
+        <path d="M226,108 L230,84 L224,64" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M224,64 Q246,34 274,48" stroke="#f87171" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="282" cy="52" r="7" fill="#94a3b8"/>
+        <circle cx="242" cy="46" r="6" fill="#f87171" opacity="0.6"/>
+        <text x="240" y="116" text-anchor="middle" fill="#f87171" font-size="9.5">腰椎剪力大增</text>
+      </svg>`;
+    }
+
+    function svgSelfTestDiagram(k) {
+      if (k === 'rot') {
+        return `<svg viewBox="0 0 260 128" class="w-full h-28 rounded-lg bg-[#0b1220] border border-white/10 block">
+          <defs><marker id="arrT1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#fbbf24"/></marker></defs>
+          <circle cx="130" cy="24" r="9" fill="#94a3b8"/>
+          <line x1="130" y1="34" x2="130" y2="70" stroke="#64748b" stroke-width="11" stroke-linecap="round"/>
+          <!-- Knees dropping to left -->
+          <path d="M124,72 L86,88 L98,114" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M136,72 L176,88 L192,114" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M98,66 Q130,52 162,66" stroke="#fbbf24" stroke-width="2.5" fill="none" marker-end="url(#arrT1)"/>
+          <text x="130" y="124" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">雙膝一起左右倒・比對哪邊卡</text>
+        </svg>`;
+      }
+      if (k === 'front') {
+        return `<svg viewBox="0 0 260 128" class="w-full h-28 rounded-lg bg-[#0b1220] border border-white/10 block">
+          <line x1="20" y1="108" x2="240" y2="108" stroke="#334155" stroke-width="2"/>
+          <!-- Lying supine -->
+          <circle cx="48" cy="94" r="10" fill="#94a3b8"/>
+          <line x1="60" y1="98" x2="136" y2="98" stroke="#64748b" stroke-width="12" stroke-linecap="round"/>
+          <!-- Flat leg -->
+          <line x1="138" y1="100" x2="226" y2="100" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+          <!-- Raised knee <= 90 deg -->
+          <path d="M136,96 L118,46 L166,46" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Front hip pinch indicator -->
+          <circle cx="128" cy="84" r="8" fill="#f87171" opacity="0.8"/>
+          <text x="166" y="34" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="700">抬膝 ≤ 90°</text>
+          <text x="130" y="122" text-anchor="middle" fill="#f87171" font-size="10" font-weight="700">紅點：鼠蹊部前側有沒有夾卡？</text>
+        </svg>`;
+      }
+      // side: single-leg stance
+      return `<svg viewBox="0 0 260 128" class="w-full h-28 rounded-lg bg-[#0b1220] border border-white/10 block">
+        <line x1="60" y1="54" x2="200" y2="54" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="130" cy="20" r="9" fill="#94a3b8"/>
+        <line x1="130" y1="30" x2="130" y2="54" stroke="#64748b" stroke-width="11" stroke-linecap="round"/>
+        <!-- Tilted pelvis line -->
+        <line x1="108" y1="50" x2="152" y2="62" stroke="#f87171" stroke-width="7" stroke-linecap="round"/>
+        <!-- Standing leg -->
+        <line x1="112" y1="54" x2="112" y2="112" stroke="#38bdf8" stroke-width="9" stroke-linecap="round"/>
+        <!-- Lifted leg -->
+        <path d="M148,62 L152,84 L138,88" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <text x="192" y="66" fill="#f87171" font-size="9.5" font-weight="700">骨盆掉下去？</text>
+        <text x="130" y="124" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="700">單腳站 5 秒・看骨盆水平與膝排列</text>
+      </svg>`;
     }
 
     function svgSocketComparison(type) {
@@ -386,9 +492,7 @@
       const shX = hipX + Math.sin(rad) * 86;
       const shY = hipY - Math.cos(rad) * 86;
       const barX = shX; // weight hangs under shoulders
-      const hipArm = Math.max(4, Math.round(barX - hipX));
       const kneeX = 178, kneeY = 148;
-      const kneeArm = Math.max(4, Math.round(Math.abs(barX - kneeX)));
       return `
         <div class="rounded-xl bg-[#0e1625] border border-[var(--border)] p-3 space-y-2">
           <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
@@ -413,12 +517,12 @@
           </svg>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="p-2 rounded-lg bg-black/35 border border-white/10">
-              <div class="text-slate-400 text-[11px]">髖關節需求（臀大肌／膕繩肌）</div>
-              <div class="font-bold text-sky-400 mt-0.5">${deg < 25 ? '偏低（站較直）' : (deg < 55 ? '中高（臀肌主導發力！）' : '高（深髖鉸鏈・硬舉模式）')}</div>
+              <div class="text-slate-400 text-[11px]">臀大肌／膕繩肌參與</div>
+              <div class="font-bold text-sky-400 mt-0.5">${deg < 25 ? '偏低（站較直）' : (deg < 55 ? '中高（臀肌主導！）' : '高（深髖鉸鏈模式）')}</div>
             </div>
             <div class="p-2 rounded-lg bg-black/35 border border-white/10">
               <div class="text-slate-400 text-[11px]">關鍵保護口訣</div>
-              <div class="font-bold text-amber-300 mt-0.5">${deg < 25 ? '屁股開始微往後推' : '腰背保持中立筆直，不圓背'}</div>
+              <div class="font-bold text-amber-300 mt-0.5">${deg < 25 ? '屁股開始往後推' : '腰背鎖平不圓背'}</div>
             </div>
           </div>
         </div>
@@ -426,14 +530,14 @@
     }
 
     // =========================================================================
-    // SLIDES RENDERER (10 Structured Teacher-Led Slides)
+    // SLIDES RENDERER (10 Visual-First Teacher-Led Slides)
     // =========================================================================
     const MUSCLE_GROUPS = {
-      front:    { title: '前側：髂腰肌 Iliopsoas', en: 'Iliopsoas', action: '髖屈曲（抬大腿）', plane: '矢狀面', origin: '腰椎 T12–L5 前側與骨盆髂窩 → 大腿骨內側小轉子', nerve: '股神經＆腰神經支（L1–L3）', tip: '久坐時長期處於縮短位置，容易有「主觀緊繃感」，但不代表它一定很有力——常需「伸展＋肌力」並重。' },
-      back:     { title: '後側：臀大肌 Gluteus Maximus', en: 'Gluteus Maximus', action: '髖伸展（推直站起）＋ 髖外旋', plane: '矢狀／水平面', origin: '骨盆髂骨後方、薦骨 → 大腿骨臀肌粗隆＆髂脛束', nerve: '臀下神經（L5–S2）', tip: '全身最大力氣的伸髖引擎！深蹲站起、硬舉、爬樓梯的主動肌。' },
-      side:     { title: '外側：臀中肌＆臀小肌 Gluteus Medius / Minimus', en: 'Gluteus Medius', action: '髖外展＋單腳站立穩定骨盆', plane: '額狀／水平面', origin: '骨盆外側（褲子後口袋外上角）→ 股骨大轉子', nerve: '臀上神經（L4–S1）', tip: '走路每一步有 80% 時間處於單腳支撐，靠它拉平骨盆、協助穩定大腿排列。' },
-      inner:    { title: '內側：大腿內收肌群 Hip Adductors', en: 'Hip Adductors', action: '髖內收（夾腿）＋ 深蹲協同伸髖', plane: '額狀／矢狀面', origin: '骨盆恥骨與坐骨 → 股骨內側粗線', nerve: '閉孔神經（L2–L4）', tip: '跟前側抬腿的髂腰肌是「完全不同條」！深蹲底部大收肌其實是超強的伸髖幫手。' },
-      deep_rot: { title: '深層旋轉：梨狀肌等 6 條深層外旋肌', en: 'Piriformis', action: '髖外旋＋把股骨頭吸穩在髖臼中央', plane: '水平面', origin: '薦骨前側 → 股骨大轉子（下方緊貼坐骨神經）', nerve: '薦神經支（S1–S2）', tip: '像肩膀的「旋轉肌群」一樣，負責微調髖關節球頭位置；緊繃時可能影響左右旋轉流暢度！' }
+      front:    { title: '前側：髂腰肌 Iliopsoas', en: 'Iliopsoas', action: '抬大腿（髖屈曲）', plane: '矢狀面', origin: '腰椎 T12–L5＋髂窩 → 股骨小轉子', nerve: '股神經＆腰神經支（L1–L3）', tip: '久坐常有緊繃感，但不代表夠有力——「伸展＋肌力」都要練。' },
+      back:     { title: '後側：臀大肌 Gluteus Maximus', en: 'Gluteus Maximus', action: '推直站起（髖伸展）＋外旋', plane: '矢狀／水平面', origin: '骨盆後方＋薦骨 → 股骨＆髂脛束', nerve: '臀下神經（L5–S2）', tip: '全身最強伸髖引擎！深蹲站起、硬舉、爬樓梯都靠它。' },
+      side:     { title: '外側：臀中／臀小肌 Gluteus Medius', en: 'Gluteus Medius', action: '側抬腿＋單腳防骨盆掉下', plane: '額狀／水平面', origin: '骨盆外側 → 股骨大轉子', nerve: '臀上神經（L4–S1）', tip: '走路每一步 80% 是單腳支撐，靠它穩住骨盆與大腿排列。' },
+      inner:    { title: '內側：大腿內收肌群 Hip Adductors', en: 'Hip Adductors', action: '夾腿（內收）＋深蹲協同伸髖', plane: '額狀／矢狀面', origin: '骨盆恥骨／坐骨 → 股骨內側', nerve: '閉孔神經（L2–L4）', tip: '跟前側髂腰肌「完全不同條」！深蹲底部還是伸髖好幫手。' },
+      deep_rot: { title: '深層：梨狀肌等 6 條外旋肌', en: 'Piriformis', action: '髖外旋＋把球頭吸穩在碗中央', plane: '水平面', origin: '薦骨前側 → 大轉子（下貼坐骨神經）', nerve: '薦神經支（S1–S2）', tip: '像肩膀旋轉肌群一樣微調球頭，緊繃時常影響左右旋轉流暢度。' }
     };
 
     function renderSlide() {
@@ -443,7 +547,6 @@
       document.getElementById('prevBtn').disabled = s === 0;
       document.getElementById('nextBtn').textContent = s === CHAPTERS.length - 1 ? '回到第一頁 ↺' : '下一頁 →';
 
-      // Chapter nav pills
       document.getElementById('chapterNav').innerHTML = CHAPTERS.map((c, i) => `
         <button type="button" data-goto="${i}" class="px-2 py-1 rounded-lg border transition-colors ${i === s ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold' : (i < s ? 'bg-[var(--background)] border-[var(--primary)]/40 text-[var(--foreground)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]')}">
           ${c.label}
@@ -452,39 +555,39 @@
 
       let html = '';
       if (s === 0) {
-        // SLIDE 1: COVER & LESSON AGENDA
+        // SLIDE 1: VISUAL COVER & 4-STEP ROADMAP
         html = `
-          <div class="slide-enter my-auto space-y-6 py-2">
+          <div class="slide-enter my-auto space-y-5 py-2">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-bold">
-              第 1 堂課｜局部深度解析示範
+              第 1 堂課｜圖解互動課堂
             </div>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
               <div class="md:col-span-7 space-y-2.5">
                 <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">徹底搞懂「髖關節」<br/><span class="text-[var(--primary)]">為什麼最近髖總是卡卡的？</span></h2>
                 <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-                  這是一堂 10 分鐘互動課。不用背一堆死名詞，我會像上課一樣一頁帶你懂一個觀念，邊看 3D 解剖圖、邊滑動測試，下課時你就知道自己的髖卡在哪裡、該怎麼安全練！
+                  少字多圖、10 分鐘看懂：每頁一張互動圖，邊滑動邊現場測試，下課直接知道怎麼安全解卡！
                 </p>
               </div>
               <div class="md:col-span-5 rounded-2xl overflow-hidden border border-[var(--border)] bg-[#0e1625]">
                 <img src="${HIP_IMGS.anat_core}" alt="髖關節與骨盆 3D 解剖" class="w-full h-52 object-cover block" />
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-                <div class="font-bold text-[var(--primary)]">Part 1｜看結構</div>
-                <p class="text-[var(--muted-foreground)]">深球窩骨頭、5 大肌群分工與坐骨神經避雷區</p>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <div class="font-bold text-[var(--primary)]">🦴 1. 看結構</div>
+                <p class="text-[var(--muted-foreground)]">深球窩・5 大肌群・神經避雷</p>
               </div>
-              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-                <div class="font-bold text-[var(--primary)]">Part 2｜懂原理</div>
-                <p class="text-[var(--muted-foreground)]">為什麼會左右卡、前側夾？順便秒懂 CSCS 力矩！</p>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <div class="font-bold text-[var(--primary)]">⚙️ 2. 懂原理</div>
+                <p class="text-[var(--muted-foreground)]">角度模擬＋CSCS 力臂實驗</p>
               </div>
-              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-                <div class="font-bold text-[var(--primary)]">Part 3｜現場測</div>
-                <p class="text-[var(--muted-foreground)]">30 秒分出你是旋轉卡、前側卡，還是外側無力</p>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <div class="font-bold text-[var(--primary)]">🧭 3. 現場測</div>
+                <p class="text-[var(--muted-foreground)]">3 張姿勢圖 30 秒找出卡點</p>
               </div>
-              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-                <div class="font-bold text-[var(--primary)]">Part 4｜跟著練</div>
-                <p class="text-[var(--muted-foreground)]">3 招安全解卡＋2 招穩定強化＋隨堂小驗收</p>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                <div class="font-bold text-[var(--primary)]">💪 4. 跟著練</div>
+                <p class="text-[var(--muted-foreground)]">解卡 3 招＋穩定 2 招＋驗收</p>
               </div>
             </div>
           </div>
@@ -495,28 +598,26 @@
           <div class="slide-enter space-y-4">
             <div>
               <div class="text-xs font-bold text-[var(--primary)]">Part 1｜認識結構（1/3）</div>
-              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">髖關節是一顆「深球窩」——而且每個人天生角度不同！</h2>
+              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">髖關節是一顆「深球窩」——每個人天生深度不同</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
               <div class="md:col-span-7 space-y-2.5">
                 <div class="flex flex-wrap gap-1.5 text-xs">
-                  ${[{k:'normal',l:'標準髖臼'},{k:'deep',l:'深髖臼（較易提前夾卡）'},{k:'shallow',l:'淺髖臼（活動度大）'}].map(b => `
+                  ${[{k:'normal',l:'標準髖臼'},{k:'deep',l:'深髖臼（易提前夾卡）'},{k:'shallow',l:'淺髖臼（活動度大）'}].map(b => `
                     <button type="button" data-socket="${b.k}" class="px-3 py-1.5 rounded-lg border font-semibold transition-colors ${state.socketType===b.k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'}">${b.l}</button>
                   `).join('')}
                 </div>
                 ${svgSocketComparison(state.socketType)}
               </div>
-              <div class="md:col-span-5 space-y-3 text-xs">
-                <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
-                  <div class="font-bold text-sm">關鍵骨頭地標</div>
-                  <ul class="space-y-1.5 list-disc pl-4 text-[var(--muted-foreground)]">
-                    <li><strong class="text-[var(--foreground)]">骨盆髖臼 Acetabulum</strong>${spk('Acetabulum')}：像很深的碗，把大腿骨球頭牢牢包住。</li>
-                    <li><strong class="text-[var(--foreground)]">股骨頭 Femoral Head</strong>${spk('Femoral Head')}：負責在碗裡滾動、滑動與旋轉（三軸關節）。</li>
-                    <li><strong class="text-[var(--foreground)]">大轉子 Greater Trochanter</strong>${spk('Greater Trochanter')}：大腿外側摸得到最凸那塊骨頭，是臀中肌與深層外旋肌的止點。</li>
-                  </ul>
+              <div class="md:col-span-5 space-y-2.5 text-xs">
+                <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+                  <div class="font-bold text-sm">對照左圖 3 大地標</div>
+                  <div class="flex items-start gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 mt-1 shrink-0"></span><div><strong>骨盆髖臼 Acetabulum</strong>${spk('Acetabulum')}：像深碗包住球頭。</div></div>
+                  <div class="flex items-start gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 mt-1 shrink-0"></span><div><strong>股骨頭 Femoral Head</strong>${spk('Femoral Head')}：在碗裡滾動、滑動、旋轉。</div></div>
+                  <div class="flex items-start gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 mt-1 shrink-0"></span><div><strong>大轉子 Greater Trochanter</strong>${spk('Greater Trochanter')}：大腿外側最凸骨頭（臀肌止點）。</div></div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/35 leading-relaxed">
-                  <strong class="text-[var(--primary)]">老師重點提醒：</strong>很多人深蹲或盤腿卡住，不一定是「拉筋不夠」，有時只是天生髖臼較深！調整站距與腳尖角度往往比硬拉更有效。
+                <div class="p-3 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/35 leading-relaxed">
+                  <strong class="text-[var(--primary)]">重點：</strong>蹲下去卡住不一定是筋太硬，有時是天生髖臼較深，把腳站寬、腳尖微外展就會順很多！
                 </div>
               </div>
             </div>
@@ -529,7 +630,7 @@
           <div class="slide-enter space-y-4">
             <div>
               <div class="text-xs font-bold text-[var(--primary)]">Part 1｜認識結構（2/3）</div>
-              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">包圍髖關節的 5 大肌群（點不同方向看分工）</h2>
+              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">包圍髖關節的 5 大肌群（切換方向看專屬視角）</h2>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs">
               ${[
@@ -547,68 +648,71 @@
                 ${svgMuscleGroupView(state.muscleGroup)}
               </div>
               <div class="md:col-span-7 p-4 sm:p-5 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-3 text-xs sm:text-sm">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
-                <div class="font-bold text-base text-[var(--foreground)]">${mg.title} ${spk(mg.en)}</div>
-                <span class="px-2.5 py-1 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-bold">${mg.plane}</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-                  <div class="font-bold text-[var(--primary)]">主要動作功能</div>
-                  <p>${mg.action}</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+                  <div class="font-bold text-base text-[var(--foreground)]">${mg.title} ${spk(mg.en)}</div>
+                  <span class="px-2.5 py-1 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-bold">${mg.plane}</span>
                 </div>
-                <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-                  <div class="font-bold text-[var(--success)]">起止點與神經支配（CSCS）</div>
-                  <p class="text-[var(--muted-foreground)]">${mg.origin}<br/>神經：${mg.nerve}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+                    <div class="font-bold text-[var(--primary)]">負責動作</div>
+                    <p>${mg.action}</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+                    <div class="font-bold text-[var(--success)]">起止點＆神經（CSCS）</div>
+                    <p class="text-[var(--muted-foreground)]">${mg.origin}<br/>神經：${mg.nerve}</p>
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 text-xs leading-relaxed">
+                  <strong>一句話記住：</strong>${mg.tip}
                 </div>
               </div>
-              <div class="p-3 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 text-xs leading-relaxed">
-                <strong>老師補充：</strong>${mg.tip}
-              </div>
-            </div>
             </div>
           </div>
         `;
       } else if (s === 3) {
-        // SLIDE 4: CAPSULE, LABRUM & SCIATIC NERVE SAFETY
+        // SLIDE 4: CAPSULE, LABRUM & SCIATIC NERVE SAFETY (NOW WITH 3 BESPOKE DIAGRAMS!)
         html = `
           <div class="slide-enter space-y-4">
             <div>
               <div class="text-xs font-bold text-[var(--primary)]">Part 1｜認識結構（3/3）</div>
-              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">被動穩定結構與神經避雷：關節囊、髖臼唇、坐骨神經</h2>
+              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">圖解 3 大關鍵：髖臼唇、Y 字韌帶、坐骨神經避雷</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-                <div class="text-sm font-bold text-[var(--foreground)]">髖臼唇 Acetabular Labrum ${spk('Acetabular Labrum')}</div>
-                <p class="text-[var(--muted-foreground)] leading-relaxed">環繞在髖臼邊緣的纖維軟骨密封圈，像吸盤一樣加深球窩、增加穩定與緩衝。反覆在「極度夾痛角度」硬壓，較易刺激前上側髖臼唇。</p>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+                ${svgPassiveDiagrams('labrum')}
+                <div class="text-sm font-bold text-[var(--foreground)]">1. 髖臼唇 Labrum ${spk('Acetabular Labrum')}</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">碗口一圈纖維軟骨「吸盤密封圈」，穩住球頭。反覆在夾痛點硬壓易刺激它。</p>
               </div>
-              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-                <div class="text-sm font-bold text-[var(--foreground)]">髖關節囊＆髂股韌帶 ${spk('Iliofemoral Ligament')}</div>
-                <p class="text-[var(--muted-foreground)] leading-relaxed">全身最強韌的 Y 字韌帶覆蓋在髖前側，站立時幫你省力鎖住不往後倒。後下側關節囊若活動度不足，屈髖時股骨頭較不易向後滑動。</p>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+                ${svgPassiveDiagrams('ligament')}
+                <div class="text-sm font-bold text-[var(--foreground)]">2. Y 字髂股韌帶 ${spk('Iliofemoral Ligament')}</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">全身最強韌帶覆蓋髖前側，站立時幫你鎖穩防後倒；後側關節囊緊時較難深蹲。</p>
               </div>
-              <div class="p-4 rounded-xl bg-[var(--error)]/10 border border-[var(--error)]/40 space-y-2">
-                <div class="text-sm font-bold text-[var(--error)]">避雷：坐骨神經 Sciatic Nerve ${spk('Sciatic Nerve')}</div>
-                <p class="text-[var(--foreground)] leading-relaxed">全身最粗神經，從深層梨狀肌下方穿出往下走！放鬆臀部時若出現<strong>「往下電麻到小腿或腳底」</strong>，代表壓到神經線，請立刻移開！</p>
+              <div class="p-3.5 rounded-xl bg-[var(--error)]/10 border border-[var(--error)]/40 space-y-2.5">
+                ${svgPassiveDiagrams('sciatic')}
+                <div class="text-sm font-bold text-[var(--error)]">3. 避雷：坐骨神經 ${spk('Sciatic Nerve')}</div>
+                <p class="text-[var(--foreground)] leading-relaxed">從深臀梨狀肌正下方穿出！放鬆時只要<strong>電麻到小腿／腳底</strong>，立刻移開！</p>
               </div>
             </div>
-            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
-              <strong class="text-[var(--foreground)]">就醫紅旗提醒：</strong>若腹股溝深處出現劇烈刺痛且伴隨明顯跛行、夜間靜止痛醒，或電麻一路延伸到腳底／無力，請先由復健科、骨科或物理治療師評估，不要自行硬拉。
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+              <strong class="text-[var(--foreground)]">紅旗警訊：</strong>腹股溝深處劇痛跛行、夜間靜止痛醒、或電麻無力延伸至腳底 → 先請醫師或物理治療師評估。
             </div>
           </div>
         `;
       } else if (s === 4) {
-        // SLIDE 5: WHY DOES MY HIP FEEL JAMMED? (INTERACTIVE SIMULATOR)
+        // SLIDE 5: WHY DOES MY HIP FEEL JAMMED? (INTERACTIVE SIMULATOR + 3 VISUAL CAUSE CARDS)
         html = `
           <div class="slide-enter space-y-4">
             <div>
               <div class="text-xs font-bold text-[var(--primary)]">Part 2｜搞懂原理（1/2）</div>
-              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">動手調調看：為什麼髖會「左右卡」或「前側夾」？</h2>
+              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">動手調角度：為什麼髖會「左右卡」或「前側夾」？</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
               <div id="hipMechWrap" class="md:col-span-7">${svgHipMechanics(state.hipFlex, state.hipRot)}</div>
-              <div class="md:col-span-5 space-y-4 text-xs">
+              <div class="md:col-span-5 space-y-3 text-xs">
                 <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
                   <div class="space-y-1.5">
-                    <div class="flex justify-between font-semibold"><span>髖屈曲角度（抬腿／深蹲）</span><span id="flexVal" class="font-mono text-[var(--primary)]">${state.hipFlex}°</span></div>
+                    <div class="flex justify-between font-semibold"><span>髖屈曲（抬腿／深蹲）</span><span id="flexVal" class="font-mono text-[var(--primary)]">${state.hipFlex}°</span></div>
                     <input id="hipFlexSl" type="range" min="0" max="120" step="5" value="${state.hipFlex}" class="clean-slider" />
                   </div>
                   <div class="space-y-1.5">
@@ -616,20 +720,30 @@
                     <input id="hipRotSl" type="range" min="-35" max="45" step="5" value="${state.hipRot}" class="clean-slider" />
                   </div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5 leading-relaxed">
-                  <div class="font-bold text-[var(--foreground)]">破除迷思：感覺「卡」不等於肌肉太短！</div>
-                  <p class="text-[var(--muted-foreground)]">主觀覺得髖卡卡的，常見是 <strong>3 種原因交疊</strong>：① 旋轉活動度（尤其內旋）平常很少用到；② 肌力／耐力不足導致大腦在末端角度「踩煞車」；③ 天生骨性角度與站距還沒調到適合位置。</p>
+                <div class="space-y-1.5">
+                  <div class="font-bold text-[var(--foreground)] px-0.5">「感覺卡」常見 3 種原因（不是只靠拉筋！）</div>
+                  <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                    <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-center space-y-0.5">
+                      <div class="text-base">🔄</div><div class="font-bold">旋轉少用</div><div class="text-[var(--muted-foreground)]">內旋常生鏽</div>
+                    </div>
+                    <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-center space-y-0.5">
+                      <div class="text-base">🛑</div><div class="font-bold">大腦煞車</div><div class="text-[var(--muted-foreground)]">末端肌力不足</div>
+                    </div>
+                    <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-center space-y-0.5">
+                      <div class="text-base">🦴</div><div class="font-bold">天生骨型</div><div class="text-[var(--muted-foreground)]">調站距就順</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         `;
       } else if (s === 5) {
-        // SLIDE 6: CSCS BIOMECHANICS — MOMENT ARM & HIP HINGE
+        // SLIDE 6: CSCS BIOMECHANICS — MOMENT ARM + GOOD/BAD HINGE COMPARISON DIAGRAM
         html = `
           <div class="slide-enter space-y-4">
             <div>
-              <div class="text-xs font-bold text-[var(--primary)]">Part 2｜搞懂原理（2/2）｜CSCS 核心概念</div>
+              <div class="text-xs font-bold text-[var(--primary)]">Part 2｜搞懂原理（2/2）｜CSCS 核心</div>
               <h2 class="text-xl sm:text-2xl font-bold mt-0.5">學會「髖鉸鏈」為什麼能幫腰椎減壓？（力臂實驗）</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
@@ -639,65 +753,63 @@
                   <div class="flex justify-between font-semibold"><span>拖動改變軀幹前傾角度</span><span id="hingeVal" class="font-mono text-[var(--primary)]">${state.hingeDeg}°</span></div>
                   <input id="hingeSl" type="range" min="10" max="65" step="5" value="${state.hingeDeg}" class="clean-slider" />
                 </div>
-                <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5 leading-relaxed">
-                  <div class="font-bold text-[var(--foreground)]">CSCS 力矩公式（Torque = Force × Moment Arm）</div>
-                  <p class="text-[var(--muted-foreground)]">當你把屁股往後推、腰背鎖平時，重量離髖關節的水平距離（<strong>髖力臂</strong>）增加，負荷就會精準交給最強壯的<strong>臀大肌與膕繩肌</strong>承擔，而不是讓腰椎圓背硬折！</p>
+                ${svgHingeCompareMini()}
+                <div class="p-2.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 leading-relaxed">
+                  <strong>力矩 = 力 × 力臂：</strong>屁股後推、腰背打直 → 負荷精準交給最強的<strong>臀腿</strong>，不壓腰椎！
                 </div>
               </div>
             </div>
           </div>
         `;
       } else if (s === 6) {
-        // SLIDE 7: LIVE 3-DIRECTION SELF-ASSESSMENT
+        // SLIDE 7: LIVE 3-DIRECTION SELF-ASSESSMENT (NOW WITH 3 POSTURE DIAGRAMS!)
         const tests = [
-          { k:'rot',   t:'① 左右旋轉卡（簡易雨刷測試）', how:'坐地雙腳踩寬屈膝，雙膝一起慢慢倒向左邊、再倒向右邊。感受哪一側內旋或外旋特別卡、左右不對稱。', rec:'下一頁優先練：「90/90 髖內外旋雨刷式」' },
-          { k:'front', t:'② 前側鼠蹊部夾卡（抬膝測試）', how:'平躺或站姿把一側膝蓋慢慢往胸口抬（≤90°），注意大腿根部正前方會不會有「硬硬夾到」的感覺。', rec:'下一頁優先練：「四足跪姿搖擺」＋「半跪姿夾臀伸展」' },
-          { k:'side',  t:'③ 單腳站骨盆晃／外側痠', how:'對鏡單腳站 5 秒，觀察對側骨盆會不會往下掉，或站立腳膝蓋一直往內偏。', rec:'第 9 頁優先練：「側躺貝殼式」＋「徒手髖鉸鏈」' }
+          { k:'rot',   t:'① 左右旋轉卡（雨刷測試）', how:'坐地屈膝踩寬，雙膝慢慢一起倒向左、右，感受哪邊內外旋特別卡。', rec:'下一頁優先練：「90/90 雨刷式」' },
+          { k:'front', t:'② 前側鼠蹊部夾卡（抬膝）', how:'平躺把膝蓋慢抬向胸口（≤90°），看大腿根部正前方會不會硬夾。', rec:'下一頁優先練：「四足搖擺」＋「半跪伸展」' },
+          { k:'side',  t:'③ 單腳站骨盆晃／外側痠', how:'對鏡單腳站 5 秒，看對側骨盆會不會掉下或膝蓋內偏。', rec:'第 9 頁優先練：「側躺貝殼式」' }
         ];
         const picked = tests.find(x => x.k === state.selfTest);
         html = `
           <div class="slide-enter space-y-4">
             <div>
               <div class="text-xs font-bold text-[var(--primary)]">Part 3｜老師帶你現場測</div>
-              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">花 30 秒測測看：你最近的「髖卡卡」是哪一種？</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-1">點選最有感的一張卡片（可複數體驗，觀察 ≠ 確診病因，主要是幫你挑對等一下的練習順序）。</p>
+              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">看圖花 30 秒測測看：你最近的「髖卡」是哪一種？</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               ${tests.map(x => `
-                <button type="button" data-selftest="${x.k}" class="text-left p-4 rounded-xl border transition-all space-y-2 ${state.selfTest===x.k ? 'bg-[var(--primary)]/15 border-[var(--primary)] ring-1 ring-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'}">
+                <button type="button" data-selftest="${x.k}" class="text-left p-3.5 rounded-xl border transition-all space-y-2 ${state.selfTest===x.k ? 'bg-[var(--primary)]/15 border-[var(--primary)] ring-1 ring-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'}">
+                  ${svgSelfTestDiagram(x.k)}
                   <div class="text-sm font-bold text-[var(--foreground)]">${x.t}</div>
                   <p class="text-[var(--muted-foreground)] leading-relaxed">${x.how}</p>
                 </button>
               `).join('')}
             </div>
             ${picked ? `
-              <div class="p-3.5 rounded-xl bg-[var(--success)]/15 border border-[var(--success)]/50 text-xs font-semibold flex flex-wrap items-center justify-between gap-2">
+              <div class="p-3 rounded-xl bg-[var(--success)]/15 border border-[var(--success)]/50 text-xs font-semibold flex flex-wrap items-center justify-between gap-2">
                 <span>已標記：${picked.t} → ${picked.rec}</span>
                 <button type="button" data-goto="7" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">直接進下一頁開始練 →</button>
               </div>
-            ` : `<div class="text-xs text-[var(--muted-foreground)]">點選上方任一張測試卡，我會幫你在下一頁標出優先順序。</div>`}
+            ` : `<div class="text-xs text-[var(--muted-foreground)]">點選上方最有感的卡片（觀察 ≠ 確診），我會幫你在下一頁標出優先練習順序。</div>`}
           </div>
         `;
       } else if (s === 7) {
-        // SLIDE 8: 3 MOBILITY DRILLS WITH LIVE TIMER
+        // SLIDE 8: 3 MOBILITY DRILLS WITH VISUALS & LIVE TIMER
         const drills = [
-          { key:'rot',   name:'1. 坐姿 90/90 髖內外旋雨刷式', sec:45, target:'專解左右旋轉卡', cue:'坐地雙腳踩寬（進階前後 90°/90°），雙手輕撐後方地板，極慢左右翻轉膝蓋，在較緊側停 2–3 秒配吐氣。', regress:'雙腳踩更寬、只做無痛小幅度左右傾倒' },
-          { key:'front', name:'2. 四足跪姿搖擺（Rock-Back）', sec:40, target:'專解前側鼠蹊部夾卡', cue:'四足跪姿膝略寬於肩，腰背打直，慢吐氣把屁股平直往腳跟推（停在夾痛之前 1 公分）停 2 秒回正。', regress:'縮小後推距離，全程痛感 ≤2/10' },
-          { key:'front', name:'3. 半跪姿夾臀髖屈肌伸展', sec:60, target:'釋放久坐前髖緊繃', cue:'半跪姿先「吐氣收肋骨＋用力夾緊後側屁股（骨盆微後傾）」，身體只要微往前移 3 公分就超有感、不折腰！', regress:'扶牆站姿弓箭步微夾臀即可' }
+          { key:'rot',   name:'1. 90/90 髖內外旋雨刷式', sec:45, target:'專解左右旋轉卡', cue:'坐地踩寬，雙手輕撐後方，極慢左右翻膝，較緊側停 2 秒吐氣。', regress:'雙腳踩更寬、無痛小幅度' },
+          { key:'front', name:'2. 四足跪姿搖擺', sec:40, target:'專解前側夾卡', cue:'四足跪姿腰背打直，吐氣把屁股平推向腳跟（停在夾痛前 1 公分）。', regress:'縮小後推距離，痛感 ≤2/10' },
+          { key:'front', name:'3. 半跪姿夾臀伸展', sec:60, target:'釋放久坐前髖', cue:'先「吐氣收肋＋夾緊後側屁股」，身體微前移 3 公分、絕不折腰！', regress:'扶牆站姿弓箭步微夾臀' }
         ];
         html = `
           <div class="slide-enter space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="text-xs font-bold text-[var(--primary)]">Part 4｜跟著練（1/2：解卡活動度）</div>
-                <h2 class="text-xl sm:text-2xl font-bold mt-0.5">3 招安全解卡練習（疼痛紅綠燈：不適 ≤ 3/10）</h2>
-              </div>
+            <div>
+              <div class="text-xs font-bold text-[var(--primary)]">Part 4｜跟著練（1/2：解卡活動度）</div>
+              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">3 招安全解卡練習（不適 ≤ 3/10，不硬壓）</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               ${drills.map(d => {
                 const isRec = state.selfTest && state.selfTest === d.key;
                 return `
-                  <div class="p-4 rounded-xl bg-[var(--background)] border ${isRec ? 'border-[var(--success)] ring-1 ring-[var(--success)]' : 'border-[var(--border)]'} flex flex-col justify-between gap-3">
+                  <div class="p-3.5 rounded-xl bg-[var(--background)] border ${isRec ? 'border-[var(--success)] ring-1 ring-[var(--success)]' : 'border-[var(--border)]'} flex flex-col justify-between gap-2.5">
                     <div class="space-y-2">
                       <div class="flex items-center justify-between gap-1 flex-wrap">
                         <span class="px-2 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-semibold">${d.target}</span>
@@ -705,17 +817,17 @@
                       </div>
                       <div class="rounded-xl overflow-hidden bg-[#0e1625] border border-[var(--border)] flex items-center justify-center p-1">
                         ${d.key === 'rot'
-                          ? `<svg viewBox="0 0 280 150" class="w-full h-36 block"><rect width="280" height="150" fill="#0e1625"/><circle cx="140" cy="30" r="11" fill="#94a3b8"/><path d="M140,42 L140,86" stroke="#64748b" stroke-width="14" stroke-linecap="round"/><path d="M132,88 L88,104 L100,136" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M148,88 L192,104 L210,134" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="140" y="64" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">← 雙膝如雨刷極慢左右翻轉 →</text></svg>`
+                          ? `<svg viewBox="0 0 280 150" class="w-full h-36 block"><rect width="280" height="150" fill="#0e1625"/><line x1="20" y1="140" x2="260" y2="140" stroke="#334155" stroke-width="2"/><circle cx="140" cy="28" r="11" fill="#94a3b8"/><path d="M140,40 L140,84" stroke="#64748b" stroke-width="14" stroke-linecap="round"/><path d="M132,86 L88,104 L100,136" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M148,86 L192,104 L210,134" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M92,70 Q140,54 188,70" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/><text x="140" y="56" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">← 雙膝如雨刷慢翻 →</text></svg>`
                           : (d.name.includes('搖擺')
-                            ? `<svg viewBox="0 0 280 150" class="w-full h-36 block"><rect width="280" height="150" fill="#0e1625"/><circle cx="198" cy="64" r="11" fill="#94a3b8"/><path d="M186,70 L114,82" stroke="#64748b" stroke-width="14" stroke-linecap="round"/><path d="M180,74 L204,134" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/><path d="M114,86 L138,134 L76,134" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="116" cy="86" r="10" fill="#38bdf8" opacity="0.8"/><text x="128" y="48" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">← 腰背打直・屁股平推向腳跟</text></svg>`
+                            ? `<svg viewBox="0 0 280 150" class="w-full h-36 block"><rect width="280" height="150" fill="#0e1625"/><line x1="20" y1="140" x2="260" y2="140" stroke="#334155" stroke-width="2"/><circle cx="198" cy="64" r="11" fill="#94a3b8"/><path d="M186,70 L114,82" stroke="#64748b" stroke-width="14" stroke-linecap="round"/><path d="M180,74 L204,136" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/><path d="M114,86 L138,136 L76,136" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="116" cy="86" r="10" fill="#38bdf8" opacity="0.85"/><path d="M104,86 L62,86" stroke="#fbbf24" stroke-width="3"/><text x="130" y="42" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">← 腰背打直・屁股平推向腳跟</text></svg>`
                             : `<img src="${HIP_IMGS.ex_half_kneel}" alt="半跪姿前髖伸展" class="w-full h-36 object-contain block" />`)}
                       </div>
                       <div class="text-sm font-bold">${d.name}</div>
                       <p class="text-[var(--foreground)] leading-relaxed">${d.cue}</p>
-                      <div class="text-[var(--muted-foreground)]">降階版：${d.regress}</div>
+                      <div class="text-[var(--muted-foreground)]">降階：${d.regress}</div>
                     </div>
                     <button type="button" data-start-timer="${d.name}" data-sec="${d.sec}" class="w-full py-2 rounded-lg font-semibold border border-[var(--primary)]/50 text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">
-                      啟動 ${d.sec} 秒跟練計時
+                      啟動 ${d.sec} 秒計時
                     </button>
                   </div>
                 `;
@@ -724,48 +836,48 @@
           </div>
         `;
       } else if (s === 8) {
-        // SLIDE 9: 2 STABILITY & STRENGTH DRILLS
+        // SLIDE 9: 2 STABILITY & STRENGTH DRILLS + VISUAL 3-STEP FLOW
         html = `
           <div class="slide-enter space-y-4">
             <div>
               <div class="text-xs font-bold text-[var(--primary)]">Part 4｜跟著練（2/2：穩定與強化）</div>
-              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">只放鬆很快又卡回來！接這 2 招把活動度「鎖進身體裡」</h2>
+              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">只放鬆很快又卡回來！接這 2 招把活動度鎖住</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-2.5">
                 <div class="space-y-2">
                   <div class="rounded-xl overflow-hidden bg-[#0e1625] border border-[var(--border)] p-1"><img src="${HIP_IMGS.ex_clamshell}" alt="側躺貝殼式 3D 示範" class="w-full h-44 object-contain block" /></div>
-                  <div class="flex items-center justify-between"><span class="text-sm font-bold">1. 側躺貝殼式（喚醒臀中肌）</span><span class="font-mono text-[var(--primary)]">15下/邊×3組</span></div>
-                  <p class="leading-relaxed">側躺屈膝 45°–60°（髖屈 ≤90° 避開前側夾擠），骨盆鎖穩絕不往後倒，慢抬上膝停 2 秒再慢放，感受褲子後口袋外上角微痠發熱。</p>
-                  <div class="text-[var(--muted-foreground)]">漸進方式：先徒手控制 2 週 → 再套輕彈力帶於膝上。</div>
+                  <div class="flex items-center justify-between"><span class="text-sm font-bold">1. 側躺貝殼式（臀中肌）</span><span class="font-mono text-[var(--primary)]">15下/邊×3組</span></div>
+                  <p class="leading-relaxed">側躺屈膝 45°–60°，骨盆鎖穩不後倒，慢抬上膝停 2 秒，感受後口袋外上角微痠。</p>
                 </div>
-                <button type="button" data-start-timer="側躺貝殼式" data-sec="45" class="w-full py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">啟動 45 秒跟練計時</button>
+                <button type="button" data-start-timer="側躺貝殼式" data-sec="45" class="w-full py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">啟動 45 秒計時</button>
               </div>
-              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-2.5">
                 <div class="space-y-2">
                   <div class="rounded-xl overflow-hidden bg-[#0e1625] border border-[var(--border)] p-1"><img src="${HIP_IMGS.ex_hinge}" alt="徒手髖鉸鏈 3D 示範" class="w-full h-44 object-contain block" /></div>
-                  <div class="flex items-center justify-between"><span class="text-sm font-bold">2. 徒手髖鉸鏈（臀大肌主導）</span><span class="font-mono text-[var(--primary)]">12下×3組</span></div>
-                  <p class="leading-relaxed">雙腳與肩同寬、膝微彎，腰背保持自然中立筆直，把屁股水平往後牆推，感受大腿後側拉長緊實，再用屁股夾緊站直。</p>
-                  <div class="text-[var(--muted-foreground)]">小技巧：背後靠掃把維持「後腦勺・上背・薦骨」三點貼齊。</div>
+                  <div class="flex items-center justify-between"><span class="text-sm font-bold">2. 徒手髖鉸鏈（臀大肌）</span><span class="font-mono text-[var(--primary)]">12下×3組</span></div>
+                  <p class="leading-relaxed">膝微彎、腰背打直，屁股水平往後牆推，感受腿後拉長再用臀部夾直起身。</p>
                 </div>
-                <button type="button" data-start-timer="徒手髖鉸鏈" data-sec="45" class="w-full py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">啟動 45 秒跟練計時</button>
+                <button type="button" data-start-timer="徒手髖鉸鏈" data-sec="45" class="w-full py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">啟動 45 秒計時</button>
               </div>
             </div>
-            <div class="p-3.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 text-xs leading-relaxed">
-              <strong>練完記得回測！</strong>做完剛剛的 90/90 雨刷＋貝殼式後，再做一次第 7 頁的簡易測試，觀察左右卡感有沒有稍微變順。記住：短期變順是神經張力調節，持續 2–4 週漸進訓練才能真正建立耐力！
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong class="text-[var(--primary)]">① 解卡</strong><div class="text-[11px] text-[var(--muted-foreground)]">90/90 雨刷</div></div>
+              <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong class="text-[var(--primary)]">② 鎖穩</strong><div class="text-[11px] text-[var(--muted-foreground)]">貝殼式＋鉸鏈</div></div>
+              <div class="p-2 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/35"><strong class="text-[var(--primary)]">③ 回測</strong><div class="text-[11px] text-[var(--muted-foreground)]">持續 2–4 週建立耐力</div></div>
             </div>
           </div>
         `;
       } else {
-        // SLIDE 10: QUICK QUIZ & CLASS SUMMARY
+        // SLIDE 10: QUICK QUIZ & VISUAL DAILY ROUTINE
         const qs = [
           {
-            id: 'q1', q: '問題 1｜最近覺得髖關節左右旋轉卡卡的，下列哪個觀念最正確？',
+            id: 'q1', q: '問題 1｜最近覺得髖關節左右旋轉卡卡的，哪個觀念最正確？',
             opts: [
-              { t: '一定是髂腰肌太短，每天拼命硬拉弓箭步 10 分鐘就好', ok: false, exp: '「卡」可能是旋轉活動度、神經控制、肌力不足或骨性結構角度所致，硬拉單一肌群未必對症。' },
-              { t: '先在無痛範圍練 90/90 旋轉控制並搭配臀肌穩定訓練，再漸進負荷', ok: true, exp: '正確！同時處理旋轉活動度控制與深層穩定肌耐力，並遵守疼痛 ≤3/10 原則最安全有效。' },
-              { t: '用按摩球死命壓屁股正中央直到腳麻，才能把深層筋壓開', ok: false, exp: '深臀下方是坐骨神經，出現電麻是神經受壓警訊，必須立刻移開！' },
-              { t: '只要一次體感回測變順了，就代表深層肌已經完全練強', ok: false, exp: '單次變順屬於短期神經張力調節，真正肌力與組織適應需要數週漸進訓練。' }
+              { t: '一定是髂腰肌太短，每天硬拉弓箭步 10 分鐘就好', ok: false, exp: '「卡」可能是旋轉控制、肌力不足或骨型所致，硬拉單一肌群未必對症。' },
+              { t: '先在無痛範圍練 90/90 旋轉控制並搭配臀肌穩定，再漸進負荷', ok: true, exp: '正確！活動度控制＋深層穩定肌耐力，並遵守痛感 ≤3/10 原則最安全。' },
+              { t: '用按摩球死命壓屁股正中央直到腳麻，把深層筋壓開', ok: false, exp: '深臀下方是坐骨神經，出現電麻是受壓警訊，請立刻移開！' },
+              { t: '只要一次回測變順，就代表深層肌已經完全練強', ok: false, exp: '單次變順是短期神經張力調節，真正肌力適應需要數週訓練。' }
             ]
           },
           {
@@ -773,7 +885,7 @@
             opts: [
               { t: '兩者是同一條肌肉的不同俗稱', ok: false, exp: '完全不同條！起止點、神經支配與主要動作都不一樣。' },
               { t: '髂腰肌只負責後伸，內收肌只負責外展', ok: false, exp: '方向剛好相反！' },
-              { t: '髂腰肌在前側負責抬大腿（屈髖）；內收肌群在內側負責夾腿，且深蹲底部能協同伸髖', ok: true, exp: '完全正確！這也是 CSCS 基礎解剖必考的肌群分工觀念。' },
+              { t: '髂腰肌在前側抬腿（屈髖）；內收肌群在內側夾腿，且深蹲底部協同伸髖', ok: true, exp: '完全正確！這也是 CSCS 基礎解剖必考的分工觀念。' },
               { t: '兩者都完全不參與深蹲動作', ok: false, exp: '深蹲時大收肌與髂腰肌都在不同階段參與控制與發力。' }
             ]
           }
@@ -782,7 +894,7 @@
           <div class="slide-enter space-y-4">
             <div>
               <div class="text-xs font-bold text-[var(--primary)]">下課前 1 分鐘｜隨堂驗收</div>
-              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">確認你真的帶走了這堂課的核心觀念！</h2>
+              <h2 class="text-xl sm:text-2xl font-bold mt-0.5">確認你帶走了這堂課的核心觀念！</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
               ${qs.map(q => {
@@ -807,8 +919,9 @@
                 `;
               }).join('')}
             </div>
-            <div class="p-3.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/35 text-xs flex flex-wrap items-center justify-between gap-2">
-              <span><strong>恭喜完成第 1 堂課！</strong> 每天花 3 分鐘：90/90 雨刷 8 次 → 貝殼式 15 下 → 髖鉸鏈 10 下。喜歡這種投影片上課模式的話，告訴我下一堂想開哪個部位！</span>
+            <div class="p-3 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/35 text-xs flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-[var(--primary)]">🎉 每日 3 分鐘課表：</span>
+              <span class="font-medium">① 90/90 雨刷 8 次 → ② 貝殼式 15 下 → ③ 髖鉸鏈 10 下</span>
             </div>
           </div>
         `;
