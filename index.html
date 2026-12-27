@@ -2386,6 +2386,9 @@
         addPart('lower_trap', '中／下斜方肌', 'Middle & Lower Trapezius', 'superficial', C_WEAK, E_WEAK, '抗圓肩與膏肓痛的關鍵穩定基座。', mb => {
           mb.addTube([0.04, -0.34, -0.18], [0.18, -0.06, -0.26], [0.34, 0.20, -0.26], 0.042, 0.105, 14, 14, 'muscle');
         });
+        addPart('pec_major_m', '胸大肌（點我剝開看底下的胸小肌！）', 'Pectoralis Major', 'superficial', C_TIGHT, E_TIGHT, '覆蓋胸前的大片扇形推舉肌；點一下剝除就能看見藏在底下的胸小肌與臂神經叢！', mb => {
+          mb.addTube([0.06, 0.16, 0.27], [0.30, 0.12, 0.26], [0.54, 0.06, 0.08], 0.062, 0.115, 14, 12, 'muscle');
+        });
         addPart('deltoid', '三角肌（肩膀表層）', 'Deltoid', 'superficial', C_MUSC, E_NONE, '包覆肩關節外層，點一下剝除可看到底下的旋轉肌群與肱骨頭！', mb => {
           mb.addTube([0.52, 0.28, 0.02], [0.70, 0.08, 0.02], [0.64, -0.24, 0.03], 0.06, 0.135, 14, 14, 'muscle');
         });
@@ -2651,6 +2654,12 @@
         });
         addPart('core_tra', '腹壁核心（腹橫＋腹斜肌）', 'Abdominal Core', 'deep', C_WEAK, E_WEAK, '360° 氣囊腰帶，死蟲式與鳥狗式能有效喚醒。', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.28,0.52,0.12], [s*0.34,0.18,0.22], [s*0.26,-0.22,0.18], 0.055, 0.105, 12, 12, 'muscle'));
+        });
+        addPart('adductors_m', '大腿內收肌群（大腿內側夾腿肌）', 'Hip Adductors', 'deep', C_TIGHT, E_TIGHT, '起於骨盆恥骨往下連到大腿骨內側（與前側抬腿的髂腰肌不同條！），負責夾腿與穩定骨盆。', mb => {
+          [-1,1].forEach(s => mb.addTube([s*0.08,-0.40,0.12], [s*0.18,-0.62,0.06], [s*0.28,-0.84,0.02], 0.045, 0.072, 12, 10, 'muscle'));
+        });
+        addPart('rectus_abs_m', '腹直肌（六塊肌・點我剝開看深層核心！）', 'Rectus Abdominis', 'superficial', C_MUSC, E_NONE, '位在肚子正前方的表層直條肌，點一下剝除就能看見底下的深層腹橫肌！', mb => {
+          [-1,1].forEach(s => mb.addTube([s*0.09,0.58,0.22], [s*0.09,0.16,0.25], [s*0.07,-0.34,0.20], 0.048, 0.068, 12, 10, 'muscle'));
         });
         addPart('erector', '腰段豎脊肌（點我剝開看筋膜！）', 'Lumbar Erector Spinae', 'superficial', C_TIGHT, E_TIGHT, '下背表層直條肌，點一下剝除就能看見底下的胸腰筋膜與腰椎！', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.12,0.64,-0.17], [s*0.13,0.22,-0.20], [s*0.11,-0.22,-0.18], 0.045, 0.088, 14, 12, 'muscle'));
@@ -3881,12 +3890,12 @@
         [/tfcc|三角纖維/, 'distal_rad_ulna'],
         [/diaphragm|橫膈膜/, 'diaphragm_m'],
         [/pelvic floor|骨盆底/, 'pelvic_floor_m'],
-        [/rectus abdominis|腹直肌/, 'core_tra'],
+        [/rectus abdominis|腹直肌/, 'rectus_abs_m'],
         [/intervertebral disc|椎間盤/, 'lumbar_b'],
         [/cervical disc|tmj|顳顎/, 'spine_c'],
-        [/pectoralis major|胸大肌/, 'pec_min'],
+        [/pectoralis major|胸大肌/, 'pec_major_m'],
         [/biceps tendon|二頭肌長頭/, 'humerus'],
-        [/adductor|內收肌/, 'iliopsoas'],
+        [/adductor|內收肌/, 'adductors_m'],
         [/gluteus minimus|臀小肌/, 'glute_med'],
         [/collateral ligament|mcl|lcl|副韌帶/, 'acl_pcl'],
         [/pes anserinus|鵝掌/, 'tibia_kn']
