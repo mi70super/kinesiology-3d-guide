@@ -2373,6 +2373,9 @@
         addPart('rotator_cuff', '棘下肌／旋轉肌群', 'Infraspinatus (Rotator Cuff)', 'deep', C_WEAK, E_WEAK, '貼在肩胛骨後方穩住肱骨頭，防止舉手夾擠。', mb => {
           mb.addTube([0.24, 0.06, -0.25], [0.42, 0.12, -0.20], [0.58, 0.16, -0.06], 0.042, 0.095, 12, 12, 'muscle');
         });
+        addPart('rhomboids_m', '菱形肌（膏肓處深層肌）', 'Rhomboids', 'deep', C_WEAK, E_WEAK, '藏在中斜方肌深層、連接胸椎與肩胛骨內側緣，圓肩時常處於拉長型緊繃。', mb => {
+          mb.addTube([0.03, 0.20, -0.15], [0.14, 0.12, -0.20], [0.22, 0.02, -0.22], 0.036, 0.075, 10, 10, 'muscle');
+        });
         addPart('serratus', '前鋸肌（肩胛上轉引擎）', 'Serratus Anterior', 'deep', C_WEAK, E_WEAK, '包覆側肋連接肩胛內緣，靠牆滑手可精準喚醒。', mb => {
           mb.addTube([0.22, -0.06, -0.20], [0.44, -0.12, 0.04], [0.34, -0.16, 0.22], 0.04, 0.085, 12, 12, 'muscle');
         });
@@ -2478,6 +2481,9 @@
         addPart('carpal_tunnel_lig', '腕橫韌帶（腕隧道屋頂）', 'Transverse Carpal Ligament', 'fascia', C_FASCIA, E_FASCIA, '橫跨腕骨前方的厚實白色韌帶，與腕骨共同圍成「腕隧道」。', mb => {
           mb.addTube([-0.16, -0.30, 0.02], [0.0, -0.30, 0.11], [0.16, -0.30, 0.02], 0.036, 0.042, 12, 10, 'smooth');
         });
+        addPart('tfcc_disc', '三角纖維軟骨複合體（TFCC）', 'TFCC (Ulnar Wrist Cushion)', 'fascia', [0.35, 0.78, 0.96], [0.06, 0.18, 0.25], '位在手腕小指側尺骨頭上方的避震軟骨墊，撐地或轉手腕小指側刺痛常見主角。', mb => {
+          mb.addEll([-0.11, -0.39, 0.0], 0.048, 0.024, 0.045);
+        });
         addPart('a1_pulleys', '屈指肌腱與 A1 滑車（板機指位置）', 'Flexor Tendons & A1 Pulleys', 'fascia', [0.96, 0.62, 0.56], [0.18, 0.05, 0.05], '掌指關節掌側的環狀肌腱鞘，發炎卡住就會產生「板機指」彈響！', mb => {
           [0.12, 0.02, -0.07, -0.16].forEach(x => {
             mb.addTube([x - 0.03, 0.18, 0.10], [x, 0.18, 0.14], [x + 0.03, 0.18, 0.10], 0.014, 0.016, 8, 8, 'smooth');
@@ -2530,6 +2536,10 @@
         addPart('acl_pcl', '前／後十字韌帶（ACL / PCL）', 'ACL & PCL Cruciate Ligaments', 'fascia', [0.98, 0.52, 0.48], [0.22, 0.05, 0.05], '膝關節正中央交叉的兩條強韌纜繩，防止小腿過度往前滑脫或扭轉！', mb => {
           mb.addTube([0.05, 0.08, -0.06], [0.0, 0.0, 0.0], [-0.04, -0.08, 0.06], 0.022, 0.022, 10, 8, 'smooth');
           mb.addTube([-0.05, 0.08, 0.04], [0.0, 0.0, -0.02], [0.04, -0.08, -0.08], 0.022, 0.022, 10, 8, 'smooth');
+        });
+        addPart('mcl_lcl', '內／外側副韌帶（MCL / LCL）', 'Medial & Lateral Collateral Ligaments', 'fascia', C_FASCIA, E_FASCIA, '位在膝蓋正內側與正外側的左右防護帶，防止膝蓋側面晃動或過度內塌！', mb => {
+          mb.addTube([-0.14, 0.10, -0.01], [-0.15, -0.02, -0.01], [-0.13, -0.18, -0.02], 0.022, 0.026, 10, 8, 'smooth');
+          mb.addTube([0.14, 0.10, -0.02], [0.16, -0.02, -0.05], [0.18, -0.16, -0.08], 0.020, 0.022, 10, 8, 'smooth');
         });
         addPart('patellar_t', '髕腱與髂脛束（ITB）', 'Patellar Tendon & IT Band', 'fascia', C_FASCIA, E_FASCIA, '前方連結膝蓋骨到小腿，外側則是寬厚筋膜帶（勿直接硬滾 ITB）。', mb => {
           mb.addTube([0, 0.04, 0.16], [0, -0.10, 0.13], [0, -0.24, 0.06], 0.045, 0.038, 10, 8, 'smooth');
@@ -3535,7 +3545,7 @@
 
               <div class="space-y-2">
                 ${list.map(item => {
-                  const matchedPart = findMatching3DPart(item, parts);
+                  const matchedPart = findMatching3DPart(item, parts, state.anatSubTab);
                   const isMatchedSel = matchedPart && state.selectedPartKey === matchedPart.key;
                   return `
                   <div data-dict-card="1" class="p-3 rounded-xl bg-[var(--background)] border ${isMatchedSel ? 'border-amber-400 bg-amber-400/5' : (item.warn ? 'border-[var(--error)]/40 bg-[var(--error)]/5' : 'border-[var(--border)]')} space-y-1.5">
@@ -3855,58 +3865,62 @@
     // =========================================================================
     // 5. EVENTS (Silky-smooth Sliders, Name-to-3D Highlight & Speech!)
     // =========================================================================
-    function findMatching3DPart(item, parts) {
+    function findMatching3DPart(item, parts, cat) {
       if (!item || !parts || !parts.length) return null;
-      const stop = new Set(['muscle', 'muscles', 'nerve', 'nerves', 'bone', 'bones', 'joint', 'tendon', 'tendons', 'fascia', 'ligament', 'deep', 'upper', 'lower', 'middle', 'anterior', 'posterior', 'medial', 'lateral', 'and', 'the', 'with']);
+      // Strict layer-category guard: NEVER highlight a nerve for a muscle, or a bone for a tendon!
+      const allowedLayers = cat === 'bones' ? ['bone']
+        : (cat === 'muscles' ? ['superficial', 'deep']
+        : (cat === 'fascia' ? ['fascia']
+        : (cat === 'nerves' ? ['nerve'] : null)));
+      const pool = allowedLayers ? parts.filter(p => allowedLayers.includes(p.layer)) : parts;
+      if (!pool.length) return null;
+
+      // Exact explicit overrides for crystal-clear 1-to-1 accuracy
+      const fullTxt = ((item.en || '') + ' ' + (item.zh || '')).toLowerCase();
+      const exactMap = [
+        [/transversus abdominis|腹橫肌/, 'core_tra'],
+        [/rectus abdominis|腹直肌/, 'rectus_abs_m'],
+        [/diaphragm|橫膈膜/, 'diaphragm_m'],
+        [/pelvic floor|骨盆底/, 'pelvic_floor_m'],
+        [/multifidus|多裂肌/, 'multifidus_m'],
+        [/piriformis|梨狀肌/, 'piriformis_m'],
+        [/hip adductors|大腿內收肌/, 'adductors_m'],
+        [/pectoralis major|胸大肌/, 'pec_major_m'],
+        [/pectoralis minor|胸小肌/, 'pec_min'],
+        [/rhomboids|菱形肌/, 'rhomboids_m'],
+        [/tfcc|三角纖維/, 'tfcc_disc'],
+        [/collateral ligament|mcl|lcl|副韌帶/, 'mcl_lcl'],
+        [/intrinsic foot|屈趾短肌|足底內在肌/, 'fdb_m'],
+        [/plantar nerve|足底神經/, 'plantar_n'],
+        [/abductor hallucis|拇趾外展肌/, 'abductor_hal'],
+        [/adductor hallucis|拇趾內收肌/, 'adductor_hal'],
+        [/abductor digiti|小趾外展肌/, 'abductor_dm']
+      ];
+      for (const [re, key] of exactMap) {
+        if (re.test(fullTxt)) {
+          const hit = pool.find(p => p.key === key);
+          if (hit) return hit;
+        }
+      }
+
+      const stop = new Set(['muscle', 'muscles', 'nerve', 'nerves', 'bone', 'bones', 'joint', 'tendon', 'tendons', 'fascia', 'ligament', 'deep', 'upper', 'lower', 'middle', 'anterior', 'posterior', 'medial', 'lateral', 'and', 'the', 'with', 'long', 'short']);
       const itemWords = (item.en || '').toLowerCase().match(/[a-z]{4,}/g) || [];
       const itemZh = (item.zh || '').replace(/（.*?）|\(.*?\)/g, '');
       let best = null, bestScore = 0;
-      parts.forEach(p => {
+      pool.forEach(p => {
         let score = 0;
         const pEn = (p.en || '').toLowerCase();
         const pZh = (p.zh || '').replace(/（.*?）|\(.*?\)/g, '');
         itemWords.forEach(w => {
-          if (!stop.has(w) && pEn.includes(w)) score += 4;
-          else if (stop.has(w) && pEn.includes(w)) score += 0.5;
+          if (!stop.has(w) && pEn.includes(w)) score += 5;
         });
         for (let i = 0; i < itemZh.length - 1; i++) {
           const bi = itemZh.slice(i, i + 2);
-          if (!/[與及和、／]/.test(bi) && pZh.includes(bi)) score += 3;
+          if (!/[與及和、／肌骨神經韌帶筋膜關節]/.test(bi) && pZh.includes(bi)) score += 4;
         }
         if (score > bestScore) { bestScore = score; best = p; }
       });
-      if (bestScore >= 3) return best;
-      // Clean anatomical region aliases for closely adjacent structures
-      const fullTxt = ((item.en || '') + ' ' + (item.zh || '')).toLowerCase();
-      const aliasRules = [
-        [/transversus|oblique|腹橫|腹斜/, 'core_tra'],
-        [/multifidus|多裂/, 'multifidus_m'],
-        [/piriformis|梨狀/, 'piriformis_m'],
-        [/occipital|枕骨|longus colli|頸長|深層頸屈/, 'spine_c'],
-        [/rib cage|sternum|肋骨|胸廓/, 'serratus'],
-        [/rhomboid|菱形|latissimus|背闊/, 'lower_trap'],
-        [/clavipectoral|胸鎖筋膜|上背深層筋膜/, 'pec_min'],
-        [/bursa|滑囊/, 'capsule_sh'],
-        [/tfcc|三角纖維/, 'distal_rad_ulna'],
-        [/diaphragm|橫膈膜/, 'diaphragm_m'],
-        [/pelvic floor|骨盆底/, 'pelvic_floor_m'],
-        [/rectus abdominis|腹直肌/, 'rectus_abs_m'],
-        [/intervertebral disc|椎間盤/, 'lumbar_b'],
-        [/cervical disc|tmj|顳顎/, 'spine_c'],
-        [/pectoralis major|胸大肌/, 'pec_major_m'],
-        [/biceps tendon|二頭肌長頭/, 'humerus'],
-        [/adductor|內收肌/, 'adductors_m'],
-        [/gluteus minimus|臀小肌/, 'glute_med'],
-        [/collateral ligament|mcl|lcl|副韌帶/, 'acl_pcl'],
-        [/pes anserinus|鵝掌/, 'tibia_kn']
-      ];
-      for (const [re, targetKey] of aliasRules) {
-        if (re.test(fullTxt)) {
-          const hit = parts.find(p => p.key === targetKey);
-          if (hit) return hit;
-        }
-      }
-      return null;
+      return bestScore >= 4 ? best : null;
     }
 
     function syncPartChipStyles() {
