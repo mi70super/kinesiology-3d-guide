@@ -1232,15 +1232,11 @@
       else if (part.layer === 'deep') a = Math.max(0, Math.min(1, (50 - v) / 25));
       else if (part.layer === 'fascia') a = Math.max(0, Math.min(1, (75 - v) / 25));
       else if (part.layer === 'nerve') a = Math.max(0, Math.min(1, (100 - v) / 25));
-      // If a part is selected by name, ensure it shines solidly & make outer covering layers X-ray translucent!
-      if (state.selectedPartKey) {
+      // Spotlight X-ray mode: when a part is selected by name, ONLY it stays 100% solid & glowing,
+      // while EVERY other part becomes crisp see-through X-ray glass (0.20) so you can't miss it!
+      if (state.selectedPartKey && !state.hiddenParts.includes(state.selectedPartKey)) {
         if (part.key === state.selectedPartKey) return 1.0;
-        const sel = glCtx && glCtx.parts ? glCtx.parts.find(x => x.key === state.selectedPartKey) : null;
-        if (sel && !state.hiddenParts.includes(sel.key)) {
-          if ((LAYER_DEPTH[sel.layer] || 0) > (LAYER_DEPTH[part.layer] || 0)) {
-            a = Math.min(a, 0.22);
-          }
-        }
+        return Math.min(a, 0.20);
       }
       return a;
     }
@@ -1308,10 +1304,12 @@
       gl.uniformMatrix4fv(locs.uMVP, false, mvp);
       gl.uniformMatrix4fv(locs.uMV, false, mv);
 
+      const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.008);
       const drawOne = (p, alpha) => {
         const isSel = state.selectedPartKey === p.key;
-        const col = isSel ? [0.98, 0.86, 0.30] : p.color;
-        const em = isSel ? [0.45, 0.35, 0.05] : p.emissive;
+        // Unmistakable pulsing neon cyan-aqua spotlight glow!
+        const col = isSel ? [0.15 + 0.25 * pulse, 0.96, 0.82 + 0.16 * pulse] : p.color;
+        const em = isSel ? [0.10 + 0.15 * pulse, 0.55 + 0.25 * pulse, 0.45 + 0.20 * pulse] : p.emissive;
         const striation = (p.layer === 'superficial' || p.layer === 'deep') ? 1.0 : 0.0;
         const shininess = p.layer === 'bone' ? 48.0 : (p.layer === 'nerve' ? 56.0 : 26.0);
         gl.bindBuffer(gl.ARRAY_BUFFER, p.buf.vb); gl.enableVertexAttribArray(locs.aPos); gl.vertexAttribPointer(locs.aPos, 3, gl.FLOAT, false, 0, 0);
