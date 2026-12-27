@@ -182,8 +182,8 @@
         "anatImg": "upper",
         "cmpImg": "cmp_posture",
         "cmpTitle": "頸部動作對比：烏龜頸（頭前傾）vs 水平收下巴對位",
-        "cmpBad": "頭部每往前傾 30°–45°，頸椎承受力矩暴增約 3–4 倍；枕下肌與上斜方肌長期拉長硬撐，深層頸屈肌（頸長肌）卻休眠無力。",
-        "cmpGood": "耳垂對齊肩膀中心、眼神看前方水平輕微收下巴，深層頸屈肌穩住頸椎弧度，肩頸自然鬆一半！",
+        "cmpBad": "頭前傾角度越大，頸後肌群需對抗的力臂與負荷會顯著增加（屬生物力學簡化估算）；長期單一姿勢常伴隨深層頸屈肌耐力不足與表層肌疲勞緊繃。",
+        "cmpGood": "耳垂大致對齊肩膀中心並經常變換姿勢，讓深層頸屈肌與表層肌分工合作，有助於大幅減少局部疲勞累積。",
         "pins": [
           {
             "x": 52,
@@ -914,7 +914,8 @@
             "sec": 35,
             "match": "掌心朝上慢放屈腕離心＋側躺肩外旋"
           }
-        ]
+        ],
+        "cmpSvg": "cmp_elbow"
       },
       {
         "id": "wrist_hand",
@@ -1108,7 +1109,8 @@
             "sec": 35,
             "match": "溫和正中神經滑動與肌腱滑動"
           }
-        ]
+        ],
+        "cmpSvg": "cmp_wrist"
       },
       {
         "id": "lumbar_core",
@@ -1868,7 +1870,7 @@
             "match": "半跪姿動態踝背屈＋微屈膝推牆小腿伸展"
           },
           {
-            "title": "② 走路／下階梯腳踝容易微翻（外翻穩定）",
+            "title": "② 走路／下階梯腳踝容易向內翻船（抗內翻穩定）",
             "pre": "赤腳單腳站立 10 秒（手可輕扶牆準備），觀察腳踝會不會頻繁左右劇烈晃動。",
             "act": "做 10 次「徒手腳踝慢速外翻停 2 秒」＋「單腳站大拇趾球壓實地板 15 秒」。",
             "sec": 35,
@@ -1881,7 +1883,8 @@
             "sec": 40,
             "match": "毛巾墊趾慢速提踵（3s起2s停3s放）"
           }
-        ]
+        ],
+        "cmpSvg": "cmp_ankle"
       },
       {
         "id": "foot_toes",
@@ -2080,26 +2083,35 @@
             "sec": 35,
             "match": "縮足運動（Short Foot）＋毛巾墊趾慢速提踵"
           }
-        ]
+        ],
+        "cmpSvg": "cmp_foot"
       }
     ];
 
     const CASE_STUDIES = [
-      { id: 'c1', modId: 'shoulder', img: 'cmp_shoulder', title: '情境 1｜舉手到 90° 肩頂卡痛，一舉手就聳肩', obs: ['舉手 60°–120° 夾痛', '習慣聳肩', '久坐圓肩'], options: [
-        { text: '只拼命重壓放鬆上斜方肌，不管肩胛與旋轉肌', ok: false, exp: '上斜方肌常是代償加班，沒練穩旋轉肌與前鋸肌，隔天還是照樣聳肩！' },
-        { text: '放鬆緊繃胸小肌＋練側躺肩外旋與靠牆滑手', ok: true, exp: '正確！讓肩胛順暢上轉、旋轉肌穩住球頭，肩峰下空間自然打開。' }
+      { id: 'c1', modId: 'shoulder', img: 'cmp_shoulder', title: '情境 1｜舉手到 90° 肩頂夾痛，一舉手就明顯聳肩', obs: ['外展 60°–120° 疼痛弧', '舉手早期聳肩', '久坐辦公'], options: [
+        { text: '每天用力按壓上斜方肌到瘀青，徹底把緊繃壓開', ok: false, exp: '暴力按壓易造成組織發炎與保護性更緊，且未處理舉手時的肩胛上轉與旋轉肌控制。' },
+        { text: '立刻進行大重量肩推，把肩膀練壯就不會痛', ok: false, exp: '在 60°–120° 夾擠疼痛弧內直接負重過頭推舉，容易加重棘上肌腱與肩峰下滑囊刺激。' },
+        { text: '先在無痛角度練側躺肩外旋與面對牆前臂滑牆，並調整總訓練負荷', ok: true, exp: '正確！同時強化旋轉肌中心化控制與前鋸肌上轉協同，並在痛感 ≤3/10 範圍內漸進負荷。' },
+        { text: '完全靜止不動一個月，等完全不痛再直接恢復原本重量', ok: false, exp: '長期完全不動會讓肌腱耐受度下降，突然回到原本重量更容易復發。' }
       ]},
-      { id: 'c2', modId: 'lumbar_core', img: 'cmp_hinge', title: '情境 2｜久坐與搬重物後下背緊繃，覺得腰特別痠', obs: ['久坐起身腰僵硬', '彎腰直接圓背折腰', '下背豎脊肌硬邦邦'], options: [
-        { text: '拿硬滾筒直接用力來回滾腰椎正後方', ok: false, exp: '腰椎缺乏肋骨保護，硬滾腰椎容易刺激神經與反射性痙攣！' },
-        { text: '喚醒腹壁核心（死蟲式）＋學會用髖關節折疊（髖鉸鏈）', ok: true, exp: '正確！核心穩住腰椎、把發力還給臀肌，豎脊肌自然下班。' }
+      { id: 'c2', modId: 'lumbar_core', img: 'cmp_hinge', title: '情境 2｜搬重物與久坐後下背緊繃，彎腰時特別容易痠', obs: ['搬重物習慣圓背折腰', '久坐起身腰僵硬', '無下肢電麻或大小便異常'], options: [
+        { text: '先練徒手髖鉸鏈學會用髖關節分擔負荷，搭配死蟲／鳥狗式建立核心控制', ok: true, exp: '正確！改善搬重物時的動作策略（由髖主導）並漸進強化核心耐力，能有效分散腰椎負荷。' },
+        { text: '用硬質滾筒直接在腰椎正後方來回重壓 5 分鐘', ok: false, exp: '腰椎缺乏肋骨保護，直接重壓棘突與腰段易引發保護性痙攣與不適。' },
+        { text: '每天狂做 200 下仰臥起坐把六塊肌練硬', ok: false, exp: '反覆大幅度彎曲腰椎未必改善搬重物時的抗伸展／抗彎曲控制，反而可能增加下背疲勞。' },
+        { text: '只要下背痠就一定是椎間盤突出，絕對不能再運動', ok: false, exp: '沒有下肢神經放射痛或紅旗警訊時，多數非特異性下背緊繃可透過漸進活動與負荷管理改善。' }
       ]},
-      { id: 'c3', modId: 'foot_toes', img: 'cmp_knee', title: '情境 3｜穿包鞋走久了大拇趾內側凸骨痠、小趾被擠痛', obs: ['大拇趾往第二趾偏斜', '小趾往內擠壓', '赤腳站立內側足弓扁平'], options: [
-        { text: '拿硬球拼命用力壓大拇趾內側凸起的骨頭', ok: false, exp: '直接硬壓發炎凸骨只會越壓越腫！要先減少窄鞋擠壓並喚醒內在足肌。' },
-        { text: '改寬楦鞋＋放鬆前掌拇趾內收肌＋練腳趾瑜珈喚醒拇趾＆小趾外展肌', ok: true, exp: '正確！同時釋放拉歪的肌肉、喚醒內外側外展穩定肌與足底足弓，才治本！' }
+      { id: 'c3', modId: 'foot_toes', img: 'cmp_knee', title: '情境 3｜穿窄楦包鞋走久了大拇趾內側凸骨痠、小趾外側受擠壓', obs: ['大拇趾向第二趾偏斜', '小趾往內擠壓', '無紅腫熱痛或糖尿病史'], options: [
+        { text: '拿硬高爾夫球用力按壓大拇趾內側最凸起的骨頭', ok: false, exp: '直接硬壓骨突只會刺激滑囊與骨膜發炎，越壓越腫痛！' },
+        { text: '靠單純多做幾次小腿拉筋就能把歪掉的骨頭拉直', ok: false, exp: '結構偏移無法靠單一伸展拉直，需要鞋具空間＋足部內在肌控制＋負荷管理多管齊下。' },
+        { text: '每天赤腳高強度跑 10 公里強迫足弓變強', ok: false, exp: '未經漸進適應突然暴增赤腳衝擊量，極易引發蹠骨疲勞性骨折或足底筋膜過勞。' },
+        { text: '改穿寬楦鞋減少擠壓，溫和放鬆前掌橫弓並漸進練習腳趾瑜珈與縮足運動', ok: true, exp: '正確！先移除外在窄鞋壓迫，再喚醒拇趾與小趾外展肌及足底內在肌耐力，安全且務實。' }
       ]},
-      { id: 'c4', modId: 'wrist_hand', img: 'hand', title: '情境 4｜長輩或上班族滑手機／打字久了，前三指半夜麻醒', obs: ['大拇指、食指、中指麻木', '手腕長期過度向上折', '大魚際緊繃'], options: [
-        { text: '用力重壓手腕掌側正中央想把筋推開', ok: false, exp: '手腕掌側正中央就是腕隧道與正中神經！重壓只會加重神經水腫。' },
-        { text: '調整手腕回平直中立位＋溫和揉鬆大魚際肉球（持續麻木須就醫評估）', ok: true, exp: '正確！減少腕隧道壓迫才是關鍵，若已出現夜間麻醒或肉球萎縮應及早就醫。' }
+      { id: 'c4', modId: 'ankle_calf', img: 'cmp_knee', title: '情境 4｜曾有腳踝內翻扭傷病史，現在下階梯偶爾覺得腳踝微晃、深蹲腳跟易翹', obs: ['舊扭傷後已無急性紅腫', '單腳站腳踝微晃', '膝碰牆背屈距離短'], options: [
+        { text: '只加強小腿後側大重量提踵，不用管背屈與平衡', ok: false, exp: '未處理背屈受限與本體感覺／腓骨肌抗內翻反應，習慣性扭傷風險仍偏高。' },
+        { text: '搭配貼牆動態踝背屈改善活動度，並漸進訓練腓骨肌抗內翻與單腳平衡控制', ok: true, exp: '正確！腳踝扭傷多為「內翻」，訓練外側腓骨肌的「抗內翻穩定」與距骨背屈活動度最關鍵。' },
+        { text: '以後所有運動都穿超高硬底鞋完全鎖死腳踝，再也不練腳踝力量', ok: false, exp: '過度依賴外部支撐而缺乏漸進肌力與本體感覺重建，脫掉護具後反而更不穩。' },
+        { text: '用力按壓小腿外側最上方骨頭（腓骨頭）來放鬆腳踝', ok: false, exp: '腓骨頭後方緊貼「腓總神經」，重壓可能導致腳背麻木或垂足，屬按壓避雷區！' }
       ]}
     ];
 
@@ -3258,6 +3270,97 @@
     }
 
     // =========================================================================
+    // 3.7 BESPOKE STEP-2 BIOMECHANICS SPLIT DIAGRAMS (Zero Mismatched Photos!)
+    // =========================================================================
+    function renderBiomechSVG(key) {
+      const wrap = (leftBody, rightBody, leftCap, rightCap) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" class="w-full h-auto block bg-[#0e1625]">
+        <defs>
+          <linearGradient id="bgL_${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a1219"/><stop offset="100%" stop-color="#0e1625"/></linearGradient>
+          <linearGradient id="bgR_${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f2538"/><stop offset="100%" stop-color="#0e1625"/></linearGradient>
+          <marker id="arR_${key}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#f87171"/></marker>
+          <marker id="arB_${key}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/></marker>
+        </defs>
+        <rect x="0" y="0" width="318" height="280" fill="url(#bgL_${key})"/>
+        <rect x="322" y="0" width="318" height="280" fill="url(#bgR_${key})"/>
+        <line x1="320" y1="0" x2="320" y2="280" stroke="#334155" stroke-width="3"/>
+        <g>${leftBody}</g>
+        <g transform="translate(322,0)">${rightBody}</g>
+        <rect x="14" y="236" width="290" height="30" rx="8" fill="#0b1120" fill-opacity="0.88"/>
+        <text x="159" y="255" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700" font-family="sans-serif">${leftCap}</text>
+        <rect x="336" y="236" width="290" height="30" rx="8" fill="#0b1120" fill-opacity="0.88"/>
+        <text x="481" y="255" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700" font-family="sans-serif">${rightCap}</text>
+      </svg>`;
+
+      const M = {
+        cmp_elbow: wrap(
+          `<path d="M70,68 L70,148 L210,148 L244,112" stroke="#94a3b8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+           <circle cx="84" cy="148" r="18" fill="#ef4444" opacity="0.65"/><circle cx="84" cy="148" r="8" fill="#fca5a5"/>
+           <path d="M98,144 L204,144" stroke="#f87171" stroke-width="10" stroke-linecap="round"/>
+           <path d="M220,104 L248,96" stroke="#f87171" stroke-width="3" marker-end="url(#arR_cmp_elbow)"/>
+           <text x="158" y="102" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">手腕過度折腕＋肩失穩</text>
+           <text x="86" y="188" text-anchor="middle" fill="#f87171" font-size="11" font-weight="700">外上髁拉扯過勞</text>`,
+          `<path d="M70,68 L70,148 L252,148" stroke="#94a3b8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+           <circle cx="70" cy="76" r="16" fill="#38bdf8" opacity="0.7"/>
+           <path d="M100,148 L216,148" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+           <text x="164" y="102" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">近端肩穩＋手腕平直中立</text>
+           <text x="164" y="188" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">張力均勻分散、手肘減壓</text>`,
+          '❌ 反覆折腕抓握 → 負荷集中於手肘外上髁',
+          '✅ 手腕中立平直 ＋ 肩胛穩定分散扭力'
+        ),
+        cmp_wrist: wrap(
+          `<path d="M46,158 L168,158 L236,102" stroke="#94a3b8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+           <ellipse cx="174" cy="154" rx="22" ry="15" fill="#ef4444" opacity="0.65"/>
+           <path d="M138,158 L174,158 L226,112" stroke="#fbbf24" stroke-width="4" stroke-dasharray="4 3" fill="none"/>
+           <text x="160" y="88" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">過度伸腕折角 → 腕隧道變窄</text>
+           <text x="174" y="196" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">正中神經受壓迫風險上升</text>`,
+          `<path d="M46,154 L180,154 Q226,154 256,174" stroke="#94a3b8" stroke-width="22" stroke-linecap="round" fill="none"/>
+           <ellipse cx="174" cy="154" rx="22" ry="15" fill="#38bdf8" opacity="0.55"/>
+           <path d="M126,154 L236,158" stroke="#38bdf8" stroke-width="4" fill="none"/>
+           <text x="160" y="88" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700">手腕中立＋五指自然微彎功能位</text>
+           <text x="174" y="196" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">腕隧道空間充足、肌腱順暢滑動</text>`,
+          '❌ 長時間折腕打字／撐地壓迫腕隧道',
+          '✅ 手腕中立平直、手指如輕握球之功能位'
+        ),
+        cmp_ankle: wrap(
+          `<path d="M130,52 L130,158 L170,192 L222,192" stroke="#94a3b8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+           <path d="M116,74 L116,152" stroke="#ef4444" stroke-width="11" stroke-linecap="round"/>
+           <circle cx="144" cy="156" r="14" fill="#ef4444" opacity="0.7"/>
+           <path d="M148,136 Q184,142 190,172" fill="none" stroke="#f87171" stroke-width="3" marker-end="url(#arR_cmp_ankle)"/>
+           <text x="206" y="112" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="700">比目魚肌緊／前踝卡</text>
+           <text x="206" y="130" text-anchor="middle" fill="#fca5a5" font-size="11">易腳跟翹起或內翻扭傷</text>`,
+          `<path d="M122,52 L166,158 L166,192 L236,192" stroke="#94a3b8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+           <path d="M150,74 L176,152" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+           <circle cx="166" cy="162" r="14" fill="#38bdf8" opacity="0.65"/>
+           <path d="M148,118 L184,118" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arB_cmp_ankle)"/>
+           <text x="210" y="96" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="700">膝順暢前推＋腳跟貼地</text>
+           <text x="210" y="114" text-anchor="middle" fill="#7dd3fc" font-size="11">腓骨肌主動抗內翻穩定</text>`,
+          '❌ 踝背屈受限＋腓骨肌抗內翻反應慢',
+          '✅ 距骨後滑背屈順暢＋腓骨肌抗內翻護航'
+        ),
+        cmp_foot: wrap(
+          `<ellipse cx="158" cy="164" rx="46" ry="52" fill="#475569"/>
+           <path d="M132,148 L120,104 L148,70" stroke="#f87171" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+           <circle cx="118" cy="106" r="14" fill="#ef4444" opacity="0.8"/>
+           <path d="M188,148 L200,114 L182,86" stroke="#f87171" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+           <circle cx="200" cy="116" r="10" fill="#ef4444" opacity="0.75"/>
+           <text x="72" y="96" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">第一蹠骨內凸</text>
+           <text x="72" y="112" text-anchor="middle" fill="#fca5a5" font-size="10.5">(拇趾外翻)</text>
+           <text x="246" y="106" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">第五蹠骨外凸</text>
+           <text x="246" y="122" text-anchor="middle" fill="#fca5a5" font-size="10.5">(小趾內翻)</text>`,
+          `<ellipse cx="158" cy="164" rx="48" ry="52" fill="#475569"/>
+           <path d="M126,154 L120,70" stroke="#38bdf8" stroke-width="18" stroke-linecap="round"/>
+           <path d="M146,144 L146,66 M164,144 L166,72 M180,148 L186,84 M194,154 L204,100" stroke="#cbd5e1" stroke-width="11" stroke-linecap="round"/>
+           <circle cx="122" cy="126" r="8" fill="#38bdf8"/><circle cx="192" cy="134" r="8" fill="#38bdf8"/><circle cx="158" cy="196" r="8" fill="#38bdf8"/>
+           <text x="74" y="88" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">拇趾外展肌拉直</text>
+           <text x="248" y="98" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">五趾自然張開</text>`,
+          '❌ 窄鞋擠壓＋橫弓塌陷 → 拇趾外翻＆小趾內翻',
+          '✅ 足底三點支撐＋內外側外展肌穩定五趾'
+        )
+      };
+      return M[key] || '';
+    }
+
+    // =========================================================================
     // 4. VIEWS RENDERING (100% Traditional Chinese)
     // =========================================================================
     function renderNav() {
@@ -3348,7 +3451,7 @@
                 </div>
                 <p class="leading-relaxed">${state.introWorkerGood
                   ? '🔵 深層地基穩穩鎖住關節，表層大肌肉只要輕鬆負責動作，不會 24 小時僵硬。'
-                  : '🔴 久坐或舊傷休眠（AMI）讓地基沒出力，表層肩頸／下背被迫兼差硬撐 → 形成「拉長型緊繃」，不能只拉筋！'}</p>
+                  : '🔴 肌力／耐力不足、神經募集時序延遲或疼痛抑制（AMI）常讓深層穩定貢獻下降，表層肌被迫承擔更多負荷 → 不能只靠拉筋放鬆，還要配合漸進訓練！'}</p>
               </div>
 
               <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
@@ -3411,7 +3514,7 @@
         const anatTabs = [
           { k: 'bones', label: '🦴 骨骼', cnt: mod.anatomy.bones.length },
           { k: 'muscles', label: '💪 肌肉', cnt: mod.anatomy.muscles.length },
-          { k: 'fascia', label: '🕸️ 筋膜', cnt: mod.anatomy.fascia.length },
+          { k: 'fascia', label: '🕸️ 韌帶筋膜', cnt: mod.anatomy.fascia.length },
           { k: 'nerves', label: '⚡ 神經', cnt: mod.anatomy.nerves.length }
         ];
         const list = mod.anatomy[state.anatSubTab] || mod.anatomy.muscles;
@@ -3441,7 +3544,7 @@
                   <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 pointer-events-none">
                     <span class="px-2 py-0.5 rounded bg-black/75 text-white text-xs font-semibold">${({foot:'🦶 左足底與五趾特寫｜內側＝大拇趾・第一蹠骨 ｜ 外側＝小趾・第五蹠骨', ankle:'🦶 左小腿與腳踝特寫｜內側＝大拇趾・脛骨 ｜ 外側＝小趾・腓骨', knee:'🦵 左膝關節微彎 30°｜前＝髕骨・VMO ｜ 內＝半月板・十字韌帶', hand:'✋ 左手掌微彎功能位｜大拇指側＝大魚際・舟狀骨 ｜ 小指側＝尺神經', arm:'💪 左手肘微彎 60°｜前＝二頭肌 ｜ 外＝網球肘 ｜ 內＝尺神經麻筋', upper:'💪 左側肩頸上背特寫｜內側＝脊椎 ｜ 外側＝肩關節', core:'🦴 腰椎與骨盆雙側特寫｜前＝腹壁 ｜ 後＝豎脊肌・坐骨神經'})[mod.dissectionKey] || ''}</span>
                     <span class="px-2 py-0.5 rounded bg-black/65 text-yellow-300 text-xs">⚡ 黃線＝神經</span>
-                    <span class="px-2 py-0.5 rounded bg-black/65 text-white text-xs">⚪ 白帶＝筋膜肌腱</span>
+                    <span class="px-2 py-0.5 rounded bg-black/65 text-white text-xs">⚪ 白帶＝韌帶/軟骨/筋膜</span>
                   </div>
                   <div class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded bg-black/65 text-white/90 text-xs pointer-events-none">
                     ${state.peelMode==='peel' ? '👆 拖曳 360° 旋轉 ｜ 直接「點」肌肉/筋膜一層層剝掉！' : '👆 拖曳 360° 旋轉 ｜ 點任何構造查看中英名稱'}
@@ -3463,7 +3566,7 @@
                   </div>
                   <input id="peelSlider" type="range" min="0" max="100" step="1" value="${state.peelLevel||0}" class="smooth-slider" />
                   <div class="grid grid-cols-5 gap-1">
-                    ${[{v:0,l:'完整'},{v:25,l:'去表層肌'},{v:50,l:'去深層肌'},{v:75,l:'去筋膜'},{v:100,l:'只剩骨骼'}].map(b => `
+                    ${[{v:0,l:'完整'},{v:25,l:'去表層肌'},{v:50,l:'去深層肌'},{v:75,l:'去韌帶筋膜'},{v:100,l:'只剩骨骼'}].map(b => `
                       <button data-peel-preset="${b.v}" class="py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-center text-[var(--muted-foreground)] hover:text-[var(--foreground)]">${b.l}</button>
                     `).join('')}
                   </div>
@@ -3574,10 +3677,10 @@
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm sm:text-base font-bold">🎬 ${mod.cmpTitle}</h3>
-              <button data-zoom-img="${mod.cmpImg}" data-zoom-cap="${mod.cmpTitle}" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)]">🔍 放大 3D 對比圖</button>
+              <button ${mod.cmpSvg ? `data-zoom-cmp="${mod.cmpSvg}"` : `data-zoom-img="${mod.cmpImg}"`} data-zoom-cap="${mod.cmpTitle}" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)]">🔍 放大對比圖</button>
             </div>
             <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[#0e1625]">
-              <img src="${IMG_ASSETS[mod.cmpImg]}" alt="${mod.cmpTitle}" class="w-full h-auto block" />
+              ${mod.cmpSvg ? renderBiomechSVG(mod.cmpSvg) : `<img src="${IMG_ASSETS[mod.cmpImg]}" alt="${mod.cmpTitle}" class="w-full h-auto block" />`}
               <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[var(--error)]/90 text-white text-xs font-bold">❌ 代償受苦（紅光）</div>
               <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-[var(--success)]/90 text-white text-xs font-bold">✅ 正確對位（藍光）</div>
             </div>
@@ -3597,6 +3700,11 @@
         // STEP 3: FULL-FRAME 3D EXERCISE VISUAL CARDS (Zero Cropping!)
         stepHTML = `
           <div class="space-y-4">
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div><strong class="text-[var(--success)]">🚦 疼痛紅綠燈：</strong>微痠或不適 <strong>≤ 3/10</strong> 且 24h 內不惡化可繼續；遇尖銳痛、電麻或卡鎖立刻停止。</div>
+              <div><strong class="text-[var(--primary)]">📈 負荷漸進：</strong>先求無痛控制 → 再加次數／秒數 → 最後才加阻力（每週增量建議 ≤ 10%）。</div>
+              <div><strong class="text-[var(--warning)]">🛡️ 執行禁忌：</strong>急性紅腫熱痛、剛外傷或符合右側紅旗警訊者，請先由醫師／物理治療師評估。</div>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--primary)]/40 space-y-1.5">
                 <div class="font-bold text-[var(--primary)]">🏃 運動前後自我放鬆建議（力道 4–6 分＋深吐氣）</div>
@@ -3660,7 +3768,7 @@
           <div class="space-y-4">
             <div>
               <h3 class="text-sm sm:text-base font-bold">🧪 ${mod.name}｜多方向自我快測與體感回測（共 ${labs.length} 項）</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">先選一個你最有感的方向測測看 → 做 30 秒小調整 → 重測馬上確認是不是命中卡點！</p>
+              <p class="text-xs text-[var(--muted-foreground)]">先選一個方向自測 → 做 30 秒小調整 → 重測感受短期活動度或張力變化（註：短期體感變順代表神經張力調整方向合理，真正肌力強化仍需數週漸進訓練）。</p>
             </div>
 
             <!-- 3-Direction Assessment Tabs -->
@@ -3749,7 +3857,7 @@
 
     // --- PILLAR 3: 閃卡複習與綜合案例檢核 ---
     function getFlashcards() {
-      const catNames = { bones: '🦴 骨骼', muscles: '💪 肌肉', fascia: '🕸️ 筋膜', nerves: '⚡ 神經' };
+      const catNames = { bones: '🦴 骨骼', muscles: '💪 肌肉', fascia: '🕸️ 結締組織（韌帶/軟骨/筋膜）', nerves: '⚡ 神經' };
       const all = [];
       MODULES.forEach(m => {
         ['bones', 'muscles', 'fascia', 'nerves'].forEach(cat => {
@@ -3759,6 +3867,56 @@
         });
       });
       return all.filter(c => (state.fcRegion === 'all' || c.modId === state.fcRegion) && (state.fcCat === 'all' || c.cat === state.fcCat));
+    }
+
+    function getCscsMeta(card) {
+      const t = ((card.en || '') + ' ' + (card.zh || '')).toLowerCase();
+      if (card.cat === 'bones') return { plane: '骨骼地標／支撐軸', detail: '記住此骨突與相鄰關節面，是辨認肌肉起止點與避開壓迫的基準。' };
+      if (card.cat === 'nerves') return { plane: '神經傳導路徑', detail: '屬重要感覺／運動神經走廊；出現放射電麻或無力即為避雷／評估訊號。' };
+      if (card.cat === 'fascia') return { plane: '被動穩定／力傳遞', detail: '包含韌帶、軟骨、肌腱與筋膜：限制過度關節位移或傳遞肌肉張力。' };
+      // Muscles: CSCS Plane + Primary Action + Nerve Innervation
+      const rules = [
+        [/longus colli|深層頸屈/, '矢狀面（點頭屈曲）', '頸神經前支（C2–C6）｜起止：頸椎前側體部'],
+        [/levator|提肩胛/, '額狀／矢狀面（提肩胛・下轉）', '背肩胛神經（C3–C5）｜起止：C1–C4 → 肩胛上角'],
+        [/scm|胸鎖|scalene|斜角/, '多平面（屈頸・對側旋轉）', '副神經 CN XI / 頸神經｜起止：胸骨鎖骨 → 乳突／第一肋'],
+        [/suboccipital|枕下/, '矢狀／水平面（上頸微伸展與旋轉）', '枕下神經（C1）｜起止：C1–C2 → 枕骨底'],
+        [/trapezius|斜方/, '額狀／肩胛平面（上提／後收／下壓上轉）', '副神經（CN XI）｜起止：枕骨胸椎棘突 → 鎖骨肩峰肩胛棘'],
+        [/rhomboid|菱形/, '額狀面（肩胛後收・下轉）', '背肩胛神經（C5）｜起止：C7–T5 → 肩胛內側緣'],
+        [/pectoralis major|胸大/, '水平／矢狀面（水平內收・內旋）', '胸內／外側神經｜起止：胸骨鎖骨 → 肱骨大結節嵴'],
+        [/pectoralis minor|胸小/, '矢狀面（肩胛前傾・下壓）', '胸內側神經｜起止：第 3–5 肋 → 肩胛喙突'],
+        [/latissimus|背闊/, '矢狀／額狀面（伸肩・內收・內旋）', '胸背神經（C6–C8）｜起止：胸腰筋膜 → 肱骨結節間溝'],
+        [/rotator cuff|旋轉肌|infraspinatus|棘下/, '水平／額狀面（外旋・內旋・球頭中心化）', '肩胛上／腋／肩胛下神經｜起止：肩胛窩 → 肱骨大小結節'],
+        [/serratus|前鋸/, '肩胛平面（肩胛前引・上轉）', '胸長神經（C5–C7）｜起止：第 1–9 肋 → 肩胛內緣前側'],
+        [/deltoid|三角肌/, '三平面（前屈／中展／後伸）', '腋神經（C5–C6）｜起止：鎖骨肩峰 → 肱骨三角肌粗隆'],
+        [/biceps|二頭肌|brachialis|肱肌/, '矢狀／水平面（屈肘・前臂旋後）', '肌皮神經（C5–C6）｜起止：肩胛／肱骨 → 橈骨粗隆／尺骨'],
+        [/triceps|三頭肌/, '矢狀面（伸肘・協同伸肩）', '橈神經（C6–C8）｜起止：肩胛盂下／肱骨 → 尺骨鷹嘴突'],
+        [/extensor carpi|腕伸|ecrb/, '矢狀／額狀面（伸腕・橈偏）', '橈神經（C6–C7）｜起止：肱骨外上髁 → 第 2–3 掌骨底'],
+        [/wrist flexor|屈腕|pronator|旋前/, '矢狀／水平面（屈腕・前臂旋前）', '正中／尺神經｜起止：肱骨內上髁 → 腕掌骨／橈骨'],
+        [/thenar|大魚際|hypothenar|小魚際|interossei|骨間/, '多平面（對掌・手指張合精細控制）', '正中神經（大魚際）／尺神經（小魚際與骨間肌）'],
+        [/apl|epb|媽媽手/, '額狀／矢狀面（大拇指外展・伸直）', '橈神經後骨間支｜經過橈骨莖突第一伸肌腱鞘'],
+        [/diaphragm|橫膈膜/, '呼吸圓筒頂蓋（吸氣下降建腹內壓）', '膈神經（C3–C5）｜起止：下六對肋骨內緣 → 中心腱'],
+        [/pelvic floor|骨盆底/, '呼吸圓筒底板（托住內臟・協同核心）', '陰部神經（S2–S4）｜起止：恥骨 ↔ 尾椎 ↔ 左右坐骨'],
+        [/transversus|腹橫|oblique|腹斜/, '水平／多平面（建立 IAP・抗伸展與抗旋轉）', '下胸神經（T7–L1）｜連結胸腰筋膜與腹白線'],
+        [/rectus abdominis|腹直/, '矢狀面（軀幹屈曲・抗腰椎過度伸展）', '下胸神經（T7–T12）｜起止：第 5–7 肋軟骨 → 恥骨嵴'],
+        [/multifidus|多裂/, '多平面（節段性微調穩定脊椎）', '脊神經後支｜跨 2–4 節椎骨緊貼棘突旁'],
+        [/quadratus|腰方|erector|豎脊/, '矢狀／額狀面（伸背・抗側屈）', '脊神經後支／腰叢｜穩定脊柱與骨盆高度'],
+        [/gluteus maximus|臀大/, '矢狀／水平面（伸髖・髖外旋）', '臀下神經（L5–S2）｜起止：髂骨薦骨 → 臀肌粗隆＆ITB'],
+        [/gluteus medius|臀中|gluteus minimus|臀小/, '額狀／水平面（髖外展・單腳骨盆穩定）', '臀上神經（L4–S1）｜起止：髂骨外側 → 股骨大轉子'],
+        [/iliopsoas|髂腰/, '矢狀面（髖屈曲・穩定腰椎前側）', '股神經＆腰神經支（L1–L3）｜起止：T12–L5／髂窩 → 小轉子'],
+        [/piriformis|梨狀/, '水平面（髖外旋・深層穩定）', '薦神經支（S1–S2）｜起止：薦骨前側 → 大轉子（下方過坐骨神經）'],
+        [/adductor|內收/, '額狀面（髖內收・深蹲協同伸髖）', '閉孔神經（L2–L4）｜起止：恥骨坐骨 → 股骨粗線內側'],
+        [/quadriceps|股四頭|vmo|股內側/, '矢狀面（伸膝・髕骨軌道穩定）', '股神經（L2–L4）｜經髕骨與髕腱止於脛骨粗隆'],
+        [/hamstring|膕繩/, '矢狀面（伸髖・屈膝・協同保護 ACL）', '坐骨神經（脛／總腓支）｜起止：坐骨結節 → 脛腓骨上端'],
+        [/popliteus|膕肌/, '水平面（解鎖伸直膝關節・脛骨內旋）', '脛神經（L4–S1）｜起止：股骨外髁 → 脛骨後上方'],
+        [/gastrocnemius|腓腸|soleus|比目魚/, '矢狀面（踝蹠屈；腓腸肌跨膝、比目魚肌單關節）', '脛神經（S1–S2）｜經阿基里斯腱止於跟骨結節'],
+        [/tibialis anterior|脛前/, '矢狀／額狀面（踝背屈・足內翻）', '深腓神經（L4–L5）｜起止：脛骨外側 → 第一蹠骨底'],
+        [/tibialis posterior|脛後|peroneus|腓骨長/, '額狀面（脛後撐足弓；腓骨肌抗內翻扭傷）', '脛神經（脛後）／淺腓神經（腓骨長短肌）'],
+        [/abductor hallucis|拇趾外展|adductor hallucis|拇趾內收|abductor digiti|小趾外展|intrinsic|屈趾短/, '足底多平面（五趾張合・維持內側縱弓與橫弓）', '內／外側足底神經（源自脛神經）｜足底核心穩定系統']
+      ];
+      for (const [re, plane, detail] of rules) {
+        if (re.test(t)) return { plane, detail };
+      }
+      return { plane: '多平面動作與穩定', detail: '配合鄰近關節協同發力與控制負荷。' };
     }
 
     function renderQuizPillar() {
@@ -3793,7 +3951,7 @@
                 <option value="all" ${state.fcCat==='all'?'selected':''}>全部 4 層結構</option>
                 <option value="bones" ${state.fcCat==='bones'?'selected':''}>🦴 骨骼</option>
                 <option value="muscles" ${state.fcCat==='muscles'?'selected':''}>💪 肌肉</option>
-                <option value="fascia" ${state.fcCat==='fascia'?'selected':''}>🕸️ 筋膜</option>
+                <option value="fascia" ${state.fcCat==='fascia'?'selected':''}>🕸️ 結締組織（韌帶/軟骨/筋膜）</option>
                 <option value="nerves" ${state.fcCat==='nerves'?'selected':''}>⚡ 神經</option>
               </select>
             </div>
@@ -3808,11 +3966,15 @@
                   <div class="text-lg sm:text-xl font-bold text-[var(--foreground)] ${isEn2Zh ? 'font-mono text-[var(--primary)]' : ''}">${isEn2Zh ? card.en : card.zh}</div>
                   ${isEn2Zh ? `<div class="pt-1">${speakBtnsHTML(card.en, { large: true })}</div>` : ''}
                   <div class="text-xs text-[var(--muted-foreground)] pt-1">👆 點擊卡片空白處翻面看解答</div>
-                ` : `
+                ` : (() => { const meta = getCscsMeta(card); return `
                   <div class="text-base sm:text-lg font-bold text-[var(--foreground)]">${card.zh} <span class="font-mono text-sm text-[var(--primary)] ml-1">${card.en}</span></div>
                   <div class="pt-0.5">${speakBtnsHTML(card.en, { large: true })}</div>
                   <p class="text-xs text-[var(--muted-foreground)] max-w-xl leading-relaxed">${card.desc}</p>
-                `}
+                  <div class="mt-1.5 pt-2 border-t border-[var(--border)] w-full max-w-xl text-left text-[11px] space-y-1">
+                    <div><span class="font-bold text-[var(--primary)]">📐 平面／角色：</span><span>${meta.plane}</span></div>
+                    <div><span class="font-bold text-[var(--success)]">🧬 神經支配／地標（CSCS）：</span><span class="text-[var(--muted-foreground)]">${meta.detail}</span></div>
+                  </div>
+                `; })()}
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <button id="fcPrevBtn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">← 上一張</button>
@@ -4039,6 +4201,7 @@
 
       document.querySelectorAll('[data-zoom-img]').forEach(el => el.addEventListener('click', () => openLightbox(IMG_ASSETS[el.dataset.zoomImg], el.dataset.zoomCap)));
       document.querySelectorAll('[data-zoom-svg]').forEach(el => el.addEventListener('click', () => openLightbox('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(renderExerciseSVG(el.dataset.zoomSvg)), el.dataset.zoomCap)));
+      document.querySelectorAll('[data-zoom-cmp]').forEach(el => el.addEventListener('click', () => openLightbox('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(renderBiomechSVG(el.dataset.zoomCmp)), el.dataset.zoomCap)));
       document.querySelectorAll('[data-timer-name]').forEach(btn => btn.addEventListener('click', () => startTimer(btn.dataset.timerName, Number(btn.dataset.timerSec) || 30, btn.dataset.timerCue)));
 
       // Name -> 3D Highlight Chips & Dictionary Buttons
