@@ -1733,7 +1733,7 @@
                   const matchedPart = findMatching3DPart(item, parts);
                   const isMatchedSel = matchedPart && state.selectedPartKey === matchedPart.key;
                   return `
-                  <div class="p-3 rounded-xl bg-[var(--background)] border ${isMatchedSel ? 'border-amber-400 bg-amber-400/5' : (item.warn ? 'border-[var(--error)]/40 bg-[var(--error)]/5' : 'border-[var(--border)]')} space-y-1.5">
+                  <div data-dict-card="1" class="p-3 rounded-xl bg-[var(--background)] border ${isMatchedSel ? 'border-amber-400 bg-amber-400/5' : (item.warn ? 'border-[var(--error)]/40 bg-[var(--error)]/5' : 'border-[var(--border)]')} space-y-1.5">
                     <div class="flex flex-wrap items-center justify-between gap-1.5">
                       <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="text-sm font-bold">${item.zh}</span>
@@ -1741,7 +1741,7 @@
                         ${speakBtnsHTML(item.en)}
                       </div>
                       <div class="flex items-center gap-1 flex-wrap">
-                        ${matchedPart ? `<button type="button" data-highlight-3d="${matchedPart.key}" class="text-xs px-2 py-0.5 rounded-full border font-semibold transition-colors ${isMatchedSel ? 'bg-amber-400 text-black border-amber-400' : 'bg-[var(--card)] border-amber-400/60 text-amber-400 hover:bg-amber-400/15'}">📍 ${isMatchedSel ? '3D 已標出' : '在 3D 找位置'}</button>` : ''}
+                        ${matchedPart ? `<button type="button" data-locate-part="${matchedPart.key}" class="text-xs px-2 py-0.5 rounded-full border font-semibold transition-colors ${isMatchedSel ? 'bg-amber-400 text-black border-amber-400' : 'bg-[var(--card)] border-amber-400/60 text-amber-400 hover:bg-amber-400/15'}">📍 ${isMatchedSel ? '3D 已標出' : '在 3D 找位置'}</button>` : ''}
                         ${item.role === 'tight' ? '<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--error)]/15 text-[var(--error)] font-semibold">🔴 常高張緊繃</span>' : ''}
                         ${item.role === 'weak' ? '<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] font-semibold">🔵 常失能穩定</span>' : ''}
                         ${item.warn ? '<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--error)]/15 text-[var(--error)] font-semibold">⚠️ 重點避雷</span>' : ''}
@@ -2053,13 +2053,18 @@
                          : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]')
         );
       });
-      document.querySelectorAll('[data-highlight-3d]').forEach(btn => {
-        const isSel = state.selectedPartKey === btn.dataset.highlight3d;
+      document.querySelectorAll('[data-locate-part]').forEach(btn => {
+        const isSel = state.selectedPartKey === btn.dataset.locatePart;
         btn.textContent = isSel ? '📍 3D 已標出' : '📍 在 3D 找位置';
         btn.className = 'text-xs px-2 py-0.5 rounded-full border font-semibold transition-colors ' + (
           isSel ? 'bg-amber-400 text-black border-amber-400'
                 : 'bg-[var(--card)] border-amber-400/60 text-amber-400 hover:bg-amber-400/15'
         );
+        const card = btn.closest('[data-dict-card]');
+        if (card) {
+          card.classList.toggle('border-amber-400', isSel);
+          card.classList.toggle('bg-amber-400/5', isSel);
+        }
       });
     }
 
@@ -2156,7 +2161,7 @@
 
       // Name -> 3D Highlight Chips & Dictionary Buttons
       document.querySelectorAll('[data-focus-part]').forEach(btn => btn.addEventListener('click', () => focusPartIn3D(btn.dataset.focusPart, false)));
-      document.querySelectorAll('[data-highlight-3d]').forEach(btn => btn.addEventListener('click', () => focusPartIn3D(btn.dataset.highlight3d, true)));
+      document.querySelectorAll('[data-locate-part]').forEach(btn => btn.addEventListener('click', () => focusPartIn3D(btn.dataset.locatePart, true)));
       const clearSel = document.getElementById('clearSelPartBtn');
       if (clearSel) clearSel.addEventListener('click', () => { state.selectedPartKey = null; saveState(); updatePartInfoLive(null); });
 
