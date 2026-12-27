@@ -172,441 +172,1829 @@
     // =========================================================================
     const MODULES = [
       {
-        id: 'neck', num: 1, zone: 'upper',
-        name: '頸部', en: 'Cervical Spine & Neck',
-        tagline: '低頭族・落枕・烏龜頸・手臂放射麻',
-        dissectionKey: 'upper', anatImg: 'upper',
-        cmpImg: 'cmp_posture', cmpTitle: '頸部動作對比：烏龜頸（頭前傾）vs 水平收下巴對位',
-        cmpBad: '頭部每往前傾 30°–45°，頸椎承受力矩暴增約 3–4 倍；枕下肌與上斜方肌長期拉長硬撐，深層頸屈肌（頸長肌）卻休眠無力。',
-        cmpGood: '耳垂對齊肩膀中心、眼神看前方水平輕微收下巴，深層頸屈肌穩住頸椎弧度，肩頸自然鬆一半！',
-        pins: [
-          { x: 52, y: 26, role: 'tight', label: '上斜方肌 Upper Trapezius', tip: '烏龜頸時長期拉長硬撐，勿暴力硬拉，先穩頸與肩胛。' },
-          { x: 56, y: 40, role: 'tight', label: '提肩胛肌 Levator Scapulae', tip: '連接上頸椎與肩胛上角，落枕與肩頸痠痛高頻點。' },
-          { x: 48, y: 52, role: 'weak', label: '中／下斜方肌 Mid/Lower Trap', tip: '肩胛下沉回正地基，穩住它才能讓脖子真正減壓。' }
+        "id": "neck",
+        "num": 1,
+        "zone": "upper",
+        "name": "頸部",
+        "en": "Cervical Spine & Neck",
+        "tagline": "低頭族・落枕・烏龜頸・手臂放射麻",
+        "dissectionKey": "upper",
+        "anatImg": "upper",
+        "cmpImg": "cmp_posture",
+        "cmpTitle": "頸部動作對比：烏龜頸（頭前傾）vs 水平收下巴對位",
+        "cmpBad": "頭部每往前傾 30°–45°，頸椎承受力矩暴增約 3–4 倍；枕下肌與上斜方肌長期拉長硬撐，深層頸屈肌（頸長肌）卻休眠無力。",
+        "cmpGood": "耳垂對齊肩膀中心、眼神看前方水平輕微收下巴，深層頸屈肌穩住頸椎弧度，肩頸自然鬆一半！",
+        "pins": [
+          {
+            "x": 52,
+            "y": 26,
+            "role": "tight",
+            "label": "上斜方肌 Upper Trapezius",
+            "tip": "烏龜頸時長期拉長硬撐，勿暴力硬拉，先穩頸與肩胛。"
+          },
+          {
+            "x": 56,
+            "y": 40,
+            "role": "tight",
+            "label": "提肩胛肌 Levator Scapulae",
+            "tip": "連接上頸椎與肩胛上角，落枕與肩頸痠痛高頻點。"
+          },
+          {
+            "x": 48,
+            "y": 52,
+            "role": "weak",
+            "label": "中／下斜方肌 Mid/Lower Trap",
+            "tip": "肩胛下沉回正地基，穩住它才能讓脖子真正減壓。"
+          }
         ],
-        anatomy: {
-          bones: [
-            { zh: '頸椎（C1–C7）', en: 'Cervical Vertebrae (C1–C7)', desc: '支撐約 5 公斤頭顱；第 1–2 節負責點頭與轉頭，下頸椎最怕長期低頭滑手機。' },
-            { zh: '枕骨底（後腦勺下緣）', en: 'Occipital Base', desc: '頭顱最底端，是枕下肌群與項韌帶附著處，緊繃常引發後腦勺與太陽穴緊繃頭痛。' },
-            { zh: '鎖骨與第一肋骨', en: 'Clavicle & 1st Rib', desc: '鎖骨下方是「胸廓出口」，臂神經叢與鎖骨下動脈從這裡穿過走向手臂。' }
+        "anatomy": {
+          "bones": [
+            {
+              "zh": "頸椎（C1–C7）",
+              "en": "Cervical Vertebrae (C1–C7)",
+              "desc": "支撐約 5 公斤頭顱；第 1–2 節負責點頭與轉頭，下頸椎最怕長期低頭滑手機。"
+            },
+            {
+              "zh": "枕骨底（後腦勺下緣）",
+              "en": "Occipital Base",
+              "desc": "頭顱最底端，是枕下肌群與項韌帶附著處，緊繃常引發後腦勺與太陽穴緊繃頭痛。"
+            },
+            {
+              "zh": "鎖骨與第一肋骨",
+              "en": "Clavicle & 1st Rib",
+              "desc": "鎖骨下方是「胸廓出口」，臂神經叢與鎖骨下動脈從這裡穿過走向手臂。"
+            }
           ],
-          muscles: [
-            { zh: '深層頸屈肌（頸長肌）', en: 'Deep Neck Flexors (Longus Colli)', role: 'weak', desc: '貼在頸椎正前方的隱形護頸帶，靠「微點頭水平收下巴」精準喚醒！' },
-            { zh: '提肩胛肌', en: 'Levator Scapulae', role: 'tight', desc: '連接上頸椎與肩胛上角，久坐聳肩與落枕時最常縮短僵硬。' },
-            { zh: '胸鎖乳突肌與斜角肌', en: 'SCM & Scalenes', role: 'tight', desc: '位於頸前外側，頭前傾與用肩膀淺呼吸時過度緊繃（附近有血管神經，勿重壓）。' },
-            { zh: '枕下肌群', en: 'Suboccipital Muscles', role: 'tight', desc: '後腦勺正下方四對微型肌肉，低頭看螢幕又抬眼看前方時極易過勞。' }
+          "muscles": [
+            {
+              "zh": "深層頸屈肌（頸長肌）",
+              "en": "Deep Neck Flexors (Longus Colli)",
+              "role": "weak",
+              "desc": "貼在頸椎正前方的隱形護頸帶，靠「微點頭水平收下巴」精準喚醒！"
+            },
+            {
+              "zh": "提肩胛肌",
+              "en": "Levator Scapulae",
+              "role": "tight",
+              "desc": "連接上頸椎與肩胛上角，久坐聳肩與落枕時最常縮短僵硬。"
+            },
+            {
+              "zh": "胸鎖乳突肌與斜角肌",
+              "en": "SCM & Scalenes",
+              "role": "tight",
+              "desc": "位於頸前外側，頭前傾與用肩膀淺呼吸時過度緊繃（附近有血管神經，勿重壓）。"
+            },
+            {
+              "zh": "枕下肌群",
+              "en": "Suboccipital Muscles",
+              "role": "tight",
+              "desc": "後腦勺正下方四對微型肌肉，低頭看螢幕又抬眼看前方時極易過勞。"
+            }
           ],
-          fascia: [
-            { zh: '項韌帶與頸深筋膜', en: 'Nuchal Ligament & Deep Cervical Fascia', desc: '後頸正中線的彈性支撐帶，長期低頭會產生潛變疲勞。' }
+          "fascia": [
+            {
+              "zh": "項韌帶與頸深筋膜",
+              "en": "Nuchal Ligament & Deep Cervical Fascia",
+              "desc": "後頸正中線的彈性支撐帶，長期低頭會產生潛變疲勞。"
+            }
           ],
-          nerves: [
-            { zh: '臂神經叢（頸前外側禁區）', en: 'Brachial Plexus (C5–T1)', warn: true, desc: '⚠️ 從斜角肌穿出走向手臂！切勿用力按壓頸部前外側與鎖骨上方凹窩。' },
-            { zh: '枕大神經', en: 'Greater Occipital Nerve', warn: true, desc: '⚠️ 穿過枕下肌群走向後腦勺，過度緊繃會引發後腦到眼眶的緊繃抽痛。' }
+          "nerves": [
+            {
+              "zh": "臂神經叢（頸前外側禁區）",
+              "en": "Brachial Plexus (C5–T1)",
+              "warn": true,
+              "desc": "⚠️ 從斜角肌穿出走向手臂！切勿用力按壓頸部前外側與鎖骨上方凹窩。"
+            },
+            {
+              "zh": "枕大神經",
+              "en": "Greater Occipital Nerve",
+              "warn": true,
+              "desc": "⚠️ 穿過枕下肌群走向後腦勺，過度緊繃會引發後腦到眼眶的緊繃抽痛。"
+            }
           ]
         },
-        massageGuide: {
-          safe: '練後可用雙網球裝襪子墊在後腦勺下緣，輕輕點頭呼吸 30–45 秒（力道 4/10）。',
-          avoid: '絕對避開頸部正前方（頸動脈竇）、鎖骨上凹窩（臂神經叢）與頸椎棘突骨頭！',
-          redFlags: ['手臂持續電麻、手掌無力或精細動作變笨拙（扣鈕扣困難）', '走路不穩、雙腳發麻（疑頸髓壓迫，速就醫）', '劇烈頭痛伴隨頭暈、複視或外傷後頸痛']
+        "massageGuide": {
+          "safe": "練後可用雙網球裝襪子墊在後腦勺下緣，輕輕點頭呼吸 30–45 秒（力道 4/10）。",
+          "avoid": "絕對避開頸部正前方（頸動脈竇）、鎖骨上凹窩（臂神經叢）與頸椎棘突骨頭！",
+          "redFlags": [
+            "手臂持續電麻、手掌無力或精細動作變笨拙（扣鈕扣困難）",
+            "走路不穩、雙腳發麻（疑頸髓壓迫，速就醫）",
+            "劇烈頭痛伴隨頭暈、複視或外傷後頸痛"
+          ]
         },
-        exercises: [
-          { tag: '烏龜頸歸位', name: '坐姿水平收下巴（喚醒頸長肌）', img: 'ex_chin_tuck', feel: '後腦勺往上拉高、喉結後方深處微痠', cue: '眼神平視前方，雙指輕推下巴「水平往後平移 1–2 公分」，停 5 秒再放鬆。', regress: '平躺毛巾墊後腦勺做微點頭收下巴', dosage: '8次×2組（每次5秒）', sec: 45 },
-          { tag: '肩頸減壓', name: '靠牆天使滑手（Wall Slide）', img: 'ex_wall_slide', feel: '肩胛下角與側肋溫熱發力，脖子完全放鬆', cue: '背靠牆吐氣肋骨下收，前臂沿牆面緩慢上滑（不聳肩、不折腰）。', regress: '只上舉到耳朵高度、痛感為 0', dosage: '10下×3組', sec: 45 }
+        "exercises": [
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜烏龜頸歸位",
+            "name": "坐姿水平收下巴（喚醒頸長肌）",
+            "img": "ex_chin_tuck",
+            "feel": "後腦勺往上拉高、喉結後方深處微痠",
+            "cue": "眼神平視前方，雙指輕推下巴「水平往後平移 1–2 公分」，停 5 秒再放鬆。",
+            "regress": "平躺毛巾墊後腦勺做微點頭收下巴",
+            "dosage": "8次×2組（每次5秒）",
+            "sec": 45
+          },
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜轉頭卡緊",
+            "name": "坐姿斜方／提肩胛溫和微伸展",
+            "img": "ex_chin_tuck",
+            "feel": "脖子側後方溫和拉長，完全無手麻",
+            "cue": "一手輕抓椅緣固定肩膀，頭往對側微側彎並看向對側腋下，慢吐氣停 25 秒（力道 4/10）。",
+            "regress": "只做輕微側彎不加手拉，痛感為 0",
+            "dosage": "每邊25秒×2組",
+            "sec": 55
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜減輕肩頸代償",
+            "name": "靠牆天使滑手（Wall Slide）",
+            "img": "ex_wall_slide",
+            "feel": "肩胛下角與側肋溫熱發力，脖子完全放鬆",
+            "cue": "背靠牆吐氣肋骨下收，前臂沿牆面緩慢上滑（不聳肩、不折腰）。",
+            "regress": "只上舉到耳朵高度、痛感為 0",
+            "dosage": "10下×3組",
+            "sec": 45
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜後頸耐力",
+            "name": "四足跪姿頸椎中立微抬頭（Quadruped Chin Tuck）",
+            "img": "ex_chin_tuck",
+            "feel": "後頸深處紮實發力，不再低頭就痠",
+            "cue": "四足跪姿視線看兩手之間地板，保持水平收下巴對抗重力停 10 秒，肩胛微微推離地面。",
+            "regress": "改為坐姿手掌輕貼額頭做 5 秒等長輕抗阻",
+            "dosage": "5次×2組（每次10秒）",
+            "sec": 55
+          }
         ],
-        lab: { pre: '坐直緩慢左右轉頭，記下哪一側比較緊或卡在幾度。', act: '做 5 次「眼神看前方、水平輕收下巴 5 秒」，同時雙肩自然放鬆下沉。', sec: 30 }
+        "labs": [
+          {
+            "title": "① 左右轉頭卡緊",
+            "pre": "坐直雙肩放鬆，緩慢往左、右轉頭（理想可接近下巴對齊肩膀 70°–80°），記下哪側卡住或拉扯。",
+            "act": "做 5 次「眼神平視前方、水平輕收下巴 5 秒」＋ 雙肩慢吐氣下沉。",
+            "sec": 30,
+            "match": "坐姿水平收下巴＋提肩胛溫和微伸展"
+          },
+          {
+            "title": "② 抬頭看天花板後頸夾痛",
+            "pre": "坐姿緩慢輕輕抬頭看天花板，注意後頸交界處會不會有擠壓夾痛感（勿硬仰！）。",
+            "act": "改做「先收下巴拉長後頸 → 再用胸口微微往上挺（開胸椎）」6 次，感受減壓。",
+            "sec": 30,
+            "match": "靠牆天使滑手＋胸椎開展"
+          },
+          {
+            "title": "③ 低頭滑手機後腦勺脹緊",
+            "pre": "維持平時看手機姿勢 10 秒，感受後腦勺下緣與肩頂是否立刻繃緊。",
+            "act": "雙手交扣放後腦勺下方，眼神看前方輕輕做「雙下巴後推 5 秒」× 6 次。",
+            "sec": 35,
+            "match": "坐姿水平收下巴＋四足跪姿頸椎中立"
+          }
+        ]
       },
       {
-        id: 'thoracic', num: 2, zone: 'upper',
-        name: '胸椎與上背', en: 'Thoracic Spine & Upper Back',
-        tagline: '駝背圓肩・膏肓痛・上背僵硬',
-        dissectionKey: 'upper', anatImg: 'upper',
-        cmpImg: 'cmp_posture', cmpTitle: '胸椎對比：駝背鎖死（紅光）vs 胸椎延展打開（藍光）',
-        cmpBad: '胸椎（T1–T12）長期駝背卡住無法伸展與旋轉時，舉手會逼腰椎折腰、轉身會逼脖子硬轉，膏肓處（菱形肌）被拉長緊繃！',
-        cmpGood: '胸椎能順暢微延展與旋轉，肩胛骨貼穩胸廓，舉手輕鬆、上背膏肓不再 24 小時痠緊。',
-        pins: [
-          { x: 48, y: 52, role: 'weak', label: '中／下斜方肌 Mid/Lower Trap', tip: '把肩胛骨往後下方穩住的核心基座，抗圓肩必練。' },
-          { x: 52, y: 26, role: 'tight', label: '上斜方肌 Upper Trapezius', tip: '下斜方肌沒力時被迫代償聳肩。' },
-          { x: 64, y: 55, role: 'weak', label: '前鋸肌 Serratus Anterior', tip: '讓肩胛緊貼肋骨不翹成翼狀肩胛。' }
+        "id": "thoracic",
+        "num": 2,
+        "zone": "upper",
+        "name": "胸椎與上背",
+        "en": "Thoracic Spine & Upper Back",
+        "tagline": "駝背圓肩・膏肓痛・上背僵硬",
+        "dissectionKey": "upper",
+        "anatImg": "upper",
+        "cmpImg": "cmp_posture",
+        "cmpTitle": "胸椎對比：駝背鎖死（紅光）vs 胸椎延展打開（藍光）",
+        "cmpBad": "胸椎（T1–T12）長期駝背卡住無法伸展與旋轉時，舉手會逼腰椎折腰、轉身會逼脖子硬轉，膏肓處（菱形肌）被拉長緊繃！",
+        "cmpGood": "胸椎能順暢微延展與旋轉，肩胛骨貼穩胸廓，舉手輕鬆、上背膏肓不再 24 小時痠緊。",
+        "pins": [
+          {
+            "x": 48,
+            "y": 52,
+            "role": "weak",
+            "label": "中／下斜方肌 Mid/Lower Trap",
+            "tip": "把肩胛骨往後下方穩住的核心基座，抗圓肩必練。"
+          },
+          {
+            "x": 52,
+            "y": 26,
+            "role": "tight",
+            "label": "上斜方肌 Upper Trapezius",
+            "tip": "下斜方肌沒力時被迫代償聳肩。"
+          },
+          {
+            "x": 64,
+            "y": 55,
+            "role": "weak",
+            "label": "前鋸肌 Serratus Anterior",
+            "tip": "讓肩胛緊貼肋骨不翹成翼狀肩胛。"
+          }
         ],
-        anatomy: {
-          bones: [
-            { zh: '胸椎（T1–T12）', en: 'Thoracic Vertebrae (T1–T12)', desc: '上半身旋轉與挺胸的關鍵活動樞紐，一旦駝背僵硬，頸與腰就得替它受苦！' },
-            { zh: '肋骨與胸廓', en: 'Rib Cage & Sternum', desc: '保護心肺並隨呼吸 360° 橫向擴張；肋骨外翻或卡死都會讓上背緊繃。' },
-            { zh: '肩胛骨內側緣', en: 'Medial Border of Scapula', desc: '俗稱「膏肓」所在區域，是菱形肌與中斜方肌的附著線。' }
+        "anatomy": {
+          "bones": [
+            {
+              "zh": "胸椎（T1–T12）",
+              "en": "Thoracic Vertebrae (T1–T12)",
+              "desc": "上半身旋轉與挺胸的關鍵活動樞紐，一旦駝背僵硬，頸與腰就得替它受苦！"
+            },
+            {
+              "zh": "肋骨與胸廓",
+              "en": "Rib Cage & Sternum",
+              "desc": "保護心肺並隨呼吸 360° 橫向擴張；肋骨外翻或卡死都會讓上背緊繃。"
+            },
+            {
+              "zh": "肩胛骨內側緣",
+              "en": "Medial Border of Scapula",
+              "desc": "俗稱「膏肓」所在區域，是菱形肌與中斜方肌的附著線。"
+            }
           ],
-          muscles: [
-            { zh: '中／下斜方肌', en: 'Middle & Lower Trapezius', role: 'weak', desc: '負責把肩胛往內收、往下壓，是對抗圓肩與上背痠痛的真正地基！' },
-            { zh: '菱形肌（膏肓處）', en: 'Rhomboids', role: 'weak', desc: '連於胸椎與肩胛內緣；圓肩時常處於「拉長型緊繃」，不能只一直按摩，要練肌力！' },
-            { zh: '胸小肌（前側拉圓肩）', en: 'Pectoralis Minor', role: 'tight', desc: '藏在胸大肌下方，緊繃會把肩胛骨往前傾拉，讓上背怎麼挺都挺不直。' },
-            { zh: '背闊肌', en: 'Latissimus Dorsi', role: 'tight', desc: '大片連接腰背到手臂內側，過緊會限制舉手並讓下背容易代償折腰。' }
+          "muscles": [
+            {
+              "zh": "中／下斜方肌",
+              "en": "Middle & Lower Trapezius",
+              "role": "weak",
+              "desc": "負責把肩胛往內收、往下壓，是對抗圓肩與上背痠痛的真正地基！"
+            },
+            {
+              "zh": "菱形肌（膏肓處）",
+              "en": "Rhomboids",
+              "role": "weak",
+              "desc": "連於胸椎與肩胛內緣；圓肩時常處於「拉長型緊繃」，不能只一直按摩，要練肌力！"
+            },
+            {
+              "zh": "胸小肌（前側拉圓肩）",
+              "en": "Pectoralis Minor",
+              "role": "tight",
+              "desc": "藏在胸大肌下方，緊繃會把肩胛骨往前傾拉，讓上背怎麼挺都挺不直。"
+            },
+            {
+              "zh": "背闊肌",
+              "en": "Latissimus Dorsi",
+              "role": "tight",
+              "desc": "大片連接腰背到手臂內側，過緊會限制舉手並讓下背容易代償折腰。"
+            }
           ],
-          fascia: [
-            { zh: '上背深層筋膜與胸鎖筋膜', en: 'Clavipectoral & Upper Back Fascia', desc: '包覆胸小肌與上背肌群，決定胸廓前側的開展度。' }
+          "fascia": [
+            {
+              "zh": "上背深層筋膜與胸鎖筋膜",
+              "en": "Clavipectoral & Upper Back Fascia",
+              "desc": "包覆胸小肌與上背肌群，決定胸廓前側的開展度。"
+            }
           ],
-          nerves: [
-            { zh: '背肩胛神經與肋間神經', en: 'Dorsal Scapular & Intercostal Nerves', warn: true, desc: '⚠️ 沿肩胛內緣與肋骨間隙走行；膏肓若出現「沿肋骨放射刺痛或胸悶」，須就醫排除胸椎或心肺問題。' }
+          "nerves": [
+            {
+              "zh": "背肩胛神經與肋間神經",
+              "en": "Dorsal Scapular & Intercostal Nerves",
+              "warn": true,
+              "desc": "⚠️ 沿肩胛內緣與肋骨間隙走行；膏肓若出現「沿肋骨放射刺痛或胸悶」，須就醫排除胸椎或心肺問題。"
+            }
           ]
         },
-        massageGuide: {
-          safe: '用滾筒放在上背（肩胛骨高度），雙手抱頭吐氣輕微往後延展胸椎 30–45 秒；搭配網球輕壓鎖骨下外側胸肌 30 秒。',
-          avoid: '滾筒只滾上背（胸椎段），絕對不要直接硬滾腰椎下背或壓在脊椎正中央棘突上！',
-          redFlags: ['上背痛伴隨胸悶、冒冷汗、呼吸喘（須立即急診排除心血管／肺部問題）', '夜間靜止痛到醒或不明原因體重減輕']
+        "massageGuide": {
+          "safe": "用滾筒放在上背（肩胛骨高度），雙手抱頭吐氣輕微往後延展胸椎 30–45 秒；搭配網球輕壓鎖骨下外側胸肌 30 秒。",
+          "avoid": "滾筒只滾上背（胸椎段），絕對不要直接硬滾腰椎下背或壓在脊椎正中央棘突上！",
+          "redFlags": [
+            "上背痛伴隨胸悶、冒冷汗、呼吸喘（須立即急診排除心血管／肺部問題）",
+            "夜間靜止痛到醒或不明原因體重減輕"
+          ]
         },
-        exercises: [
-          { tag: '開胸挺背', name: '靠牆天使滑手（Wall Slide）', img: 'ex_wall_slide', feel: '肩胛下角與上背中央溫熱，胸前輕鬆打開', cue: '背靠牆吐氣肋骨收好，雙手沿牆慢慢往上滑動，全程不聳肩。', regress: '雙腳往前多站半步、縮小上滑幅度', dosage: '10下×3組', sec: 45 },
-          { tag: '喚醒肩胛後側', name: '側躺肩外旋（穩肩胛抗圓肩）', img: 'ex_side_er', feel: '肩胛後方深層微痠，上背不緊繃', cue: '腋夾毛巾捲，手肘 90° 慢往天花板轉 2 秒、慢放 3 秒。', regress: '徒手不拿重量練習', dosage: '12下×3組', sec: 45 }
+        "exercises": [
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜左右轉身卡",
+            "name": "側躺開書胸椎旋轉（Open Book）",
+            "img": "ex_side_er",
+            "feel": "上背與胸口舒服打開，腰部完全不動",
+            "cue": "側躺雙膝彎曲 90° 夾枕頭鎖住骨盆，上側手臂像翻書一樣隨吐氣往後打開、視線跟手走停 3 秒。",
+            "regress": "手掌改放胸口或肋骨上，只轉動胸口與肩膀",
+            "dosage": "8次/邊×2組",
+            "sec": 50
+          },
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜駝背打不開",
+            "name": "跪姿手肘靠椅胸椎伸展（Praying Stretch）",
+            "img": "ex_wall_slide",
+            "feel": "腋下與上背溫和拉開，不折腰",
+            "cue": "跪姿雙肘放椅子或床緣，吐氣時胸口慢慢往地板下沉停 5 秒，下背保持平直不塌腰。",
+            "regress": "站姿雙手扶桌緣往後退一步做溫和壓胸",
+            "dosage": "8次×2組（每次5秒）",
+            "sec": 45
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜開胸挺背",
+            "name": "靠牆天使滑手（Wall Slide）",
+            "img": "ex_wall_slide",
+            "feel": "肩胛下角與上背中央溫熱，胸前輕鬆打開",
+            "cue": "背靠牆吐氣肋骨收好，雙手沿牆慢慢往上滑動，全程不聳肩。",
+            "regress": "雙腳往前多站半步、縮小上滑幅度",
+            "dosage": "10下×3組",
+            "sec": 45
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜膏肓與下斜方",
+            "name": "俯臥／站姿 Y-T-W 肩胛後收",
+            "img": "ex_side_er",
+            "feel": "肩胛骨內側與下角紮實痠感，脖子零出力",
+            "cue": "身體微前傾或趴臥，大拇指朝上慢慢舉起擺出 W→T→Y，每個姿勢頂端停 2 秒（輕量即可）。",
+            "regress": "靠牆站姿做 W 字夾背停 3 秒",
+            "dosage": "8回合×2組",
+            "sec": 50
+          }
         ],
-        lab: { pre: '坐姿雙手交叉抱胸，緩慢往左、右轉動上身，記下轉動幅度。', act: '雙手抱後腦勺，吐氣時胸口輕輕朝斜上方打開 3 秒 × 6 次（腰不折）。', sec: 30 }
+        "labs": [
+          {
+            "title": "① 左右轉身卡（高爾夫／轉頭看後方）",
+            "pre": "坐姿雙膝夾住一顆枕頭（鎖住骨盆），雙手交叉抱胸左右旋轉上身，記下左右角度差。",
+            "act": "做 6 次「側躺開書式吐氣旋轉」或坐姿吐氣轉身停 3 秒。",
+            "sec": 35,
+            "match": "側躺開書胸椎旋轉（Open Book）"
+          },
+          {
+            "title": "② 舉手時腰椎代償反弓",
+            "pre": "背靠牆雙腳離牆半步，雙手直直舉高碰牆，感受下背會不會被迫拱起離開牆面。",
+            "act": "做 8 次「吐氣收肋骨＋跪姿／站姿桌緣胸椎延展」打開上背。",
+            "sec": 35,
+            "match": "跪姿手肘靠椅胸椎伸展＋靠牆天使滑手"
+          },
+          {
+            "title": "③ 久坐膏肓處（肩胛內緣）痠緊",
+            "pre": "坐直雙肩放鬆，感受兩片肩胛骨之間是否有一塊持續拉扯緊繃的痠點。",
+            "act": "做 10 次「W 字夾背：手肘往後下方收、胸口微開停 2 秒」，喚醒中下斜方肌！",
+            "sec": 30,
+            "match": "Y-T-W 肩胛後收＋側躺肩外旋"
+          }
+        ]
       },
       {
-        id: 'shoulder', num: 3, zone: 'upper',
-        name: '肩關節與肩胛', en: 'Shoulder & Scapula',
-        tagline: '舉手卡痛・往後摸背痛・肩夾擠',
-        dissectionKey: 'upper', anatImg: 'upper',
-        cmpImg: 'cmp_shoulder', cmpTitle: '肩關節動作對比：舉手夾擠（紅光）vs 肩肱節律順暢（藍光）',
-        cmpBad: '旋轉肌群沒把肱骨頭往下穩住、前鋸肌也沒帶肩胛上轉 → 舉手 60°–120° 時肌腱直接撞擊肩峰骨！',
-        cmpGood: '旋轉肌群穩球座＋前鋸肌與下斜方肌帶動肩胛上轉，肩峰下空間順暢打開零夾擠。',
-        pins: [
-          { x: 58, y: 48, role: 'weak', label: '棘下肌 Infraspinatus（旋轉肌）', tip: '舉手時負責把肱骨頭往下穩住，避免向上撞擊肩峰。' },
-          { x: 63, y: 63, role: 'weak', label: '前鋸肌 Serratus Anterior', tip: '肩胛上轉的核心引擎，避免翼狀肩胛與舉手卡痛。' },
-          { x: 52, y: 31, role: 'tight', label: '上斜方肌 Upper Trapezius', tip: '前鋸肌沒出力時，上斜方肌會搶著聳肩代償。' }
+        "id": "shoulder",
+        "num": 3,
+        "zone": "upper",
+        "name": "肩關節與肩胛",
+        "en": "Shoulder & Scapula",
+        "tagline": "舉手卡痛・往後摸背痛・肩夾擠",
+        "dissectionKey": "upper",
+        "anatImg": "upper",
+        "cmpImg": "cmp_shoulder",
+        "cmpTitle": "肩關節動作對比：舉手夾擠（紅光）vs 肩肱節律順暢（藍光）",
+        "cmpBad": "旋轉肌群沒把肱骨頭往下穩住、前鋸肌也沒帶肩胛上轉 → 舉手 60°–120° 時肌腱直接撞擊肩峰骨！",
+        "cmpGood": "旋轉肌群穩球座＋前鋸肌與下斜方肌帶動肩胛上轉，肩峰下空間順暢打開零夾擠。",
+        "pins": [
+          {
+            "x": 58,
+            "y": 48,
+            "role": "weak",
+            "label": "棘下肌 Infraspinatus（旋轉肌）",
+            "tip": "舉手時負責把肱骨頭往下穩住，避免向上撞擊肩峰。"
+          },
+          {
+            "x": 63,
+            "y": 63,
+            "role": "weak",
+            "label": "前鋸肌 Serratus Anterior",
+            "tip": "肩胛上轉的核心引擎，避免翼狀肩胛與舉手卡痛。"
+          },
+          {
+            "x": 52,
+            "y": 31,
+            "role": "tight",
+            "label": "上斜方肌 Upper Trapezius",
+            "tip": "前鋸肌沒出力時，上斜方肌會搶著聳肩代償。"
+          }
         ],
-        anatomy: {
-          bones: [
-            { zh: '肱骨頭（手臂上端球頭）', en: 'Humeral Head', desc: '像高爾夫球放在超淺球座（肩胛盂）上，活動度超大但完全靠肌肉穩定！' },
-            { zh: '肩胛骨與肩峰', en: 'Scapula & Acromion', desc: '肩峰是肩膀頂端屋簷，底下空間若變窄就會發生舉手夾擠。' },
-            { zh: '鎖骨（肩鎖關節）', en: 'Clavicle (AC Joint)', desc: '連接胸骨與肩峰的活動支架，舉手過頭時會跟著後旋。' }
+        "anatomy": {
+          "bones": [
+            {
+              "zh": "肱骨頭（手臂上端球頭）",
+              "en": "Humeral Head",
+              "desc": "像高爾夫球放在超淺球座（肩胛盂）上，活動度超大但完全靠肌肉穩定！"
+            },
+            {
+              "zh": "肩胛骨與肩峰",
+              "en": "Scapula & Acromion",
+              "desc": "肩峰是肩膀頂端屋簷，底下空間若變窄就會發生舉手夾擠。"
+            },
+            {
+              "zh": "鎖骨（肩鎖關節）",
+              "en": "Clavicle (AC Joint)",
+              "desc": "連接胸骨與肩峰的活動支架，舉手過頭時會跟著後旋。"
+            }
           ],
-          muscles: [
-            { zh: '旋轉肌群（棘上/棘下/小圓/肩胛下肌）', en: 'Rotator Cuff (SITS)', role: 'weak', desc: '四條深層小肌肉包住肱骨頭，負責外旋／內旋與把球頭吸在關節正中央！' },
-            { zh: '前鋸肌', en: 'Serratus Anterior', role: 'weak', desc: '包覆肋骨側面，舉手時把肩胛骨往前包、往上轉的關鍵地基。' },
-            { zh: '三角肌（前/中/後束）', en: 'Deltoid', role: 'tight', desc: '表層大活動肌；旋轉肌沒力時，三角肌一出力會直接把肱骨頭往上拉撞肩峰！' },
-            { zh: '胸小肌', en: 'Pectoralis Minor', role: 'tight', desc: '過緊會把肩胛骨往前傾拉，直接縮小肩峰下通道空間。' }
+          "muscles": [
+            {
+              "zh": "旋轉肌群（棘上/棘下/小圓/肩胛下肌）",
+              "en": "Rotator Cuff (SITS)",
+              "role": "weak",
+              "desc": "四條深層小肌肉包住肱骨頭，負責外旋／內旋與把球頭吸在關節正中央！"
+            },
+            {
+              "zh": "前鋸肌",
+              "en": "Serratus Anterior",
+              "role": "weak",
+              "desc": "包覆肋骨側面，舉手時把肩胛骨往前包、往上轉的關鍵地基。"
+            },
+            {
+              "zh": "三角肌（前/中/後束）",
+              "en": "Deltoid",
+              "role": "tight",
+              "desc": "表層大活動肌；旋轉肌沒力時，三角肌一出力會直接把肱骨頭往上拉撞肩峰！"
+            },
+            {
+              "zh": "胸小肌",
+              "en": "Pectoralis Minor",
+              "role": "tight",
+              "desc": "過緊會把肩胛骨往前傾拉，直接縮小肩峰下通道空間。"
+            }
           ],
-          fascia: [
-            { zh: '肩關節囊與肩峰下滑囊', en: 'Shoulder Capsule & Subacromial Bursa', desc: '減少肌腱摩擦的潤滑氣墊，長期夾擠會紅腫發炎（滑囊炎）。' }
+          "fascia": [
+            {
+              "zh": "肩關節囊與肩峰下滑囊",
+              "en": "Shoulder Capsule & Subacromial Bursa",
+              "desc": "減少肌腱摩擦的潤滑氣墊，長期夾擠會紅腫發炎（滑囊炎）。"
+            }
           ],
-          nerves: [
-            { zh: '腋神經與臂神經叢（腋窩禁區）', en: 'Axillary Nerve & Brachial Plexus', warn: true, desc: '⚠️ 穿過腋窩深處！滾筒或按摩球放鬆背闊肌／肩後側時，切勿直接頂進腋窩正中央！' }
+          "nerves": [
+            {
+              "zh": "腋神經與臂神經叢（腋窩禁區）",
+              "en": "Axillary Nerve & Brachial Plexus",
+              "warn": true,
+              "desc": "⚠️ 穿過腋窩深處！滾筒或按摩球放鬆背闊肌／肩後側時，切勿直接頂進腋窩正中央！"
+            }
           ]
         },
-        massageGuide: {
-          safe: '靠牆用網球輕壓「肩胛骨後方肉厚處（棘下肌）」與「鎖骨下外側（胸小肌）」各 30–45 秒配吐氣，力道 5/10。',
-          avoid: '嚴禁把球直接頂進腋窩正中央（臂神經叢）或硬壓肩膀最頂端骨突！若肩膀緊繃，請用溫和「雙手水平抱胸伸展」取代易壓迫前肩的側躺內旋伸展。',
-          redFlags: ['半夜痛到醒、連穿衣或完全抬不起手（疑旋轉肌撕裂或五十肩沾黏）', '肩膀有「脫臼滑出」感或外傷後變形']
+        "massageGuide": {
+          "safe": "靠牆用網球輕壓「肩胛骨後方肉厚處（棘下肌）」與「鎖骨下外側（胸小肌）」各 30–45 秒配吐氣，力道 5/10。",
+          "avoid": "嚴禁把球直接頂進腋窩正中央（臂神經叢）或硬壓肩膀最頂端骨突！若肩膀緊繃，請用溫和「雙手水平抱胸伸展」取代易壓迫前肩的側躺內旋伸展。",
+          "redFlags": [
+            "半夜痛到醒、連穿衣或完全抬不起手（疑旋轉肌撕裂或五十肩沾黏）",
+            "肩膀有「脫臼滑出」感或外傷後變形"
+          ]
         },
-        exercises: [
-          { tag: '穩住球座', name: '側躺肩外旋（2s上3s放）', img: 'ex_side_er', feel: '肩胛骨後方深層痠感', cue: '腋夾毛巾捲，手肘彎 90° 慢往天花板轉 2 秒、慢放 3 秒。', regress: '徒手不拿重量練習', dosage: '12下×3組', sec: 45 },
-          { tag: '打開肩峰空間', name: '靠牆天使滑手（喚醒前鋸肌）', img: 'ex_wall_slide', feel: '腋下側肋與下背溫熱，肩膀不卡', cue: '前臂微壓牆面緩慢上滑，專注感受肩胛順暢往上轉。', regress: '上舉至無痛高度即可', dosage: '10下×3組', sec: 45 }
+        "exercises": [
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜往後摸背卡",
+            "name": "溫和水平抱胸伸展（肩後囊放鬆）",
+            "img": "ex_wall_slide",
+            "feel": "肩膀正後方溫和拉開，肩前側零夾痛",
+            "cue": "一手伸直橫過胸前，另一手輕抱手肘往胸口拉，保持肩胛貼背不聳肩，停 30 秒。",
+            "regress": "縮小拉近幅度，肩前若有夾痛立刻調低手臂高度",
+            "dosage": "每邊30秒×2組",
+            "sec": 60
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜穩住球座",
+            "name": "側躺肩外旋（2s上3s放）",
+            "img": "ex_side_er",
+            "feel": "肩胛骨後方深層痠感",
+            "cue": "腋夾毛巾捲，手肘彎 90° 慢往天花板轉 2 秒、慢放 3 秒。",
+            "regress": "徒手不拿重量練習",
+            "dosage": "12下×3組",
+            "sec": 45
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜打開肩峰空間",
+            "name": "靠牆天使滑手（喚醒前鋸肌）",
+            "img": "ex_wall_slide",
+            "feel": "腋下側肋與下背溫熱，肩膀不卡",
+            "cue": "前臂微壓牆面緩慢上滑，專注感受肩胛順暢往上轉。",
+            "regress": "上舉至無痛高度即可",
+            "dosage": "10下×3組",
+            "sec": 45
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜前鋸肌推牆",
+            "name": "靠牆前鋸肌伏地挺身（Scapular Push-Up）",
+            "img": "ex_wall_slide",
+            "feel": "腋下兩側肋骨紮實發力，肩胛貼穩不翹起",
+            "cue": "雙手扶牆手臂全程打直，只動肩胛骨「往前推遠（拱微背）停 2 秒 → 緩慢收回」。",
+            "regress": "站更靠近牆壁減少體重負荷",
+            "dosage": "12下×3組",
+            "sec": 45
+          }
         ],
-        lab: { pre: '雙手自然往前上方舉過頭，記下幾度開始緊或卡。', act: '做 8 下「腋夾毛巾輕微肩外旋」＋ 5 下「靠牆微滑手」，全程零聳肩。', sec: 35 }
+        "labs": [
+          {
+            "title": "① 舉手過頭 60°–120° 卡痛",
+            "pre": "雙手大拇指朝上慢慢從側前方舉高過頭，記下幾度開始卡住或聳肩。",
+            "act": "做 8 下「腋夾毛巾輕微肩外旋」＋ 5 下「靠牆微滑手」，全程零聳肩。",
+            "sec": 35,
+            "match": "側躺肩外旋＋靠牆天使滑手"
+          },
+          {
+            "title": "② 往後摸背（扣內衣／抓背）卡住",
+            "pre": "一手從下方繞到背後往上摸對側肩胛，比較左右手能摸到的高度差。",
+            "act": "做 30 秒「溫和水平抱胸伸展」放鬆肩後關節囊（肩前絕不硬壓）。",
+            "sec": 30,
+            "match": "溫和水平抱胸伸展＋側躺肩外旋"
+          },
+          {
+            "title": "③ 推門／伏地挺身時肩胛翹起（翼狀肩胛）",
+            "pre": "雙手扶牆做 3 下輕推，請鏡子或感覺確認肩胛骨內緣會不會翹起離開背部。",
+            "act": "做 10 下「靠牆前鋸肌微推牆」，感受肩胛往前包住肋骨！",
+            "sec": 30,
+            "match": "靠牆前鋸肌伏地挺身（Scapular Push-Up）"
+          }
+        ]
       },
       {
-        id: 'elbow', num: 4, zone: 'upper',
-        name: '上臂與手肘', en: 'Arm & Elbow',
-        tagline: '網球肘・高爾夫肘・前臂旋轉緊',
-        dissectionKey: 'arm', anatImg: 'arm',
-        cmpImg: 'cmp_shoulder', cmpTitle: '上肢力量傳導：近端失穩肘過勞 vs 肩穩肘順暢',
-        cmpBad: '肩膀穩定肌沒出力、或手腕反覆過度折腕抓握時，扭力全集中到小小的手肘內外側骨突（網球肘／高爾夫肘）。',
-        cmpGood: '肩胛穩住近端、手腕保持中立平直，前臂伸屈肌分工合作，手肘肌腱不再反覆發炎！',
-        pins: [
-          { x: 46, y: 38, role: 'tight', label: '腕伸肌群 Wrist Extensors', tip: '起於手肘外側骨突，打字與抓握過度即引發網球肘。' },
-          { x: 35, y: 45, role: 'tight', label: '手肘內側屈肌群 Wrist Flexors', tip: '起於手肘內側骨突，反覆捲腕與拉舉易引發高爾夫肘。' },
-          { x: 56, y: 65, role: 'weak', label: '前臂旋前／旋後肌群', tip: '讓橈骨順暢繞著尺骨旋轉，減少手肘扭轉代償。' }
+        "id": "elbow",
+        "num": 4,
+        "zone": "upper",
+        "name": "上臂與手肘",
+        "en": "Arm & Elbow",
+        "tagline": "網球肘・高爾夫肘・前臂旋轉緊",
+        "dissectionKey": "arm",
+        "anatImg": "arm",
+        "cmpImg": "cmp_shoulder",
+        "cmpTitle": "上肢力量傳導：近端失穩肘過勞 vs 肩穩肘順暢",
+        "cmpBad": "肩膀穩定肌沒出力、或手腕反覆過度折腕抓握時，扭力全集中到小小的手肘內外側骨突（網球肘／高爾夫肘）。",
+        "cmpGood": "肩胛穩住近端、手腕保持中立平直，前臂伸屈肌分工合作，手肘肌腱不再反覆發炎！",
+        "pins": [
+          {
+            "x": 46,
+            "y": 38,
+            "role": "tight",
+            "label": "腕伸肌群 Wrist Extensors",
+            "tip": "起於手肘外側骨突，打字與抓握過度即引發網球肘。"
+          },
+          {
+            "x": 35,
+            "y": 45,
+            "role": "tight",
+            "label": "手肘內側屈肌群 Wrist Flexors",
+            "tip": "起於手肘內側骨突，反覆捲腕與拉舉易引發高爾夫肘。"
+          },
+          {
+            "x": 56,
+            "y": 65,
+            "role": "weak",
+            "label": "前臂旋前／旋後肌群",
+            "tip": "讓橈骨順暢繞著尺骨旋轉，減少手肘扭轉代償。"
+          }
         ],
-        anatomy: {
-          bones: [
-            { zh: '肱骨與內外上髁（手肘骨突）', en: 'Humerus & Medial/Lateral Epicondyles', desc: '手肘外側骨突是網球肘痛點，內側骨突是高爾夫肘痛點。' },
-            { zh: '橈骨（大拇指側前臂骨）', en: 'Radius', desc: '手肘微彎翻轉掌心（旋前／旋後）時，橈骨會繞著尺骨交叉翻轉！' },
-            { zh: '尺骨與鷹嘴突（小指側骨）', en: 'Ulna & Olecranon', desc: '構成手肘正後方尖尖的骨頭，三頭肌腱就附著在這裡。' }
+        "anatomy": {
+          "bones": [
+            {
+              "zh": "肱骨與內外上髁（手肘骨突）",
+              "en": "Humerus & Medial/Lateral Epicondyles",
+              "desc": "手肘外側骨突是網球肘痛點，內側骨突是高爾夫肘痛點。"
+            },
+            {
+              "zh": "橈骨（大拇指側前臂骨）",
+              "en": "Radius",
+              "desc": "手肘微彎翻轉掌心（旋前／旋後）時，橈骨會繞著尺骨交叉翻轉！"
+            },
+            {
+              "zh": "尺骨與鷹嘴突（小指側骨）",
+              "en": "Ulna & Olecranon",
+              "desc": "構成手肘正後方尖尖的骨頭，三頭肌腱就附著在這裡。"
+            }
           ],
-          muscles: [
-            { zh: '肱二頭肌與深層肱肌', en: 'Biceps Brachii & Brachialis', role: 'weak', desc: '二頭肌同時負責彎肘與掌心朝上（旋後）；深層肱肌是純粹彎肘主力。' },
-            { zh: '肱三頭肌', en: 'Triceps Brachii', role: 'weak', desc: '位於上手臂後方，負責推直手肘並穩定推舉動作。' },
-            { zh: '橈側伸腕短肌（網球肘主角）', en: 'Extensor Carpi Radialis Brevis (ECRB)', role: 'tight', desc: '起於手肘外側骨突，鍵盤滑鼠與單手提重物最易過勞微撕裂。' },
-            { zh: '前臂屈腕肌與旋前圓肌', en: 'Wrist Flexors & Pronator Teres', role: 'tight', desc: '起於手肘內側骨突，過度握拳或重訓折腕易引發高爾夫肘。' }
+          "muscles": [
+            {
+              "zh": "肱二頭肌與深層肱肌",
+              "en": "Biceps Brachii & Brachialis",
+              "role": "weak",
+              "desc": "二頭肌同時負責彎肘與掌心朝上（旋後）；深層肱肌是純粹彎肘主力。"
+            },
+            {
+              "zh": "肱三頭肌",
+              "en": "Triceps Brachii",
+              "role": "weak",
+              "desc": "位於上手臂後方，負責推直手肘並穩定推舉動作。"
+            },
+            {
+              "zh": "橈側伸腕短肌（網球肘主角）",
+              "en": "Extensor Carpi Radialis Brevis (ECRB)",
+              "role": "tight",
+              "desc": "起於手肘外側骨突，鍵盤滑鼠與單手提重物最易過勞微撕裂。"
+            },
+            {
+              "zh": "前臂屈腕肌與旋前圓肌",
+              "en": "Wrist Flexors & Pronator Teres",
+              "role": "tight",
+              "desc": "起於手肘內側骨突，過度握拳或重訓折腕易引發高爾夫肘。"
+            }
           ],
-          fascia: [
-            { zh: '二頭肌腱膜與前臂深筋膜', en: 'Bicipital Aponeurosis & Antebrachial Fascia', desc: '包覆前臂肌群並把二頭肌拉力分散到尺側筋膜。' }
+          "fascia": [
+            {
+              "zh": "二頭肌腱膜與前臂深筋膜",
+              "en": "Bicipital Aponeurosis & Antebrachial Fascia",
+              "desc": "包覆前臂肌群並把二頭肌拉力分散到尺側筋膜。"
+            }
           ],
-          nerves: [
-            { zh: '尺神經（手肘內側麻筋禁區）', en: 'Ulnar Nerve (Cubital Tunnel)', warn: true, desc: '⚠️ 緊貼手肘內側骨溝，撞到會整隻小指電麻！切勿直接按壓手肘內側凹溝。' },
-            { zh: '橈神經', en: 'Radial Nerve', warn: true, desc: '⚠️ 沿上手臂外側繞入前臂背側，支配所有伸腕與伸指肌群。' }
+          "nerves": [
+            {
+              "zh": "尺神經（手肘內側麻筋禁區）",
+              "en": "Ulnar Nerve (Cubital Tunnel)",
+              "warn": true,
+              "desc": "⚠️ 緊貼手肘內側骨溝，撞到會整隻小指電麻！切勿直接按壓手肘內側凹溝。"
+            },
+            {
+              "zh": "橈神經",
+              "en": "Radial Nerve",
+              "warn": true,
+              "desc": "⚠️ 沿上手臂外側繞入前臂背側，支配所有伸腕與伸指肌群。"
+            }
           ]
         },
-        massageGuide: {
-          safe: '前臂平放桌面，用網球輕滾「手肘下方 3 指寬的前臂肉厚處」45 秒（力道 4–5/10），切勿壓骨頭。',
-          avoid: '絕對避開手肘內外側凸起骨頭與內側尺神經麻筋！',
-          redFlags: ['小指與無名指持續麻木或抓握無力', '手肘卡死無法伸直或明顯紅腫熱痛']
+        "massageGuide": {
+          "safe": "前臂平放桌面，用網球輕滾「手肘下方 3 指寬的前臂肉厚處」45 秒（力道 4–5/10），切勿壓骨頭。",
+          "avoid": "絕對避開手肘內外側凸起骨頭與內側尺神經麻筋！",
+          "redFlags": [
+            "小指與無名指持續麻木或抓握無力",
+            "手肘卡死無法伸直或明顯紅腫熱痛"
+          ]
         },
-        exercises: [
-          { tag: '網球肘離心重建', name: '慢放伸腕肌離心訓練（3 秒慢放）', img: 'ex_elbow_wrist', feel: '前臂外側紮實微痠，手肘骨突痛 ≤3/10', cue: '前臂平放桌面手腕懸空，健側手幫忙抬起重量，患側手用 3 秒極慢往下放平。', regress: '先拿 300ml 小水瓶做等長平舉撐住 30 秒', dosage: '12下×3組', sec: 50 },
-          { tag: '近端肩胛減壓', name: '側躺肩外旋（幫手肘分擔扭力）', img: 'ex_side_er', feel: '肩後方微痠，手腕全程平直', cue: '手肘反覆發炎時，先穩住近端肩關節，手腕全程保持中立不折腕。', regress: '徒手練習不拿重量', dosage: '12下×3組', sec: 45 }
+        "exercises": [
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜前臂旋轉卡",
+            "name": "水瓶前臂旋前／旋後慢控（Pronation / Supination）",
+            "img": "ex_elbow_wrist",
+            "feel": "前臂深層均勻發力，手肘不彈響",
+            "cue": "手肘彎 90° 貼緊身體側面，手握水瓶底端，極慢把掌心轉朝上停 2 秒、再轉朝下停 2 秒。",
+            "regress": "握水瓶正中央縮短力臂，或徒手練習",
+            "dosage": "10次/邊×3組",
+            "sec": 50
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜網球肘急性減痛",
+            "name": "伸腕等長撐住（30 秒鎮痛法）",
+            "img": "ex_elbow_wrist",
+            "feel": "前臂外側微緊實，手肘外側痛感下降",
+            "cue": "前臂平放桌面、手腕維持水平中立，另一手輕壓手背給微阻力，靜態撐住 30 秒（痛 ≤2/10）。",
+            "regress": "減輕下壓力道至 30% 輕出力即可",
+            "dosage": "30秒×3組",
+            "sec": 35
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜網球肘離心",
+            "name": "慢放伸腕肌離心訓練（3 秒慢放）",
+            "img": "ex_elbow_wrist",
+            "feel": "前臂外側紮實微痠，手肘骨突痛 ≤3/10",
+            "cue": "前臂平放桌面手腕懸空，健側手幫忙抬起重量，患側手用 3 秒極慢往下放平。",
+            "regress": "先用 300ml 小水瓶減輕負荷",
+            "dosage": "12下×3組",
+            "sec": 50
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜高爾夫肘離心",
+            "name": "掌心朝上慢放屈腕離心（3 秒慢放）",
+            "img": "ex_elbow_wrist",
+            "feel": "前臂內側紮實微痠，內側骨突不刺痛",
+            "cue": "前臂放桌掌心朝上，健側手幫忙往上捲起重量，患側手用 3 秒極慢往下放到水平。",
+            "regress": "縮小幅度，全程不壓手肘內側麻筋",
+            "dosage": "12下×3組",
+            "sec": 50
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜近端肩胛減壓",
+            "name": "側躺肩外旋（幫手肘分擔扭力）",
+            "img": "ex_side_er",
+            "feel": "肩後方微痠，手腕全程平直",
+            "cue": "手肘反覆發炎時，先穩住近端肩關節，手腕全程保持中立不折腕。",
+            "regress": "徒手練習不拿重量",
+            "dosage": "12下×3組",
+            "sec": 45
+          }
         ],
-        lab: { pre: '握拳輕捏或單手拿起水壺，記下手肘外側緊痛度。', act: '前臂放桌上，用另一手把工作手腕擺平，做「等長輕抗阻力撐住 30 秒」（痛 ≤2/10）。', sec: 30 }
+        "labs": [
+          {
+            "title": "① 提水壺／握拳時手肘外側痛（網球肘傾向）",
+            "pre": "手臂微伸直拿起一杯水或輕握拳，記下手肘外側凸骨的緊痛度。",
+            "act": "前臂放桌上，手腕擺平做「伸腕等長輕抗阻撐住 30 秒」（痛 ≤2/10）。",
+            "sec": 30,
+            "match": "伸腕等長撐住＋慢放伸腕肌離心訓練"
+          },
+          {
+            "title": "② 擰毛巾／轉門把卡痛（前臂旋轉失衡）",
+            "pre": "手肘貼腰彎 90°，緩慢翻轉掌心朝上與朝下，比較左右手旋轉順暢度。",
+            "act": "徒手慢速做 10 次「掌心極慢翻轉 3 秒朝上、3 秒朝下」，手肘全程不離腰！",
+            "sec": 35,
+            "match": "水瓶前臂旋前／旋後慢控"
+          },
+          {
+            "title": "③ 拉重物／屈腕時手肘內側痠（高爾夫肘傾向）",
+            "pre": "掌心朝上輕彎手腕並握拳，感受手肘內側骨突是否有拉扯痠緊。",
+            "act": "掌心朝上放桌上，溫和伸展屈腕肌 20 秒＋做 15 秒輕等長屈腕撐住。",
+            "sec": 35,
+            "match": "掌心朝上慢放屈腕離心＋側躺肩外旋"
+          }
+        ]
       },
       {
-        id: 'wrist_hand', num: 5, zone: 'upper',
-        name: '手腕、手掌與手指', en: 'Wrist, Palm & Fingers',
-        tagline: '腕隧道手麻・媽媽手・板機指・8 塊腕骨',
-        dissectionKey: 'hand', anatImg: 'hand',
-        cmpImg: 'cmp_shoulder', cmpTitle: '手腕受力對比：折腕壓迫腕隧道 vs 中立微彎功能位',
-        cmpBad: '打字或撐地時手腕過度向上折（過度伸腕）或側偏，會把腕隧道壓扁、夾迫正中神經，並讓拇指腱鞘與 A1 滑車過度摩擦！',
-        cmpGood: '手腕維持自然中立、手指微彎如輕握一顆球（功能位），掌弓撐起，肌腱與神經在通道裡順暢滑動！',
-        pins: [
-          { x: 43, y: 66, role: 'tight', label: '腕橫韌帶＆腕隧道 Carpal Tunnel', tip: '白色橫帶正下方就是金黃色正中神經，手腕折太久會壓麻前三指半！' },
-          { x: 37, y: 52, role: 'tight', label: '大魚際肌 Thenar Eminence', tip: '大拇指下方肉球，滑手機與握滑鼠過度緊繃處，輕揉很舒壓。' },
-          { x: 56, y: 39, role: 'weak', label: '屈指肌腱與 A1 滑車 Pulley', tip: '手指根部掌側的白色環狀束帶，發炎卡住就是「板機指」！' }
+        "id": "wrist_hand",
+        "num": 5,
+        "zone": "upper",
+        "name": "手腕、手掌與手指",
+        "en": "Wrist, Palm & Fingers",
+        "tagline": "腕隧道手麻・媽媽手・板機指・8 塊腕骨",
+        "dissectionKey": "hand",
+        "anatImg": "hand",
+        "cmpImg": "cmp_shoulder",
+        "cmpTitle": "手腕受力對比：折腕壓迫腕隧道 vs 中立微彎功能位",
+        "cmpBad": "打字或撐地時手腕過度向上折（過度伸腕）或側偏，會把腕隧道壓扁、夾迫正中神經，並讓拇指腱鞘與 A1 滑車過度摩擦！",
+        "cmpGood": "手腕維持自然中立、手指微彎如輕握一顆球（功能位），掌弓撐起，肌腱與神經在通道裡順暢滑動！",
+        "pins": [
+          {
+            "x": 43,
+            "y": 66,
+            "role": "tight",
+            "label": "腕橫韌帶＆腕隧道 Carpal Tunnel",
+            "tip": "白色橫帶正下方就是金黃色正中神經，手腕折太久會壓麻前三指半！"
+          },
+          {
+            "x": 37,
+            "y": 52,
+            "role": "tight",
+            "label": "大魚際肌 Thenar Eminence",
+            "tip": "大拇指下方肉球，滑手機與握滑鼠過度緊繃處，輕揉很舒壓。"
+          },
+          {
+            "x": 56,
+            "y": 39,
+            "role": "weak",
+            "label": "屈指肌腱與 A1 滑車 Pulley",
+            "tip": "手指根部掌側的白色環狀束帶，發炎卡住就是「板機指」！"
+          }
         ],
-        anatomy: {
-          bones: [
-            { zh: '8 塊腕骨（含大拇指側舟狀骨）', en: '8 Carpal Bones (Scaphoid, Lunate...)', desc: '排成近遠兩排的 8 顆精密小骨；跌倒手掌撐地若「大拇指根部凹窩」劇痛，必照 X 光排除舟狀骨骨折！' },
-            { zh: '五根掌骨（手掌弓形骨架）', en: 'Metacarpals (1st–5th)', desc: '構成手掌的橫弓與縱弓，大拇指掌骨為馬鞍關節，賦予人類獨特的對掌抓握能力。' },
-            { zh: '14 塊指骨（拇指 2 節＋四指各 3 節）', en: 'Phalanges (Proximal / Middle / Distal)', desc: '微彎像輕握一顆球時（手部功能位），指節關節囊與側副韌帶最放鬆平衡。' }
+        "anatomy": {
+          "bones": [
+            {
+              "zh": "8 塊腕骨（含大拇指側舟狀骨）",
+              "en": "8 Carpal Bones (Scaphoid, Lunate...)",
+              "desc": "排成近遠兩排的 8 顆精密小骨；跌倒手掌撐地若「大拇指根部凹窩」劇痛，必照 X 光排除舟狀骨骨折！"
+            },
+            {
+              "zh": "五根掌骨（手掌弓形骨架）",
+              "en": "Metacarpals (1st–5th)",
+              "desc": "構成手掌的橫弓與縱弓，大拇指掌骨為馬鞍關節，賦予人類獨特的對掌抓握能力。"
+            },
+            {
+              "zh": "14 塊指骨（拇指 2 節＋四指各 3 節）",
+              "en": "Phalanges (Proximal / Middle / Distal)",
+              "desc": "微彎像輕握一顆球時（手部功能位），指節關節囊與側副韌帶最放鬆平衡。"
+            }
           ],
-          muscles: [
-            { zh: '大魚際肌（拇指肉球）', en: 'Thenar Eminence', role: 'tight', desc: '控制大拇指對掌與捏握；狂滑手機時極度疲勞，用對側大拇指輕揉 30 秒超有感。' },
-            { zh: '小魚際肌（小指側肉球）', en: 'Hypothenar Eminence', role: 'weak', desc: '位於手掌小指側邊緣，保護尺神經並穩定抓握支撐。' },
-            { zh: '掌骨間肌與蚓狀肌', en: 'Interossei & Lumbricals', role: 'weak', desc: '手掌深層小肌肉，負責手指張開併攏與精細操作（打字／彈琴／攀岩必備）。' },
-            { zh: '外展拇長肌＆伸拇短肌（媽媽手）', en: 'APL & EPB Tendons (De Quervain)', role: 'tight', desc: '走在手腕大拇指側窄通道內，反覆翹拇指滑手機或抱小孩易發炎劇痛！' }
+          "muscles": [
+            {
+              "zh": "大魚際肌（拇指肉球）",
+              "en": "Thenar Eminence",
+              "role": "tight",
+              "desc": "控制大拇指對掌與捏握；狂滑手機時極度疲勞，用對側大拇指輕揉 30 秒超有感。"
+            },
+            {
+              "zh": "小魚際肌（小指側肉球）",
+              "en": "Hypothenar Eminence",
+              "role": "weak",
+              "desc": "位於手掌小指側邊緣，保護尺神經並穩定抓握支撐。"
+            },
+            {
+              "zh": "掌骨間肌與蚓狀肌",
+              "en": "Interossei & Lumbricals",
+              "role": "weak",
+              "desc": "手掌深層小肌肉，負責手指張開併攏與精細操作（打字／彈琴／攀岩必備）。"
+            },
+            {
+              "zh": "外展拇長肌＆伸拇短肌（媽媽手）",
+              "en": "APL & EPB Tendons (De Quervain)",
+              "role": "tight",
+              "desc": "走在手腕大拇指側窄通道內，反覆翹拇指滑手機或抱小孩易發炎劇痛！"
+            }
           ],
-          fascia: [
-            { zh: '腕橫韌帶（腕隧道屋頂）', en: 'Transverse Carpal Ligament', desc: '覆蓋在腕骨前方的堅韌白帶，底下擠著 9 條屈指肌腱與 1 條正中神經。' },
-            { zh: '屈指肌腱鞘與 A1 滑車（板機指）', en: 'Flexor Tendon Sheath & A1 Pulley', desc: '位在手指根部掌紋處的滑輪環，發炎腫大時手指彎曲伸直會「喀」一聲卡住！' },
-            { zh: '三角纖維軟骨複合體（TFCC）', en: 'TFCC (Ulnar Wrist Cushion)', desc: '位在手腕小指側的避震軟骨墊，撐地或轉手腕小指側刺痛的常見主角。' }
+          "fascia": [
+            {
+              "zh": "腕橫韌帶（腕隧道屋頂）",
+              "en": "Transverse Carpal Ligament",
+              "desc": "覆蓋在腕骨前方的堅韌白帶，底下擠著 9 條屈指肌腱與 1 條正中神經。"
+            },
+            {
+              "zh": "屈指肌腱鞘與 A1 滑車（板機指）",
+              "en": "Flexor Tendon Sheath & A1 Pulley",
+              "desc": "位在手指根部掌紋處的滑輪環，發炎腫大時手指彎曲伸直會「喀」一聲卡住！"
+            },
+            {
+              "zh": "三角纖維軟骨複合體（TFCC）",
+              "en": "TFCC (Ulnar Wrist Cushion)",
+              "desc": "位在手腕小指側的避震軟骨墊，撐地或轉手腕小指側刺痛的常見主角。"
+            }
           ],
-          nerves: [
-            { zh: '正中神經（前三指半＋大魚際）', en: 'Median Nerve', warn: true, desc: '⚠️ 穿過腕隧道！若大拇指、食指、中指夜間麻醒，切勿硬壓手腕掌側正中央。' },
-            { zh: '尺神經（小指側 Guyon 通道）', en: 'Ulnar Nerve', warn: true, desc: '⚠️ 經過手腕小指側走向無名指與小指，騎公路車久壓手把外側容易麻。' }
+          "nerves": [
+            {
+              "zh": "正中神經（前三指半＋大魚際）",
+              "en": "Median Nerve",
+              "warn": true,
+              "desc": "⚠️ 穿過腕隧道！若大拇指、食指、中指夜間麻醒，切勿硬壓手腕掌側正中央。"
+            },
+            {
+              "zh": "尺神經（小指側 Guyon 通道）",
+              "en": "Ulnar Nerve",
+              "warn": true,
+              "desc": "⚠️ 經過手腕小指側走向無名指與小指，騎公路車久壓手把外側容易麻。"
+            }
           ]
         },
-        massageGuide: {
-          safe: '用對側大拇指溫和按揉「大魚際肉球」30 秒，再把五指輕輕打開伸展，保持手腕平直不硬折。',
-          avoid: '嚴禁直接重壓手腕掌側正中央（腕隧道正中神經）、正在刺痛的拇指腱鞘（媽媽手）或卡響的板機指結節！',
-          redFlags: ['前三指半夜間麻醒或大魚際肉球明顯萎縮變平', '跌倒撐地後大拇指根部凹窩（鼻菸壺）劇痛', '手指完全卡死伸不直或紅腫發熱']
+        "massageGuide": {
+          "safe": "用對側大拇指溫和按揉「大魚際肉球」30 秒，再把五指輕輕打開伸展，保持手腕平直不硬折。",
+          "avoid": "嚴禁直接重壓手腕掌側正中央（腕隧道正中神經）、正在刺痛的拇指腱鞘（媽媽手）或卡響的板機指結節！",
+          "redFlags": [
+            "前三指半夜間麻醒或大魚際肉球明顯萎縮變平",
+            "跌倒撐地後大拇指根部凹窩（鼻菸壺）劇痛",
+            "手指完全卡死伸不直或紅腫發熱"
+          ]
         },
-        exercises: [
-          { tag: '手腕穩定與減壓', name: '中立手腕慢放強化（不折腕）', img: 'ex_elbow_wrist', feel: '前臂與手腕周圍均勻發力，手腕不刺痛', cue: '前臂靠桌、手腕維持水平中立，緩慢上抬 2 秒、慢放 3 秒（小重量即可）。', regress: '改為五指溫和「手指張合＋手腕中立劃小圓」', dosage: '12下×3組', sec: 45 },
-          { tag: '護肩減輕手腕代償', name: '靠牆滑手（改善整條手臂張力）', img: 'ex_wall_slide', feel: '上背穩住，手腕滑動時完全輕鬆', cue: '手掌輕貼牆面不抓死，吐氣上滑，幫整條正中／尺神經路徑減壓。', regress: '雙手改做「祈禱式輕合掌」手腕中立微伸展', dosage: '10下×2組', sec: 40 }
+        "exercises": [
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜腕隧道神經滑動",
+            "name": "溫和正中神經滑動與肌腱滑動（Tendon Glides）",
+            "img": "ex_elbow_wrist",
+            "feel": "手掌與手指順暢滑動，絕無電麻刺痛",
+            "cue": "五指依序慢做「直掌 → 勾指 → 桌頂彎 → 輕握拳 → 展開」，全程手腕保持平直中立。",
+            "regress": "縮小彎曲角度，遇麻感立刻減輕幅度",
+            "dosage": "8回合×2組",
+            "sec": 45
+          },
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜撐地手腕緊",
+            "name": "四足跪姿微重心前移（手腕背屈溫和開展）",
+            "img": "ex_elbow_wrist",
+            "feel": "手腕前側溫和拉開，手背不銳痛",
+            "cue": "四足跪姿五指張開像吸盤壓穩地板，身體極慢往前微傾 2 秒再退回，手指指腹主動抓地。",
+            "regress": "改為雙手扶桌面站姿練習，大幅減少體重負荷",
+            "dosage": "10次×2組",
+            "sec": 40
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜手指張開防擠壓",
+            "name": "橡皮筋五指外張訓練（喚醒骨間肌）",
+            "img": "ex_elbow_wrist",
+            "feel": "手背與指縫深處微痠，中和長期滑鼠抓握",
+            "cue": "套一條寬橡皮筋在五指指尖，保持手腕平直，慢慢把五指大張開停 2 秒再慢收。",
+            "regress": "不用橡皮筋，徒手用力五指大張開撐住 3 秒",
+            "dosage": "15下×3組",
+            "sec": 45
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜手腕中立強化",
+            "name": "中立手腕慢放強化（不折腕）",
+            "img": "ex_elbow_wrist",
+            "feel": "前臂與手腕周圍均勻發力，手腕不刺痛",
+            "cue": "前臂靠桌、手腕維持水平中立，緩慢上抬 2 秒、慢放 3 秒（小重量即可）。",
+            "regress": "徒手做手腕中立小幅度劃圓",
+            "dosage": "12下×3組",
+            "sec": 45
+          }
         ],
-        lab: { pre: '輕鬆張開五指再握拳 3 次，感受大拇指根部與手腕的緊度。', act: '溫和揉鬆大魚際肉球 20 秒 ＋ 手腕保持平直做「五指大張開 3 秒」× 5 次。', sec: 30 }
+        "labs": [
+          {
+            "title": "① 打字／滑手機後大拇指根部緊（媽媽手傾向）",
+            "pre": "四指輕輕包住大拇指（勿硬折！），感受大拇指側手腕是否有拉扯緊繃。",
+            "act": "用對側大拇指溫和揉鬆「大魚際肉球」25 秒 ＋ 五指輕鬆張開放鬆。",
+            "sec": 30,
+            "match": "橡皮筋五指外張訓練＋中立手腕慢放強化"
+          },
+          {
+            "title": "② 撐地／伏地挺身手腕背側卡痛",
+            "pre": "雙手掌平貼桌面，身體微往前壓，記下手腕幾度開始出現背側卡緊感。",
+            "act": "做 8 次「站姿扶桌、五指指腹主動壓穩桌面微前傾 2 秒」。",
+            "sec": 30,
+            "match": "四足跪姿微重心前移（手腕背屈溫和開展）"
+          },
+          {
+            "title": "③ 手指彎曲晨僵或微微卡頓（板機指／滑鼠手）",
+            "pre": "慢速把五指依序彎曲再完全展開，感受哪根手指根部最緊或最不順。",
+            "act": "做 8 回合「肌腱滑動（直掌 → 勾指 → 桌頂 → 輕握）」，幫屈指肌腱潤滑！",
+            "sec": 35,
+            "match": "溫和正中神經滑動與肌腱滑動"
+          }
+        ]
       },
       {
-        id: 'lumbar_core', num: 6, zone: 'core',
-        name: '腰椎與核心', en: 'Lumbar Spine & Core',
-        tagline: '久坐腰痠・閃到腰・核心抗伸展',
-        dissectionKey: 'core', anatImg: 'core',
-        cmpImg: 'cmp_hinge', cmpTitle: '腰椎對比：彎腰圓背折腰（紅光）vs 核心剛性保護（藍光）',
-        cmpBad: '深層核心沒啟動時，彎腰或舉重直接凹折腰椎，椎間盤承受極大剪力，豎脊肌被迫 24 小時硬撐。',
-        cmpGood: '腹壁 360° 氣囊＋多裂肌把腰椎鎖成穩固柱體，把彎曲與發力交給強壯的髖關節！',
-        pins: [
-          { x: 52, y: 40, role: 'weak', label: '腹橫肌＆腹壁核心 Abdominal Core', tip: '360° 天然氣囊腰帶，吐氣肋骨下收即可喚醒。' },
-          { x: 52, y: 26, role: 'tight', label: '腰段豎脊肌 Erector Spinae', tip: '核心休眠時過度代償緊繃，切勿直接用滾筒硬滾腰椎！' },
-          { x: 52, y: 54, role: 'weak', label: '胸腰筋膜 Thoracolumbar Fascia', tip: '連結核心、背闊肌與臀肌的力量轉運站。' }
+        "id": "lumbar_core",
+        "num": 6,
+        "zone": "core",
+        "name": "腰椎與核心",
+        "en": "Lumbar Spine & Core",
+        "tagline": "久坐腰痠・閃到腰・核心抗伸展",
+        "dissectionKey": "core",
+        "anatImg": "core",
+        "cmpImg": "cmp_hinge",
+        "cmpTitle": "腰椎對比：彎腰圓背折腰（紅光）vs 核心剛性保護（藍光）",
+        "cmpBad": "深層核心沒啟動時，彎腰或舉重直接凹折腰椎，椎間盤承受極大剪力，豎脊肌被迫 24 小時硬撐。",
+        "cmpGood": "腹壁 360° 氣囊＋多裂肌把腰椎鎖成穩固柱體，把彎曲與發力交給強壯的髖關節！",
+        "pins": [
+          {
+            "x": 52,
+            "y": 40,
+            "role": "weak",
+            "label": "腹橫肌＆腹壁核心 Abdominal Core",
+            "tip": "360° 天然氣囊腰帶，吐氣肋骨下收即可喚醒。"
+          },
+          {
+            "x": 52,
+            "y": 26,
+            "role": "tight",
+            "label": "腰段豎脊肌 Erector Spinae",
+            "tip": "核心休眠時過度代償緊繃，切勿直接用滾筒硬滾腰椎！"
+          },
+          {
+            "x": 52,
+            "y": 54,
+            "role": "weak",
+            "label": "胸腰筋膜 Thoracolumbar Fascia",
+            "tip": "連結核心、背闊肌與臀肌的力量轉運站。"
+          }
         ],
-        anatomy: {
-          bones: [
-            { zh: '腰椎（L1–L5）', en: 'Lumbar Vertebrae (L1–L5)', desc: '粗大厚實的承重椎體，天生擅長「穩定支撐」，最怕負重反覆圓背與劇烈扭轉！' },
-            { zh: '薦骨（倒三角骨）', en: 'Sacrum', desc: '位於腰椎最下方、嵌進左右骨盆之間，是上半身傳遞重量到雙腳的總閘門。' }
+        "anatomy": {
+          "bones": [
+            {
+              "zh": "腰椎（L1–L5）",
+              "en": "Lumbar Vertebrae (L1–L5)",
+              "desc": "粗大厚實的承重椎體，天生擅長「穩定支撐」，最怕負重反覆圓背與劇烈扭轉！"
+            },
+            {
+              "zh": "薦骨（倒三角骨）",
+              "en": "Sacrum",
+              "desc": "位於腰椎最下方、嵌進左右骨盆之間，是上半身傳遞重量到雙腳的總閘門。"
+            }
           ],
-          muscles: [
-            { zh: '腹橫肌與腹內外斜肌', en: 'Transversus Abdominis & Obliques', role: 'weak', desc: '像 360° 束腹一樣建立腹內壓（IAP），負責「抗伸展、抗側屈、抗旋轉」。' },
-            { zh: '多裂肌（腰椎深層微調肌）', en: 'Multifidus', role: 'weak', desc: '一節一節緊貼脊椎後方，腰痛過一次常會自動休眠，需靠死蟲／鳥狗式喚醒。' },
-            { zh: '腰方肌與腰段豎脊肌', en: 'Quadratus Lumborum & Erectors', role: 'tight', desc: '深層核心沒力時被迫兼差硬撐，形成單側或雙側久坐腰痠。' }
+          "muscles": [
+            {
+              "zh": "腹橫肌與腹內外斜肌",
+              "en": "Transversus Abdominis & Obliques",
+              "role": "weak",
+              "desc": "像 360° 束腹一樣建立腹內壓（IAP），負責「抗伸展、抗側屈、抗旋轉」。"
+            },
+            {
+              "zh": "多裂肌（腰椎深層微調肌）",
+              "en": "Multifidus",
+              "role": "weak",
+              "desc": "一節一節緊貼脊椎後方，腰痛過一次常會自動休眠，需靠死蟲／鳥狗式喚醒。"
+            },
+            {
+              "zh": "腰方肌與腰段豎脊肌",
+              "en": "Quadratus Lumborum & Erectors",
+              "role": "tight",
+              "desc": "深層核心沒力時被迫兼差硬撐，形成單側或雙側久坐腰痠。"
+            }
           ],
-          fascia: [
-            { zh: '胸腰筋膜（力量轉運站）', en: 'Thoracolumbar Fascia', desc: '下背大片鑽石型白色筋膜，腹橫肌一出力就會拉緊它，直接穩定腰椎！' }
+          "fascia": [
+            {
+              "zh": "胸腰筋膜（力量轉運站）",
+              "en": "Thoracolumbar Fascia",
+              "desc": "下背大片鑽石型白色筋膜，腹橫肌一出力就會拉緊它，直接穩定腰椎！"
+            }
           ],
-          nerves: [
-            { zh: '腰薦神經根與馬尾神經', en: 'Lumbosacral Nerve Roots & Cauda Equina', warn: true, desc: '⚠️ 從腰椎間孔穿出走向下肢；若出現大小便失禁或跨下麻木，屬於緊急急診紅旗！' }
+          "nerves": [
+            {
+              "zh": "腰薦神經根與馬尾神經",
+              "en": "Lumbosacral Nerve Roots & Cauda Equina",
+              "warn": true,
+              "desc": "⚠️ 從腰椎間孔穿出走向下肢；若出現大小便失禁或跨下麻木，屬於緊急急診紅旗！"
+            }
           ]
         },
-        massageGuide: {
-          safe: '平躺屈膝做「腹式 360° 慢吐氣」60 秒，或用按摩球輕壓「骨盆上緣臀肌側邊」30 秒，比硬壓腰部安全且有效十倍！',
-          avoid: '嚴禁直接用硬滾筒在腰椎上來回硬滾，也不要硬壓腰椎正中央棘突！',
-          redFlags: ['大小便失禁、解尿困難或跨下會陰部麻木（馬尾症候群，立即急診！）', '下肢持續放射電麻或腳掌突然垂足無力']
+        "massageGuide": {
+          "safe": "平躺屈膝做「腹式 360° 慢吐氣」60 秒，或用按摩球輕壓「骨盆上緣臀肌側邊」30 秒，比硬壓腰部安全且有效十倍！",
+          "avoid": "嚴禁直接用硬滾筒在腰椎上來回硬滾，也不要硬壓腰椎正中央棘突！",
+          "redFlags": [
+            "大小便失禁、解尿困難或跨下會陰部麻木（馬尾症候群，立即急診！）",
+            "下肢持續放射電麻或腳掌突然垂足無力"
+          ]
         },
-        exercises: [
-          { tag: '核心抗伸展首選', name: '死蟲式（Dead Bug，自然中立腰）', img: 'ex_dead_bug', feel: '深層肚臍周圍緊實，腰部平穩不反弓', cue: '平躺保持腰部自然微弧（不刻意暴力壓扁），慢吐氣對側手腳延伸。', regress: '先雙手不動，只做單腳腳跟輕點地', dosage: '8次/邊×3組', sec: 50 },
-          { tag: '學會用髖不折腰', name: '徒手髖鉸鏈（Hip Hinge）', img: 'ex_hip_hinge', feel: '大腿後側拉長緊實，下背輕鬆筆直', cue: '膝微彎、屁股往後牆推，想像用屁股關抽屜，腰背始終筆直。', regress: '背後靠掃把維持「頭・上背・薦骨」三點貼齊', dosage: '10下×3組', sec: 45 }
+        "exercises": [
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜晨起／久坐下背僵硬",
+            "name": "貓牛式微調骨盆（Cat-Cow Segmental）",
+            "img": "ex_hip_hinge",
+            "feel": "腰背像波浪般溫和鬆開，不硬折到極限",
+            "cue": "四足跪姿配深呼吸：吐氣尾椎捲入微微拱背、吸氣溫和回到自然平背，全程慢控零刺痛。",
+            "regress": "坐姿雙手扶膝蓋做小幅度骨盆前後輕微捲動",
+            "dosage": "10次×2組",
+            "sec": 45
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜核心抗伸展首選",
+            "name": "死蟲式（Dead Bug，自然中立腰）",
+            "img": "ex_dead_bug",
+            "feel": "深層肚臍周圍緊實，腰部平穩不反弓",
+            "cue": "平躺保持腰部自然微弧（不刻意暴力壓扁），慢吐氣對側手腳延伸。",
+            "regress": "先雙手不動，只做單腳腳跟輕點地",
+            "dosage": "8次/邊×3組",
+            "sec": 50
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜喚醒多裂肌防旋轉",
+            "name": "鳥狗式（Bird-Dog，防晃核心）",
+            "img": "ex_dead_bug",
+            "feel": "核心與臀部穩穩鎖住，下背平如桌面",
+            "cue": "四足跪姿想像下背放一杯水，慢吐氣對側手腳水平往前後延伸（不抬太高折腰）停 3 秒。",
+            "regress": "先只伸單腳往後滑地、雙手穩撐地面",
+            "dosage": "8次/邊×3組",
+            "sec": 55
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜學會用髖不折腰",
+            "name": "徒手髖鉸鏈（Hip Hinge）",
+            "img": "ex_hip_hinge",
+            "feel": "大腿後側拉長緊實，下背輕鬆筆直",
+            "cue": "膝微彎、屁股往後牆推，想像用屁股關抽屜，腰背始終筆直。",
+            "regress": "背後靠掃把維持「頭・上背・薦骨」三點貼齊",
+            "dosage": "10下×3組",
+            "sec": 45
+          }
         ],
-        lab: { pre: '站姿微往前彎腰碰膝蓋，記下下背緊繃度。', act: '平躺做 6 次「吐氣 5 秒收緊肋骨＋單腳輕點地死蟲式」。', sec: 35 }
+        "labs": [
+          {
+            "title": "① 久坐起身下背僵硬／往前彎腰緊",
+            "pre": "站姿膝微彎輕輕往前摸膝蓋，記下下背的緊繃程度。",
+            "act": "做 8 次溫和「貓牛式配慢吐氣」＋ 5 次「腹式 360° 慢吐氣收肋骨」。",
+            "sec": 35,
+            "match": "貓牛式微調骨盆＋死蟲式"
+          },
+          {
+            "title": "② 久站或後仰時腰部擠壓痠痛",
+            "pre": "自然站立 10 秒，感受骨盆有沒有往前倒（塌腰）讓下背正中央受壓。",
+            "act": "平躺做 6 次「吐氣 5 秒收緊肚臍周圍＋單腳輕點地死蟲式」，喚醒抗伸展核心！",
+            "sec": 35,
+            "match": "死蟲式（Dead Bug）＋鳥狗式"
+          },
+          {
+            "title": "③ 單側腰痠／搬東西腰容易閃到",
+            "pre": "原地交替抬起左右腳，感受抬腳瞬間骨盆與腰會不會明顯往側邊歪斜。",
+            "act": "四足跪姿做 6 次「鳥狗式慢延伸停 3 秒」，感受多裂肌與腹斜肌鎖穩中軸！",
+            "sec": 35,
+            "match": "鳥狗式（Bird-Dog）＋徒手髖鉸鏈"
+          }
+        ]
       },
       {
-        id: 'pelvis_hip', num: 7, zone: 'core',
-        name: '骨盆與髖關節', en: 'Pelvis & Hip',
-        tagline: '骨盆前傾・假胯寬・屁股外側痠・坐骨神經',
-        dissectionKey: 'core', anatImg: 'core',
-        cmpImg: 'cmp_hinge', cmpTitle: '髖關節對比：久坐前傾折腰（紅光）vs 臀肌主導伸髖（藍光）',
-        cmpBad: '久坐讓前側髂腰肌縮短、臀大肌與臀中肌休眠（死臀症候群），站立時骨盆前傾、走路膝蓋容易往內塌！',
-        cmpGood: '髖關節穩穩主導前後折疊與外旋穩定，骨盆端平，下背與膝蓋壓力同時減半。',
-        pins: [
-          { x: 64, y: 60, role: 'weak', label: '臀中肌 Gluteus Medius', tip: '穩住骨盆不歪斜、防止膝蓋內塌的核心穩定肌！' },
-          { x: 56, y: 74, role: 'weak', label: '臀大肌 Gluteus Maximus', tip: '全身最強伸髖引擎，久坐常休眠。' },
-          { x: 46, y: 55, role: 'tight', label: '髂腰肌 Iliopsoas', tip: '久坐縮短把骨盆往前拉傾，引發腰痠。' }
+        "id": "pelvis_hip",
+        "num": 7,
+        "zone": "core",
+        "name": "骨盆與髖關節",
+        "en": "Pelvis & Hip",
+        "tagline": "骨盆前傾・假胯寬・屁股外側痠・坐骨神經",
+        "dissectionKey": "core",
+        "anatImg": "core",
+        "cmpImg": "cmp_hinge",
+        "cmpTitle": "髖關節對比：久坐前傾折腰（紅光）vs 臀肌主導伸髖（藍光）",
+        "cmpBad": "久坐讓前側髂腰肌縮短、臀大肌與臀中肌休眠（死臀症候群），站立時骨盆前傾、走路膝蓋容易往內塌！",
+        "cmpGood": "髖關節穩穩主導前後折疊與外旋穩定，骨盆端平，下背與膝蓋壓力同時減半。",
+        "pins": [
+          {
+            "x": 64,
+            "y": 60,
+            "role": "weak",
+            "label": "臀中肌 Gluteus Medius",
+            "tip": "穩住骨盆不歪斜、防止膝蓋內塌的核心穩定肌！"
+          },
+          {
+            "x": 56,
+            "y": 74,
+            "role": "weak",
+            "label": "臀大肌 Gluteus Maximus",
+            "tip": "全身最強伸髖引擎，久坐常休眠。"
+          },
+          {
+            "x": 46,
+            "y": 55,
+            "role": "tight",
+            "label": "髂腰肌 Iliopsoas",
+            "tip": "久坐縮短把骨盆往前拉傾，引發腰痠。"
+          }
         ],
-        anatomy: {
-          bones: [
-            { zh: '骨盆（髂骨・坐骨・恥骨）', en: 'Pelvis (Ilium, Ischium, Pubis)', desc: '承上啟下的大碗；坐姿時應穩穩坐在兩顆「坐骨結節」上，不要癱在尾椎。' },
-            { zh: '股骨頭與大轉子', en: 'Femoral Head & Greater Trochanter', desc: '深球窩關節活動度大；大腿外側最凸起骨頭即大轉子，是臀中肌止點。' }
+        "anatomy": {
+          "bones": [
+            {
+              "zh": "骨盆（髂骨・坐骨・恥骨）",
+              "en": "Pelvis (Ilium, Ischium, Pubis)",
+              "desc": "承上啟下的大碗；坐姿時應穩穩坐在兩顆「坐骨結節」上，不要癱在尾椎。"
+            },
+            {
+              "zh": "股骨頭與大轉子",
+              "en": "Femoral Head & Greater Trochanter",
+              "desc": "深球窩關節活動度大；大腿外側最凸起骨頭即大轉子，是臀中肌止點。"
+            }
           ],
-          muscles: [
-            { zh: '臀中肌（穩定骨盆與膝蓋）', en: 'Gluteus Medius', role: 'weak', desc: '位在褲子後口袋外上角，單腳站立時拉平骨盆、防止膝蓋內扣！' },
-            { zh: '臀大肌', en: 'Gluteus Maximus', role: 'weak', desc: '全身最大力氣的伸髖引擎，走路推進、爬樓梯與硬舉的主角。' },
-            { zh: '髂腰肌（深層髖屈肌）', en: 'Iliopsoas', role: 'tight', desc: '從腰椎前側斜穿骨盆連到大腿骨內側，久坐縮短造成骨盆前傾與前髖卡緊。' },
-            { zh: '梨狀肌（深層外旋肌）', en: 'Piriformis', role: 'tight', desc: '位在臀大肌最深處，緊繃時可能刺激正下方穿過的坐骨神經！' }
+          "muscles": [
+            {
+              "zh": "臀中肌（穩定骨盆與膝蓋）",
+              "en": "Gluteus Medius",
+              "role": "weak",
+              "desc": "位在褲子後口袋外上角，單腳站立時拉平骨盆、防止膝蓋內扣！"
+            },
+            {
+              "zh": "臀大肌",
+              "en": "Gluteus Maximus",
+              "role": "weak",
+              "desc": "全身最大力氣的伸髖引擎，走路推進、爬樓梯與硬舉的主角。"
+            },
+            {
+              "zh": "髂腰肌（深層髖屈肌）",
+              "en": "Iliopsoas",
+              "role": "tight",
+              "desc": "從腰椎前側斜穿骨盆連到大腿骨內側，久坐縮短造成骨盆前傾與前髖卡緊。"
+            },
+            {
+              "zh": "梨狀肌（深層外旋肌）",
+              "en": "Piriformis",
+              "role": "tight",
+              "desc": "位在臀大肌最深處，緊繃時可能刺激正下方穿過的坐骨神經！"
+            }
           ],
-          fascia: [
-            { zh: '髖關節囊與闊筋膜張肌（TFL）', en: 'Hip Capsule & Tensor Fasciae Latae', desc: '位在大腿前外側口袋處，臀中肌沒力時 TFL 會過度代償緊繃。' }
+          "fascia": [
+            {
+              "zh": "髖關節囊與闊筋膜張肌（TFL）",
+              "en": "Hip Capsule & Tensor Fasciae Latae",
+              "desc": "位在大腿前外側口袋處，臀中肌沒力時 TFL 會過度代償緊繃。"
+            }
           ],
-          nerves: [
-            { zh: '坐骨神經（深臀禁區）', en: 'Sciatic Nerve', warn: true, desc: '⚠️ 全身最粗神經，從梨狀肌下方穿出！用按摩球壓臀部若出現「往下電到小腿／腳底」，立刻移開！' }
+          "nerves": [
+            {
+              "zh": "坐骨神經（深臀禁區）",
+              "en": "Sciatic Nerve",
+              "warn": true,
+              "desc": "⚠️ 全身最粗神經，從梨狀肌下方穿出！用按摩球壓臀部若出現「往下電到小腿／腳底」，立刻移開！"
+            }
           ]
         },
-        massageGuide: {
-          safe: '坐地屈膝用網球輕壓「臀部外上角（褲子後口袋外側）」30–45 秒配吐氣（力道 5/10），避開正中央深臀神經線。',
-          avoid: '嚴禁硬壓大腿外側凸骨（大轉子滑囊）或壓到會往腿部放射電麻的坐骨神經點！',
-          redFlags: ['屁股痛伴隨電麻一路放射到小腿或腳底', '腹股溝深處劇痛、伴隨無力跛行或夜間痛醒']
+        "massageGuide": {
+          "safe": "坐地屈膝用網球輕壓「臀部外上角（褲子後口袋外側）」30–45 秒配吐氣（力道 5/10），避開正中央深臀神經線。",
+          "avoid": "嚴禁硬壓大腿外側凸骨（大轉子滑囊）或壓到會往腿部放射電麻的坐骨神經點！",
+          "redFlags": [
+            "屁股痛伴隨電麻一路放射到小腿或腳底",
+            "腹股溝深處劇痛、伴隨無力跛行或夜間痛醒"
+          ]
         },
-        exercises: [
-          { tag: '喚醒臀中肌', name: '側躺貝殼式（Clamshell）', img: 'ex_clamshell', feel: '屁股後口袋外上角深處灼熱微痠', cue: '側躺屈膝 45°–60°（髖屈 ≤90° 無夾痛），骨盆鎖死不後倒，慢抬上膝停 2 秒。', regress: '先徒手不套彈力帶、縮小張開幅度', dosage: '15下/邊×3組', sec: 45 },
-          { tag: '啟動臀大肌', name: '徒手髖鉸鏈（Hip Hinge）', img: 'ex_hip_hinge', feel: '屁股與大腿後側有力發熱', cue: '屁股後推、背部筆直，起身時想像用屁股夾緊向前推直。', regress: '雙腳微寬站立，手扶大腿滑至膝蓋即可', dosage: '12下×3組', sec: 45 }
+        "exercises": [
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜髖左右旋轉卡（超有感！）",
+            "name": "坐姿 90/90 髖內外旋雨刷式（90/90 Hip Switches）",
+            "img": "ex_clamshell",
+            "feel": "雙側髖關節深處滑順轉開，左右卡點打開",
+            "cue": "坐地雙膝彎 90° 呈前後擺放（一腳內旋、一腳外旋），雙手輕撐後方地板，極慢左右翻轉像雨刷一樣切換，兩邊各停 2 秒！",
+            "regress": "雙腳踩寬坐姿做「簡易雨刷式」左右輕倒膝蓋（痛感為 0）",
+            "dosage": "8次來回×2組",
+            "sec": 50
+          },
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜髖前側夾擠減壓",
+            "name": "四足跪姿搖擺（Quadruped Rock-Back）",
+            "img": "ex_hip_hinge",
+            "feel": "髖關節深處往後滑開，鼠蹊部前側不再夾卡",
+            "cue": "四足跪姿膝蓋微張開比肩略寬，保持腰背筆直，慢吐氣把屁股平直往腳跟方向後推（停在夾痛之前 1 公分）停 2 秒再回正！",
+            "regress": "縮小後推幅度，或膝蓋墊軟墊減壓",
+            "dosage": "10次×2組",
+            "sec": 45
+          },
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜久坐前髖緊繃",
+            "name": "半跪姿夾臀髖屈肌伸展（不折腰版）",
+            "img": "ex_ankle_df",
+            "feel": "後腳大腿前上方（鼠蹊部下緣）深層拉開，腰完全不痠",
+            "cue": "半跪姿先「吐氣收肋骨＋用力夾緊後側屁股（骨盆微後傾）」，身體只要微微往前移 3 公分就超有感！",
+            "regress": "扶牆站姿弓箭步微夾臀伸展",
+            "dosage": "每邊30秒×2組",
+            "sec": 60
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜喚醒臀中肌防內塌",
+            "name": "側躺貝殼式（Clamshell）",
+            "img": "ex_clamshell",
+            "feel": "屁股後口袋外上角深處灼熱微痠",
+            "cue": "側躺屈膝 45°–60°（髖屈 ≤90° 無夾痛），骨盆鎖死不後倒，慢抬上膝停 2 秒。",
+            "regress": "先徒手不套彈力帶、縮小張開幅度",
+            "dosage": "15下/邊×3組",
+            "sec": 45
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜啟動臀大肌主導",
+            "name": "徒手髖鉸鏈（Hip Hinge）",
+            "img": "ex_hip_hinge",
+            "feel": "屁股與大腿後側有力發熱",
+            "cue": "屁股後推、背部筆直，起身時想像用屁股夾緊向前推直。",
+            "regress": "雙腳微寬站立，手扶大腿滑至膝蓋即可",
+            "dosage": "12下×3組",
+            "sec": 45
+          }
         ],
-        lab: { pre: '原地單腳站 5 秒，感受骨盆會不會晃、膝蓋會不會往內偏。', act: '做 12 下「側躺貝殼式（骨盆不後倒）」，感受褲子後口袋外側發熱。', sec: 35 }
+        "labs": [
+          {
+            "title": "① 髖左右旋轉卡（盤腿／跨步／轉身卡）",
+            "pre": "坐地雙腳踩寬屈膝，雙膝一起慢慢倒向左邊、再倒向右邊（簡易雨刷），比較左右哪側內旋或外旋特別卡！",
+            "act": "做 8 次慢速「90/90 髖內外旋雨刷式」，在較卡那側輕停 3 秒配慢吐氣（絕不硬壓夾痛）。",
+            "sec": 40,
+            "match": "坐姿 90/90 髖內外旋雨刷式"
+          },
+          {
+            "title": "② 髖前側鼠蹊部夾卡（深蹲／抬腿卡）",
+            "pre": "站姿或平躺慢慢把膝蓋往胸口方向抬（≤90°），感受大腿根部前側會不會卡住或夾痛。",
+            "act": "做 10 次「四足跪姿搖擺（腰背平直、屁股慢慢往後推）」，幫股骨頭往後滑出空間！",
+            "sec": 35,
+            "match": "四足跪姿搖擺＋半跪姿夾臀髖屈肌伸展"
+          },
+          {
+            "title": "③ 單腳站骨盆歪／屁股外側無力痠",
+            "pre": "對鏡單腳站 5 秒，觀察對側骨盆會不會往下掉，或站立腳膝蓋往內偏。",
+            "act": "做 12 下「側躺貝殼式（骨盆鎖穩不後倒）」，喚醒褲子後口袋外上角的臀中肌！",
+            "sec": 35,
+            "match": "側躺貝殼式＋徒手髖鉸鏈"
+          }
+        ]
       },
       {
-        id: 'knee_thigh', num: 8, zone: 'lower',
-        name: '大腿與膝關節', en: 'Thigh & Knee Joint',
-        tagline: '上下樓前膝痛・半月板・十字韌帶・跑者膝',
-        dissectionKey: 'knee', anatImg: 'lower',
-        cmpImg: 'cmp_knee', cmpTitle: '膝關節對比：膝蓋內塌扭轉（紅光）vs 對準第二腳趾（藍光）',
-        cmpBad: '臀中肌無力或足弓塌陷時，下蹲與下樓會讓膝蓋往內塌（動態外翻），增大髕股關節壓力並拉扯 ACL 韌帶與半月板！',
-        cmpGood: '臀肌拉穩大腿、VMO 穩住膝蓋骨，膝蓋始終對準第二腳趾，半月板與十字韌帶安全無扭轉。',
-        pins: [
-          { x: 48, y: 28, role: 'weak', label: '股內側斜肌 VMO', tip: '膝蓋內上方淚滴肌，穩住膝蓋骨軌道防下樓痛！' },
-          { x: 58, y: 36, role: 'tight', label: '髂脛束 ITB（勿硬滾！）', tip: '大腿外側厚筋膜帶，只鬆前外側臀肌，勿直接硬壓痛點。' },
-          { x: 50, y: 46, role: 'weak', label: '半月板與十字韌帶', tip: '膝關節內部的 C 型避震墊與中央穩定纜繩。' }
+        "id": "knee_thigh",
+        "num": 8,
+        "zone": "lower",
+        "name": "大腿與膝關節",
+        "en": "Thigh & Knee Joint",
+        "tagline": "上下樓前膝痛・半月板・十字韌帶・跑者膝",
+        "dissectionKey": "knee",
+        "anatImg": "lower",
+        "cmpImg": "cmp_knee",
+        "cmpTitle": "膝關節對比：膝蓋內塌扭轉（紅光）vs 對準第二腳趾（藍光）",
+        "cmpBad": "臀中肌無力或足弓塌陷時，下蹲與下樓會讓膝蓋往內塌（動態外翻），增大髕股關節壓力並拉扯 ACL 韌帶與半月板！",
+        "cmpGood": "臀肌拉穩大腿、VMO 穩住膝蓋骨，膝蓋始終對準第二腳趾，半月板與十字韌帶安全無扭轉。",
+        "pins": [
+          {
+            "x": 48,
+            "y": 28,
+            "role": "weak",
+            "label": "股內側斜肌 VMO",
+            "tip": "膝蓋內上方淚滴肌，穩住膝蓋骨軌道防下樓痛！"
+          },
+          {
+            "x": 58,
+            "y": 36,
+            "role": "tight",
+            "label": "髂脛束 ITB（勿硬滾！）",
+            "tip": "大腿外側厚筋膜帶，只鬆前外側臀肌，勿直接硬壓痛點。"
+          },
+          {
+            "x": 50,
+            "y": 46,
+            "role": "weak",
+            "label": "半月板與十字韌帶",
+            "tip": "膝關節內部的 C 型避震墊與中央穩定纜繩。"
+          }
         ],
-        anatomy: {
-          bones: [
-            { zh: '股骨下端與脛骨平台', en: 'Distal Femur & Tibial Plateau', desc: '膝關節就像「大腿輪子在小腿平台上滾動」，需要上下端（髖與踝）對正才不磨損。' },
-            { zh: '髕骨（膝蓋骨）', en: 'Patella', desc: '嵌在股四頭肌腱內的滑輪，能幫大腿省力 30%；軌跡歪斜就會造成上下樓前膝痠痛。' },
-            { zh: '腓骨頭（膝外下方凸骨）', en: 'Fibular Head', desc: '小腿外側頂端凸起骨頭，腓總神經緊貼它下方繞過，絕對禁止滾筒重壓！' }
+        "anatomy": {
+          "bones": [
+            {
+              "zh": "股骨下端與脛骨平台",
+              "en": "Distal Femur & Tibial Plateau",
+              "desc": "膝關節就像「大腿輪子在小腿平台上滾動」，需要上下端（髖與踝）對正才不磨損。"
+            },
+            {
+              "zh": "髕骨（膝蓋骨）",
+              "en": "Patella",
+              "desc": "嵌在股四頭肌腱內的滑輪，能幫大腿省力 30%；軌跡歪斜就會造成上下樓前膝痠痛。"
+            },
+            {
+              "zh": "腓骨頭（膝外下方凸骨）",
+              "en": "Fibular Head",
+              "desc": "小腿外側頂端凸起骨頭，腓總神經緊貼它下方繞過，絕對禁止滾筒重壓！"
+            }
           ],
-          muscles: [
-            { zh: '股內側斜肌（VMO 淚滴肌）', en: 'Vastus Medialis Oblique (VMO)', role: 'weak', desc: '位在膝蓋內上方，負責把膝蓋骨穩在滑槽中央，減少前膝軟骨壓力！' },
-            { zh: '股四頭肌（大腿前側）', en: 'Quadriceps Femoris', role: 'tight', desc: '上下樓梯的煞車與伸膝引擎；過緊時可用滾筒輕滾大腿前側肉厚處。' },
-            { zh: '膕繩肌（大腿後側）', en: 'Hamstrings', role: 'weak', desc: '往後拉住脛骨，是前十字韌帶（ACL）最重要的動態協同保鑣！' },
-            { zh: '膕肌（膝後深層解鎖肌）', en: 'Popliteus', role: 'weak', desc: '藏在膝關節正後方，負責彎膝初期幫膝蓋旋轉解鎖。' }
+          "muscles": [
+            {
+              "zh": "股內側斜肌（VMO 淚滴肌）",
+              "en": "Vastus Medialis Oblique (VMO)",
+              "role": "weak",
+              "desc": "位在膝蓋內上方，負責把膝蓋骨穩在滑槽中央，減少前膝軟骨壓力！"
+            },
+            {
+              "zh": "股四頭肌（大腿前側）",
+              "en": "Quadriceps Femoris",
+              "role": "tight",
+              "desc": "上下樓梯的煞車與伸膝引擎；過緊時可用滾筒輕滾大腿前側肉厚處。"
+            },
+            {
+              "zh": "膕繩肌（大腿後側）",
+              "en": "Hamstrings",
+              "role": "weak",
+              "desc": "往後拉住脛骨，是前十字韌帶（ACL）最重要的動態協同保鑣！"
+            },
+            {
+              "zh": "膕肌（膝後深層解鎖肌）",
+              "en": "Popliteus",
+              "role": "weak",
+              "desc": "藏在膝關節正後方，負責彎膝初期幫膝蓋旋轉解鎖。"
+            }
           ],
-          fascia: [
-            { zh: '內／外側半月板（C 型避震墊）', en: 'Medial & Lateral Meniscus', desc: '墊在股骨與脛骨間的纖維軟骨，吸收一半以上落地衝擊力！' },
-            { zh: '前／後十字韌帶（ACL / PCL）', en: 'ACL & PCL Cruciate Ligaments', desc: '關節正中央交叉的兩條強韌纜繩，防止急停轉向時小腿滑脫。' },
-            { zh: '髕腱與髂脛束（ITB）', en: 'Patellar Tendon & IT Band', desc: 'ITB 是無彈性的厚筋膜帶，跑者膝時請勿直接硬滾 ITB 外側，應放鬆臀肌與練臀中肌！' }
+          "fascia": [
+            {
+              "zh": "內／外側半月板（C 型避震墊）",
+              "en": "Medial & Lateral Meniscus",
+              "desc": "墊在股骨與脛骨間的纖維軟骨，吸收一半以上落地衝擊力！"
+            },
+            {
+              "zh": "前／後十字韌帶（ACL / PCL）",
+              "en": "ACL & PCL Cruciate Ligaments",
+              "desc": "關節正中央交叉的兩條強韌纜繩，防止急停轉向時小腿滑脫。"
+            },
+            {
+              "zh": "髕腱與髂脛束（ITB）",
+              "en": "Patellar Tendon & IT Band",
+              "desc": "ITB 是無彈性的厚筋膜帶，跑者膝時請勿直接硬滾 ITB 外側，應放鬆臀肌與練臀中肌！"
+            }
           ],
-          nerves: [
-            { zh: '腓總神經（腓骨頭禁區）', en: 'Common Peroneal Nerve', warn: true, desc: '⚠️ 緊貼膝外下方腓骨頭繞過！硬壓可能導致小腿外側與腳背麻木甚至垂足。' }
+          "nerves": [
+            {
+              "zh": "腓總神經（腓骨頭禁區）",
+              "en": "Common Peroneal Nerve",
+              "warn": true,
+              "desc": "⚠️ 緊貼膝外下方腓骨頭繞過！硬壓可能導致小腿外側與腳背麻木甚至垂足。"
+            }
           ]
         },
-        massageGuide: {
-          safe: '用滾筒輕滾「大腿前側肉厚處（股四頭肌）」與「褲子前外側口袋（TFL／臀肌）」各 30–45 秒，力道 5/10。',
-          avoid: '嚴禁硬壓膝蓋骨、膝蓋正後方（膝窩血管神經）、小腿外側腓骨頭，也不要直接硬滾大腿正外側 ITB！',
-          redFlags: ['膝蓋明顯紅腫積水、發熱或突然「軟腳／卡死」伸不直', '運動急停聽到「啪」一聲後瞬間腫脹（疑 ACL 或半月板撕裂，速就醫）']
+        "massageGuide": {
+          "safe": "用滾筒輕滾「大腿前側肉厚處（股四頭肌）」與「褲子前外側口袋（TFL／臀肌）」各 30–45 秒，力道 5/10。",
+          "avoid": "嚴禁硬壓膝蓋骨、膝蓋正後方（膝窩血管神經）、小腿外側腓骨頭，也不要直接硬滾大腿正外側 ITB！",
+          "redFlags": [
+            "膝蓋明顯紅腫積水、發熱或突然「軟腳／卡死」伸不直",
+            "運動急停聽到「啪」一聲後瞬間腫脹（疑 ACL 或半月板撕裂，速就醫）"
+          ]
         },
-        exercises: [
-          { tag: '膝蓋對線／下樓痛', name: '鏡前單腳微蹲對線', img: 'ex_sl_squat', feel: '屁股外側與大腿前穩穩撐住，膝不內塌', cue: '盯鏡維持膝蓋始終對準第二腳趾，微蹲 30–45° 後穩起。', regress: '手輕扶牆，雙腳一前一後站開（前腳踩穩、後腳踮腳尖幫忙平衡，原地上下微蹲，這就是「靜態分腿蹲」）', dosage: '10下×3組', sec: 40 },
-          { tag: '穩住近端防內塌', name: '側躺貝殼式（強化臀中肌）', img: 'ex_clamshell', feel: '屁股外側深層發熱，減少膝蓋扭轉', cue: '骨盆鎖穩不後翻，慢抬上膝停 2 秒，讓臀中肌接管膝蓋對線。', regress: '徒手不套彈力帶練習', dosage: '15下/邊×3組', sec: 45 }
+        "exercises": [
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜前側緊繃減壓",
+            "name": "滾筒大腿前側＋屁股外上側放鬆",
+            "img": "ex_sl_squat",
+            "feel": "股四頭肌緊度下降，彎膝更輕鬆",
+            "cue": "只滾大腿前側肉厚處與褲子前外側口袋各 30–45 秒，嚴禁硬壓膝蓋骨與正外側 ITB！",
+            "regress": "坐姿用手掌或按摩球溫和推揉大腿前側",
+            "dosage": "每邊40秒×2組",
+            "sec": 45
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜喚醒 VMO 淚滴肌",
+            "name": "墊毛巾終端伸膝（TKE 靜態壓毛巾）",
+            "img": "ex_sl_squat",
+            "feel": "膝蓋內上方水滴狀肌肉（VMO）紮實鼓起，膝蓋零痛感",
+            "cue": "坐地腿伸直、膝窩下墊一捲毛巾，用力把膝蓋後側往下壓扁毛巾、腳尖微勾停 5 秒！",
+            "regress": "力道放輕至 50% 溫和收縮即可",
+            "dosage": "10次/邊×3組（每次5秒）",
+            "sec": 50
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜膝蓋對線／下樓痛",
+            "name": "鏡前單腳微蹲對線",
+            "img": "ex_sl_squat",
+            "feel": "屁股外側與大腿前穩穩撐住，膝不內塌",
+            "cue": "盯鏡維持膝蓋始終對準第二腳趾，微蹲 30–45° 後穩起。",
+            "regress": "手輕扶牆，雙腳一前一後站開（前腳踩穩、後腳踮腳尖幫忙平衡，原地上下微蹲，這就是「靜態分腿蹲」）",
+            "dosage": "10下×3組",
+            "sec": 40
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜大腿後側護 ACL",
+            "name": "屈膝臀橋（喚醒膕繩肌與臀大肌）",
+            "img": "ex_hip_hinge",
+            "feel": "屁股與大腿後側一起發力，腰部輕鬆",
+            "cue": "仰躺屈膝、腳跟壓實地板，吐氣屁股夾緊抬起成一直線停 2 秒慢放（勿頂到折腰）。",
+            "regress": "縮小抬起高度，專注感受屁股先出力",
+            "dosage": "12下×3組",
+            "sec": 45
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜穩住近端防內塌",
+            "name": "側躺貝殼式（強化臀中肌）",
+            "img": "ex_clamshell",
+            "feel": "屁股外側深層發熱，減少膝蓋扭轉",
+            "cue": "骨盆鎖穩不後翻，慢抬上膝停 2 秒，讓臀中肌接管膝蓋對線。",
+            "regress": "徒手不套彈力帶練習",
+            "dosage": "15下/邊×3組",
+            "sec": 45
+          }
         ],
-        lab: { pre: '對鏡做 3 次微蹲（約 30°），觀察膝蓋有沒有往內偏或前側微卡。', act: '做 8 次「大拇趾與小趾球壓穩地板＋屁股微往外旋撐開」的慢速微蹲。', sec: 30 }
+        "labs": [
+          {
+            "title": "① 下樓梯／微蹲前膝蓋卡痛",
+            "pre": "對鏡做 3 次微蹲（約 30°），觀察膝蓋骨有沒有往內偏或前側微緊。",
+            "act": "做 8 次「墊毛巾終端伸膝（停 5 秒喚醒 VMO）」＋ 5 次「膝對準第二腳趾」慢蹲！",
+            "sec": 35,
+            "match": "墊毛巾終端伸膝（VMO）＋鏡前單腳微蹲對線"
+          },
+          {
+            "title": "② 深蹲膝蓋不自覺往內塌（動態外翻）",
+            "pre": "原地單腳微彎膝 20°，看膝蓋會不會瞬間往內側倒進去。",
+            "act": "做 12 下「側躺貝殼式」喚醒臀中肌，再重測單腳微彎膝的穩定度！",
+            "sec": 35,
+            "match": "側躺貝殼式＋鏡前單腳微蹲對線"
+          },
+          {
+            "title": "③ 膝蓋完全伸直或彎到底覺得緊",
+            "pre": "坐地伸直雙腿，比較左右膝窩能不能一樣輕鬆貼近地板、不卡頓。",
+            "act": "輕揉放鬆大腿前側肉厚處 25 秒 ＋ 做 6 次「輕柔壓毛巾伸膝 3 秒」。",
+            "sec": 35,
+            "match": "滾筒大腿前側放鬆＋墊毛巾終端伸膝"
+          }
+        ]
       },
       {
-        id: 'ankle_calf', num: 9, zone: 'lower',
-        name: '小腿與腳踝', en: 'Calf & Ankle',
-        tagline: '深蹲蹲不下去・阿基里斯腱緊・習慣性扭傷',
-        dissectionKey: 'ankle', anatImg: 'lower',
-        cmpImg: 'cmp_knee', cmpTitle: '腳踝對比：勾腳受限卡踝（紅光）vs 踝背屈順暢（藍光）',
-        cmpBad: '深層比目魚肌緊繃或距骨向後滑動受限時，深蹲腳跟會翹起、膝蓋往內塌，下樓與跑步衝擊直接灌到膝蓋與跟腱！',
-        cmpGood: '腳踝背屈活動度充足、腓骨長肌與脛後肌左右護航，深蹲與落地像裝了液壓避震器。',
-        pins: [
-          { x: 52, y: 66, role: 'tight', label: '腓腸肌＆比目魚肌 Calves', tip: '伸直膝拉到腓腸肌，微屈膝才真正伸展與練到深層比目魚肌！' },
-          { x: 46, y: 78, role: 'weak', label: '脛後肌 Tibialis Posterior', tip: '繞過內踝拉提內側足弓的隱形鋼索。' },
-          { x: 58, y: 80, role: 'weak', label: '腓骨長肌 Peroneus Longus', tip: '小腿外側防翻船扭傷的關鍵穩定肌。' }
+        "id": "ankle_calf",
+        "num": 9,
+        "zone": "lower",
+        "name": "小腿與腳踝",
+        "en": "Calf & Ankle",
+        "tagline": "深蹲蹲不下去・阿基里斯腱緊・習慣性扭傷",
+        "dissectionKey": "ankle",
+        "anatImg": "lower",
+        "cmpImg": "cmp_knee",
+        "cmpTitle": "腳踝對比：勾腳受限卡踝（紅光）vs 踝背屈順暢（藍光）",
+        "cmpBad": "深層比目魚肌緊繃或距骨向後滑動受限時，深蹲腳跟會翹起、膝蓋往內塌，下樓與跑步衝擊直接灌到膝蓋與跟腱！",
+        "cmpGood": "腳踝背屈活動度充足、腓骨長肌與脛後肌左右護航，深蹲與落地像裝了液壓避震器。",
+        "pins": [
+          {
+            "x": 52,
+            "y": 66,
+            "role": "tight",
+            "label": "腓腸肌＆比目魚肌 Calves",
+            "tip": "伸直膝拉到腓腸肌，微屈膝才真正伸展與練到深層比目魚肌！"
+          },
+          {
+            "x": 46,
+            "y": 78,
+            "role": "weak",
+            "label": "脛後肌 Tibialis Posterior",
+            "tip": "繞過內踝拉提內側足弓的隱形鋼索。"
+          },
+          {
+            "x": 58,
+            "y": 80,
+            "role": "weak",
+            "label": "腓骨長肌 Peroneus Longus",
+            "tip": "小腿外側防翻船扭傷的關鍵穩定肌。"
+          }
         ],
-        anatomy: {
-          bones: [
-            { zh: '脛骨與腓骨（內外踝骨突）', en: 'Tibia & Fibula (Malleoli)', desc: '小腿雙骨向下夾住距骨形成「榫卯關節」，外踝比內踝長，所以腳踝天生較易向內翻扭傷。' },
-            { zh: '距骨（腳踝樞紐骨）', en: 'Talus', desc: '夾在內外踝之間的滑動圓軸，勾腳（背屈）時必須順暢往後滑動才不會踝前夾痛！' }
+        "anatomy": {
+          "bones": [
+            {
+              "zh": "脛骨與腓骨（內外踝骨突）",
+              "en": "Tibia & Fibula (Malleoli)",
+              "desc": "小腿雙骨向下夾住距骨形成「榫卯關節」，外踝比內踝長，所以腳踝天生較易向內翻扭傷。"
+            },
+            {
+              "zh": "距骨（腳踝樞紐骨）",
+              "en": "Talus",
+              "desc": "夾在內外踝之間的滑動圓軸，勾腳（背屈）時必須順暢往後滑動才不會踝前夾痛！"
+            }
           ],
-          muscles: [
-            { zh: '腓腸肌（表層小腿肚）', en: 'Gastrocnemius', role: 'tight', desc: '跨過膝蓋與腳踝的爆發力雙頭肌，跳躍衝刺主角；3D 剝開它就能看到比目魚肌！' },
-            { zh: '比目魚肌（深層耐力小腿）', en: 'Soleus', role: 'tight', desc: '藏在腓腸肌深層，久站與慢跑耐力主力，必須「微屈膝」才伸展與訓練得到！' },
-            { zh: '脛前肌（小腿前外側）', en: 'Tibialis Anterior', role: 'weak', desc: '負責把腳背往上勾（背屈），走路腳跟落地時幫你慢放腳掌不拍地。' },
-            { zh: '脛後肌＆腓骨長肌（左右護衛）', en: 'Tibialis Posterior & Peroneus Longus', role: 'weak', desc: '一內一外像雙繩夾住腳踝；扭傷過後腓骨肌常休眠，導致習慣性翻船！' }
+          "muscles": [
+            {
+              "zh": "腓腸肌（表層小腿肚）",
+              "en": "Gastrocnemius",
+              "role": "tight",
+              "desc": "跨過膝蓋與腳踝的爆發力雙頭肌，跳躍衝刺主角；3D 剝開它就能看到比目魚肌！"
+            },
+            {
+              "zh": "比目魚肌（深層耐力小腿）",
+              "en": "Soleus",
+              "role": "tight",
+              "desc": "藏在腓腸肌深層，久站與慢跑耐力主力，必須「微屈膝」才伸展與訓練得到！"
+            },
+            {
+              "zh": "脛前肌（小腿前外側）",
+              "en": "Tibialis Anterior",
+              "role": "weak",
+              "desc": "負責把腳背往上勾（背屈），走路腳跟落地時幫你慢放腳掌不拍地。"
+            },
+            {
+              "zh": "脛後肌＆腓骨長肌（左右護衛）",
+              "en": "Tibialis Posterior & Peroneus Longus",
+              "role": "weak",
+              "desc": "一內一外像雙繩夾住腳踝；扭傷過後腓骨肌常休眠，導致習慣性翻船！"
+            }
           ],
-          fascia: [
-            { zh: '阿基里斯腱（跟腱）', en: 'Achilles Tendon', desc: '全身最粗肌腱，連結小腿肚到腳跟；僵硬不適時用「慢速離心提踵」重建耐受最有效！' },
-            { zh: '伸肌支持帶＆外側韌帶（ATFL）', en: 'Extensor Retinaculum & ATFL', desc: '踝前天然束帶與外踝最常扭傷的前距腓韌帶。' }
+          "fascia": [
+            {
+              "zh": "阿基里斯腱（跟腱）",
+              "en": "Achilles Tendon",
+              "desc": "全身最粗肌腱，連結小腿肚到腳跟；僵硬不適時用「慢速離心提踵」重建耐受最有效！"
+            },
+            {
+              "zh": "伸肌支持帶＆外側韌帶（ATFL）",
+              "en": "Extensor Retinaculum & ATFL",
+              "desc": "踝前天然束帶與外踝最常扭傷的前距腓韌帶。"
+            }
           ],
-          nerves: [
-            { zh: '脛神經（內踝後方深處）', en: 'Tibial Nerve (Tarsal Tunnel)', warn: true, desc: '⚠️ 繞過內踝後方進入足底，勿硬壓內踝後方凹槽。' },
-            { zh: '腓總神經（小腿外側腓骨頭）', en: 'Common Peroneal Nerve', warn: true, desc: '⚠️ 繞過膝下外側骨突，滾筒放鬆小腿時務必避開！' }
+          "nerves": [
+            {
+              "zh": "脛神經（內踝後方深處）",
+              "en": "Tibial Nerve (Tarsal Tunnel)",
+              "warn": true,
+              "desc": "⚠️ 繞過內踝後方進入足底，勿硬壓內踝後方凹槽。"
+            },
+            {
+              "zh": "腓總神經（小腿外側腓骨頭）",
+              "en": "Common Peroneal Nerve",
+              "warn": true,
+              "desc": "⚠️ 繞過膝下外側骨突，滾筒放鬆小腿時務必避開！"
+            }
           ]
         },
-        massageGuide: {
-          safe: '坐地用滾筒或按摩球慢滾「小腿肚正後方與內外側肉厚處」30–45 秒，搭配腳踝慢慢上下勾壓 10 次。',
-          avoid: '嚴禁硬壓膝窩、內外踝骨頭與小腿外側最上方的腓骨頭！⚠️ 若單側小腿突然腫脹發熱壓痛，嚴禁按摩，速就醫排除血栓（DVT）！',
-          redFlags: ['單側小腿突發腫脹、發熱、壓痛（疑似 DVT 血栓，嚴禁按摩，速就醫！）', '扭傷後內外踝骨突劇壓痛且無法走滿四步（Ottawa 原則，須照 X 光）']
+        "massageGuide": {
+          "safe": "坐地用滾筒或按摩球慢滾「小腿肚正後方與內外側肉厚處」30–45 秒，搭配腳踝慢慢上下勾壓 10 次。",
+          "avoid": "嚴禁硬壓膝窩、內外踝骨頭與小腿外側最上方的腓骨頭！⚠️ 若單側小腿突然腫脹發熱壓痛，嚴禁按摩，速就醫排除血栓（DVT）！",
+          "redFlags": [
+            "單側小腿突發腫脹、發熱、壓痛（疑似 DVT 血栓，嚴禁按摩，速就醫！）",
+            "扭傷後內外踝骨突劇壓痛且無法走滿四步（Ottawa 原則，須照 X 光）"
+          ]
         },
-        exercises: [
-          { tag: '勾腳受限／踝前卡', name: '半跪姿動態踝背屈（貼牆推膝）', img: 'ex_ankle_df', feel: '小腿後側微拉，腳踝前側順暢不硬卡', cue: '前腳跟壓實地板不翹起，膝蓋對準第二腳趾緩慢往前推停 2 秒。', regress: '縮小前推幅度或腳跟墊 1 cm 薄書', dosage: '12次×2組', sec: 40 },
-          { tag: '跟腱與小腿重塑', name: '毛巾墊趾慢速提踵（3s起2s停3s放）', img: 'ex_towel_raise', feel: '小腿紮實微痠，跟腱痛感 ≤3/10', cue: '捲毛巾墊腳趾下：3 秒踮起、停 2 秒、3 秒極慢放下（隔日做讓肌腱修復）。', regress: '雙腳同時做並手輕扶牆分擔體重', dosage: '10下×3組（隔日）', sec: 80 }
+        "exercises": [
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜勾腳受限／踝前卡",
+            "name": "半跪姿動態踝背屈（貼牆推膝）",
+            "img": "ex_ankle_df",
+            "feel": "小腿後側微拉，腳踝前側順暢不硬卡",
+            "cue": "前腳跟壓實地板不翹起，膝蓋對準第二腳趾緩慢往前推停 2 秒。",
+            "regress": "縮小前推幅度或腳跟墊 1 cm 薄書",
+            "dosage": "12次×2組",
+            "sec": 40
+          },
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜深層比目魚肌伸展",
+            "name": "微屈膝推牆小腿伸展（專拉比目魚肌）",
+            "img": "ex_ankle_df",
+            "feel": "小腿中下段深處（跟腱上方）溫和拉長",
+            "cue": "雙手扶牆前後腳站立，後腳跟踩死地板且「後膝刻意微彎」，慢慢前移重心停 30 秒！",
+            "regress": "縮短前後腳距離，力道保持 5/10 溫和拉感",
+            "dosage": "每邊30秒×2組",
+            "sec": 60
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜扭傷後防翻船",
+            "name": "彈力帶腳踝外翻＆內翻喚醒（腓骨肌／脛後肌）",
+            "img": "ex_towel_raise",
+            "feel": "小腿外側與內側深處微痠，腳踝變紮實",
+            "cue": "坐地套輕彈力帶，腳掌慢慢往外側翻（喚醒腓骨長肌防翻船）與往內側勾（喚醒脛後肌）停 2 秒。",
+            "regress": "先徒手做「腳踝慢速寫英文字母 A–Z」找回本體感覺",
+            "dosage": "12下/方向×2組",
+            "sec": 45
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜跟腱與小腿重塑",
+            "name": "毛巾墊趾慢速提踵（3s起2s停3s放）",
+            "img": "ex_towel_raise",
+            "feel": "小腿紮實微痠，跟腱痛感 ≤3/10",
+            "cue": "捲毛巾墊腳趾下：3 秒踮起、停 2 秒、3 秒極慢放下（隔日做讓肌腱修復）。",
+            "regress": "雙腳同時做並手輕扶牆分擔體重",
+            "dosage": "10下×3組（隔日）",
+            "sec": 80
+          }
         ],
-        lab: { pre: '面對牆壁（腳尖距牆約 1 拳）試著腳跟不離地用膝蓋碰牆，記下距離。', act: '做 12 次「前腳跟壓實、膝蓋對準第二腳趾慢推停 2 秒」的動態踝背屈。', sec: 35 }
+        "labs": [
+          {
+            "title": "① 深蹲腳跟翹起／腳踝前側卡（背屈測試）",
+            "pre": "面對牆壁（腳尖距牆約 1 拳約 8–10 cm），試著腳跟不離地用膝蓋碰牆，比較左右距離。",
+            "act": "做 12 次「前腳跟壓實、膝蓋對準第二腳趾慢推停 2 秒」的動態踝背屈。",
+            "sec": 35,
+            "match": "半跪姿動態踝背屈＋微屈膝推牆小腿伸展"
+          },
+          {
+            "title": "② 走路／下階梯腳踝容易微翻（外翻穩定）",
+            "pre": "赤腳單腳站立 10 秒（手可輕扶牆準備），觀察腳踝會不會頻繁左右劇烈晃動。",
+            "act": "做 10 次「徒手腳踝慢速外翻停 2 秒」＋「單腳站大拇趾球壓實地板 15 秒」。",
+            "sec": 35,
+            "match": "彈力帶腳踝外翻＆內翻喚醒"
+          },
+          {
+            "title": "③ 晨起或跑後阿基里斯腱緊繃",
+            "pre": "原地輕鬆踮腳尖 3 次，感受腳跟後方跟腱是否有僵硬或微拉感。",
+            "act": "扶牆做 6 次「雙腳極慢踮起 3 秒、慢放 3 秒」溫和喚醒跟腱負荷耐受。",
+            "sec": 40,
+            "match": "毛巾墊趾慢速提踵（3s起2s停3s放）"
+          }
+        ]
       },
       {
-        id: 'foot_toes', num: 10, zone: 'lower',
-        name: '足底與腳趾（拇趾外翻・小趾內翻）', en: 'Foot, Arches & Toes (Hallux Valgus)',
-        tagline: '拇趾外翻・小趾內翻・扁平足・足底筋膜炎',
-        dissectionKey: 'foot', anatImg: 'lower',
-        cmpImg: 'cmp_knee', cmpTitle: '足部結構對比：足弓塌陷＋拇趾擠壓（紅光）vs 三點支撐張趾（藍光）',
-        cmpBad: '穿窄鞋頭或橫弓／內側足弓塌陷時，拇趾內收肌把大拇趾往外拉歪（拇趾外翻），第五蹠骨往外凸、小趾被往內擠（小趾內翻），落地避震全部失效！',
-        cmpGood: '腳跟、第一蹠骨球、第五蹠骨球構成「足部三腳架」，拇趾外展肌與小趾外展肌主動把前後足撐穩、五趾自然展開！',
-        pins: [
-          { x: 46, y: 88, role: 'weak', label: '第一蹠骨＆拇趾外展肌', tip: '拇趾外翻核心戰場！喚醒內側拇趾外展肌把大拇趾拉直、撐起內側足弓。' },
-          { x: 56, y: 90, role: 'tight', label: '第五蹠骨＆小趾內翻區', tip: '窄鞋常把小趾往內擠，需寬楦鞋＋小趾外展張趾訓練。' },
-          { x: 50, y: 93, role: 'tight', label: '足底筋膜 Plantar Fascia', tip: '靠大拇趾微翹拉緊撐起足弓（絞盤效應），晨起第一步痛代表過勞。' }
+        "id": "foot_toes",
+        "num": 10,
+        "zone": "lower",
+        "name": "足底與腳趾（拇趾外翻・小趾內翻）",
+        "en": "Foot, Arches & Toes (Hallux Valgus)",
+        "tagline": "拇趾外翻・小趾內翻・扁平足・足底筋膜炎",
+        "dissectionKey": "foot",
+        "anatImg": "lower",
+        "cmpImg": "cmp_knee",
+        "cmpTitle": "足部結構對比：足弓塌陷＋拇趾擠壓（紅光）vs 三點支撐張趾（藍光）",
+        "cmpBad": "穿窄鞋頭或橫弓／內側足弓塌陷時，拇趾內收肌把大拇趾往外拉歪（拇趾外翻），第五蹠骨往外凸、小趾被往內擠（小趾內翻），落地避震全部失效！",
+        "cmpGood": "腳跟、第一蹠骨球、第五蹠骨球構成「足部三腳架」，拇趾外展肌與小趾外展肌主動把前後足撐穩、五趾自然展開！",
+        "pins": [
+          {
+            "x": 46,
+            "y": 88,
+            "role": "weak",
+            "label": "第一蹠骨＆拇趾外展肌",
+            "tip": "拇趾外翻核心戰場！喚醒內側拇趾外展肌把大拇趾拉直、撐起內側足弓。"
+          },
+          {
+            "x": 56,
+            "y": 90,
+            "role": "tight",
+            "label": "第五蹠骨＆小趾內翻區",
+            "tip": "窄鞋常把小趾往內擠，需寬楦鞋＋小趾外展張趾訓練。"
+          },
+          {
+            "x": 50,
+            "y": 93,
+            "role": "tight",
+            "label": "足底筋膜 Plantar Fascia",
+            "tip": "靠大拇趾微翹拉緊撐起足弓（絞盤效應），晨起第一步痛代表過勞。"
+          }
         ],
-        anatomy: {
-          bones: [
-            { zh: '第一蹠骨＋2 顆籽骨（⚠️ 拇趾外翻主角）', en: '1st Metatarsal & Sesamoids', desc: '大拇趾根部粗大長骨與底部的兩顆小籽骨；拇趾外翻（Hallux Valgus）時第一蹠骨會往內偏移凸出、大拇趾往第二趾歪斜，籽骨也跟著脫軌！' },
-            { zh: '第五蹠骨（⚠️ 小趾內翻主角）', en: '5th Metatarsal (Tailor\'s Bunion)', desc: '小腳趾外側長骨；前掌橫弓塌陷或長期穿窄鞋會讓骨頭往外凸、小趾往內擠成「小趾內翻（裁縫師囊腫）」。' },
-            { zh: '舟狀骨與楔狀骨（內側足弓拱心石）', en: 'Navicular & Cuneiforms', desc: '位在足弓最高點的關鍵小骨，就像拱橋正中央的拱心石，塌陷就會形成功能性扁平足。' },
-            { zh: '第 2–4 蹠骨與 14 塊趾骨', en: '2nd–4th Metatarsals & 14 Phalanges', desc: '構成前掌「橫向足弓」與五根腳趾；走路推進時大拇趾必須能自然向上翹起 60°。' }
+        "anatomy": {
+          "bones": [
+            {
+              "zh": "第一蹠骨＋2 顆籽骨（⚠️ 拇趾外翻主角）",
+              "en": "1st Metatarsal & Sesamoids",
+              "desc": "大拇趾根部粗大長骨與底部的兩顆小籽骨；拇趾外翻（Hallux Valgus）時第一蹠骨會往內偏移凸出、大拇趾往第二趾歪斜，籽骨也跟著脫軌！"
+            },
+            {
+              "zh": "第五蹠骨（⚠️ 小趾內翻主角）",
+              "en": "5th Metatarsal (Tailor's Bunion)",
+              "desc": "小腳趾外側長骨；前掌橫弓塌陷或長期穿窄鞋會讓骨頭往外凸、小趾往內擠成「小趾內翻（裁縫師囊腫）」。"
+            },
+            {
+              "zh": "舟狀骨與楔狀骨（內側足弓拱心石）",
+              "en": "Navicular & Cuneiforms",
+              "desc": "位在足弓最高點的關鍵小骨，就像拱橋正中央的拱心石，塌陷就會形成功能性扁平足。"
+            },
+            {
+              "zh": "第 2–4 蹠骨與 14 塊趾骨",
+              "en": "2nd–4th Metatarsals & 14 Phalanges",
+              "desc": "構成前掌「橫向足弓」與五根腳趾；走路推進時大拇趾必須能自然向上翹起 60°。"
+            }
           ],
-          muscles: [
-            { zh: '拇趾外展肌（🔵 抗拇趾外翻核心！）', en: 'Abductor Hallucis', role: 'weak', desc: '沿腳掌內側緣把大拇趾往內側拉直、同時撐起內側足弓！拇趾外翻的人這條肌肉通常被拉長失能，必須練「大拇趾主動外張＋縮足運動」！' },
-            { zh: '拇趾內收肌（🔴 拉歪大拇趾的元兇）', en: 'Adductor Hallucis', role: 'tight', desc: '藏在前腳掌深層、橫向連到大拇趾外側！過度緊繃會把大拇趾往第二趾方向拉歪，可用小按摩球輕滾前掌橫弓處溫和放鬆。' },
-            { zh: '小趾外展肌（🔵 抗小趾內翻核心！）', en: 'Abductor Digiti Minimi', role: 'weak', desc: '沿腳掌外側緣拉開並穩定小腳趾，對抗窄鞋擠壓造成的小趾內翻！' },
-            { zh: '足底內在肌群（屈趾短肌等）', en: 'Intrinsic Foot Muscles', role: 'weak', desc: '足底四層深層核心肌群，靠「縮足運動（Short Foot）」主動撐起天然避震足弓，不讓腳趾抓地捲曲。' }
+          "muscles": [
+            {
+              "zh": "拇趾外展肌（🔵 抗拇趾外翻核心！）",
+              "en": "Abductor Hallucis",
+              "role": "weak",
+              "desc": "沿腳掌內側緣把大拇趾往內側拉直、同時撐起內側足弓！拇趾外翻的人這條肌肉通常被拉長失能，必須練「大拇趾主動外張＋縮足運動」！"
+            },
+            {
+              "zh": "拇趾內收肌（🔴 拉歪大拇趾的元兇）",
+              "en": "Adductor Hallucis",
+              "role": "tight",
+              "desc": "藏在前腳掌深層、橫向連到大拇趾外側！過度緊繃會把大拇趾往第二趾方向拉歪，可用小按摩球輕滾前掌橫弓處溫和放鬆。"
+            },
+            {
+              "zh": "小趾外展肌（🔵 抗小趾內翻核心！）",
+              "en": "Abductor Digiti Minimi",
+              "role": "weak",
+              "desc": "沿腳掌外側緣拉開並穩定小腳趾，對抗窄鞋擠壓造成的小趾內翻！"
+            },
+            {
+              "zh": "足底內在肌群（屈趾短肌等）",
+              "en": "Intrinsic Foot Muscles",
+              "role": "weak",
+              "desc": "足底四層深層核心肌群，靠「縮足運動（Short Foot）」主動撐起天然避震足弓，不讓腳趾抓地捲曲。"
+            }
           ],
-          fascia: [
-            { zh: '足底筋膜（絞盤效應）', en: 'Plantar Fascia (Windlass Mechanism)', desc: '從腳跟扇形連到五趾底部；大拇趾翹起時會像絞盤一樣自動拉緊撐高足弓，晨起第一步刺痛代表需要漸進負重重建！' },
-            { zh: '伸拇長肌腱＆深橫蹠骨韌帶', en: 'EHL Tendon & Deep Transverse Ligament', desc: '大拇趾歪斜時，腳背的伸拇長肌腱會像「弓弦」一樣偏斜，反而把拇趾越拉越歪！' }
+          "fascia": [
+            {
+              "zh": "足底筋膜（絞盤效應）",
+              "en": "Plantar Fascia (Windlass Mechanism)",
+              "desc": "從腳跟扇形連到五趾底部；大拇趾翹起時會像絞盤一樣自動拉緊撐高足弓，晨起第一步刺痛代表需要漸進負重重建！"
+            },
+            {
+              "zh": "伸拇長肌腱＆深橫蹠骨韌帶",
+              "en": "EHL Tendon & Deep Transverse Ligament",
+              "desc": "大拇趾歪斜時，腳背的伸拇長肌腱會像「弓弦」一樣偏斜，反而把拇趾越拉越歪！"
+            }
           ],
-          nerves: [
-            { zh: '內／外側足底神經（第 3–4 趾縫）', en: 'Medial & Lateral Plantar Nerves', warn: true, desc: '⚠️ 穿窄鞋擠壓前腳掌時，神經在蹠骨頭間反覆摩擦可能引發「莫頓神經瘤」（前掌踩小石頭感＋腳趾麻）。' }
+          "nerves": [
+            {
+              "zh": "內／外側足底神經（第 3–4 趾縫）",
+              "en": "Medial & Lateral Plantar Nerves",
+              "warn": true,
+              "desc": "⚠️ 穿窄鞋擠壓前腳掌時，神經在蹠骨頭間反覆摩擦可能引發「莫頓神經瘤」（前掌踩小石頭感＋腳趾麻）。"
+            }
           ]
         },
-        massageGuide: {
-          safe: '踩高爾夫球或網球溫和滾動「足底中央與前掌橫弓（大拇趾到小趾後方肉厚處）」30–45 秒配吐氣；穿寬楦頭鞋＋五趾襪／分趾器（每日先從 15 分鐘漸進）幫大拇趾與小趾騰出自然空間！',
-          avoid: '嚴禁直接硬壓紅腫發炎的拇趾外翻大骨突或小趾外側骨突！若有糖尿病足或周邊神經病變，切勿自行用力踩硬球！',
-          redFlags: ['大拇趾根部突發劇烈紅腫熱痛（須排除痛風性關節炎）', '糖尿病患者足底出現傷口、麻木或顏色發紫', '前掌劇痛無法踩地（須排除蹠骨疲勞性骨折）']
+        "massageGuide": {
+          "safe": "踩高爾夫球或網球溫和滾動「足底中央與前掌橫弓（大拇趾到小趾後方肉厚處）」30–45 秒配吐氣；穿寬楦頭鞋＋五趾襪／分趾器（每日先從 15 分鐘漸進）幫大拇趾與小趾騰出自然空間！",
+          "avoid": "嚴禁直接硬壓紅腫發炎的拇趾外翻大骨突或小趾外側骨突！若有糖尿病足或周邊神經病變，切勿自行用力踩硬球！",
+          "redFlags": [
+            "大拇趾根部突發劇烈紅腫熱痛（須排除痛風性關節炎）",
+            "糖尿病患者足底出現傷口、麻木或顏色發紫",
+            "前掌劇痛無法踩地（須排除蹠骨疲勞性骨折）"
+          ]
         },
-        exercises: [
-          { tag: '拇趾外翻＆足底重塑', name: '毛巾墊趾慢速提踵（Rathleff 絞盤）', img: 'ex_towel_raise', feel: '足底足弓與小腿紮實發熱，大拇趾根部穩穩壓地', cue: '捲小毛巾墊五趾下（大拇趾微翹）：3 秒踮起、停 2 秒、3 秒慢放，全程保持大拇趾球壓實不往外翻！', regress: '坐姿做「五趾張開（Toe Yoga）：大拇趾壓地、其餘四趾抬起，再互換」＋「縮足運動」', dosage: '10下×3組（隔日）', sec: 80 },
-          { tag: '釋放小腿減少前掌擠壓', name: '半跪姿動態踝背屈', img: 'ex_ankle_df', feel: '小腿放鬆，前腳掌不用過度提前墊腳代償', cue: '小腿太緊會逼走路提早用前腳掌硬蹬、加重拇趾外翻！先解開腳踝背屈。', regress: '縮小前推幅度，五趾放鬆不捲曲', dosage: '12次×2組', sec: 40 }
+        "exercises": [
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜鬆開拉歪大拇趾的肌肉",
+            "name": "前掌橫弓＆足底按摩球溫和放鬆",
+            "img": "ex_towel_raise",
+            "feel": "前腳掌與足底暖暖鬆開，大拇趾更容易往內張開",
+            "cue": "坐姿把網球或高爾夫球放在「大拇趾與第二趾後方肉厚處（拇趾內收肌）」與足底中央，溫和踩壓滾動 30 秒配吐氣（嚴禁壓紅腫骨突！）。",
+            "regress": "改用手大拇指輕柔推開第一與第二蹠骨縫隙",
+            "dosage": "每腳40秒×2組",
+            "sec": 45
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜抗拇趾外翻＆小趾內翻神技",
+            "name": "腳趾瑜珈（Toe Yoga：大拇趾獨立控制）",
+            "img": "ex_towel_raise",
+            "feel": "足底內側（拇趾外展肌）與外側緣微痠發熱",
+            "cue": "赤腳坐姿：①大拇趾穩穩壓地、其餘四趾一起抬起停 3 秒；②換四趾壓地、大拇趾獨自抬起並「刻意往內側張開」停 3 秒！",
+            "regress": "初期可用手指輕輕幫忙壓住四趾或引導大拇趾往內張開",
+            "dosage": "10回合/腳×2組",
+            "sec": 50
+          },
+          {
+            "cat": "stab",
+            "tag": "🔵 深層穩定｜撐起天然足弓",
+            "name": "縮足運動（Short Foot：不捲腳趾）",
+            "img": "ex_towel_raise",
+            "feel": "足底正中央與內側足弓往上拱起，五趾平貼不抓地",
+            "cue": "赤腳坐姿，想像把「大拇趾球」往「腳跟」方向微微拉近讓足弓隆起停 5 秒，五根腳趾全程平放不捲曲！",
+            "regress": "坐姿雙手輕放足弓上感受拱起，熟練再改站姿",
+            "dosage": "8次/腳×3組（每次5秒）",
+            "sec": 50
+          },
+          {
+            "cat": "str",
+            "tag": "💪 肌力重建｜足底筋膜＆絞盤重塑",
+            "name": "毛巾墊趾慢速提踵（Rathleff 絞盤）",
+            "img": "ex_towel_raise",
+            "feel": "足底足弓與小腿紮實發熱，大拇趾根部穩穩壓地",
+            "cue": "捲小毛巾墊五趾下（大拇趾微翹）：3 秒踮起、停 2 秒、3 秒慢放，全程保持大拇趾球壓實不往外翻！",
+            "regress": "雙腳同時做並手輕扶牆分擔體重",
+            "dosage": "10下×3組（隔日）",
+            "sec": 80
+          },
+          {
+            "cat": "mob",
+            "tag": "🌀 解卡活動度｜減少走路前掌擠壓",
+            "name": "半跪姿動態踝背屈（幫前腳掌減壓）",
+            "img": "ex_ankle_df",
+            "feel": "小腿放鬆，前腳掌不用提早墊腳硬蹬",
+            "cue": "小腿太緊會逼走路提早用前腳掌硬蹬、加重拇趾外翻與小趾內翻！先解開腳踝背屈。",
+            "regress": "縮小前推幅度，五趾放鬆不捲曲",
+            "dosage": "12次×2組",
+            "sec": 40
+          }
         ],
-        lab: { pre: '赤腳站立，觀察大拇趾與小趾的距離，以及內側足弓會不會直接塌貼地板。', act: '赤腳坐姿做「腳趾瑜珈（Toe Yoga）」：大拇趾往下壓穩、其餘四趾往上抬 3 秒；再換大拇趾獨自往上抬＋往內側張開 3 秒，交替 6 回合！', sec: 35 }
+        "labs": [
+          {
+            "title": "① 大拇趾控制與外張能力（拇趾外翻自測）",
+            "pre": "赤腳坐姿，試著把大拇趾獨自往上抬、再往內側張開遠離第二腳趾，看看大腦能不能單獨指揮它！",
+            "act": "做 6 回合「腳趾瑜珈（大拇趾壓地四趾抬 ↔ 四趾壓地大拇趾抬＋內張）」！",
+            "sec": 35,
+            "match": "腳趾瑜珈（Toe Yoga）＋前掌橫弓溫和放鬆"
+          },
+          {
+            "title": "② 小趾展開與前掌寬度（小趾內翻自測）",
+            "pre": "赤腳站立低頭看五根腳趾，觀察小趾會不會被往內擠壓、或離地懸空沒踩穩。",
+            "act": "用手把五趾輕輕撐開活動 15 秒 ＋ 做 8 次「五趾用力像扇子般大張開再平放踩穩地板」！",
+            "sec": 35,
+            "match": "前掌橫弓放鬆＋縮足運動（Short Foot）"
+          },
+          {
+            "title": "③ 內側足弓塌陷／足底筋膜緊繃自測",
+            "pre": "赤腳站立，看內側足弓能不能輕鬆塞進一根手指頭，以及腳跟落地時足底會不會緊。",
+            "act": "坐姿做 6 次「縮足運動（大拇趾球微往腳跟拉近、足弓拱起停 5 秒，腳趾不捲曲）」！",
+            "sec": 35,
+            "match": "縮足運動（Short Foot）＋毛巾墊趾慢速提踵"
+          }
+        ]
       }
     ];
 
@@ -648,6 +2036,8 @@
       completedModules: [],
       labBefore: 6,
       labResult: null,
+      labIdx: 0,
+      exCat: 'all',
       introWorkerGood: false,
       introPainIdx: 0,
       fcRegion: 'all',
@@ -1592,7 +2982,7 @@
         { n: 1, label: 'Step 1｜3D 逐層剝離與結構圖鑑' },
         { n: 2, label: 'Step 2｜3D 動作與代償原理' },
         { n: 3, label: 'Step 3｜3D 動作示範與安全放鬆' },
-        { n: 4, label: 'Step 4｜30 秒體感回測' }
+        { n: 4, label: 'Step 4｜多方向快測回測' }
       ];
 
       let stepHTML = '';
@@ -1802,10 +3192,20 @@
               </div>
             </div>
 
-            <div class="space-y-2.5">
-              <div class="text-sm font-bold">🏋️ 3D 具體動作示範（藍光＝目標發力肌，點圖可全螢幕放大）</div>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                ${mod.exercises.map(ex => `
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-sm font-bold">🏋️ 3D 動作庫（共 ${mod.exercises.length} 個對症動作｜點圖可全螢幕放大）</div>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                  ${[
+                    {k:'all', l:`全部 (${mod.exercises.length})`},
+                    {k:'mob', l:`🌀 解卡活動度 (${mod.exercises.filter(e=>e.cat==='mob').length})`},
+                    {k:'stab', l:`🔵 深層穩定 (${mod.exercises.filter(e=>e.cat==='stab').length})`},
+                    {k:'str', l:`💪 肌力重建 (${mod.exercises.filter(e=>e.cat==='str').length})`}
+                  ].map(c => `<button type="button" data-ex-cat="${c.k}" class="px-2.5 py-1 rounded-lg border transition-colors ${(state.exCat||'all')===c.k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]'}">${c.l}</button>`).join('')}
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                ${mod.exercises.filter(ex => (state.exCat||'all') === 'all' || ex.cat === state.exCat).map(ex => `
                   <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-hidden flex flex-col justify-between text-xs">
                     <div>
                       <div class="relative bg-[#111b2b] cursor-pointer flex items-center justify-center p-1" data-zoom-img="${ex.img}" data-zoom-cap="${ex.name}｜${ex.cue}">
@@ -1836,36 +3236,57 @@
         `;
       } else {
         const res = state.labResult;
+        const labs = mod.labs || [];
+        const curIdx = Math.min(state.labIdx || 0, Math.max(0, labs.length - 1));
+        const curLab = labs[curIdx] || { title: '基礎測試', pre: '', act: '', sec: 30, match: '' };
         stepHTML = `
           <div class="space-y-4">
             <div>
-              <h3 class="text-sm sm:text-base font-bold">🧪 ${mod.name}｜30 秒體感驗證小實驗</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">先做一次記下感覺 → 做 1 個小動作 → 再做一次比較變化！</p>
+              <h3 class="text-sm sm:text-base font-bold">🧪 ${mod.name}｜多方向自我快測與體感回測（共 ${labs.length} 項）</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">先選一個你最有感的方向測測看 → 做 30 秒小調整 → 重測馬上確認是不是命中卡點！</p>
             </div>
+
+            <!-- 3-Direction Assessment Tabs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              ${labs.map((l, i) => `
+                <button type="button" data-pick-lab="${i}" class="p-2.5 rounded-xl border text-left transition-colors ${i === curIdx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold shadow-sm' : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'}">
+                  ${l.title}
+                </button>
+              `).join('')}
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
-                <div class="font-bold text-[var(--primary)]">1. 調整前先感受</div>
-                <p class="leading-relaxed">${mod.lab.pre}</p>
+                <div class="font-bold text-[var(--primary)]">1. 調整前先自測</div>
+                <p class="leading-relaxed">${curLab.pre}</p>
                 <div class="space-y-1.5">
-                  <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">目前緊繃度</span><span id="labBeforeVal" class="font-mono font-bold text-[var(--primary)]">${state.labBefore} / 10</span></div>
+                  <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">目前卡緊度</span><span id="labBeforeVal" class="font-mono font-bold text-[var(--primary)]">${state.labBefore} / 10</span></div>
                   <input id="labBeforeSlider" type="range" min="0" max="10" step="1" value="${state.labBefore}" class="smooth-slider" />
                 </div>
               </div>
               <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5 flex flex-col justify-between">
                 <div class="space-y-1.5">
-                  <div class="font-bold text-[var(--primary)]">2. 做 1 個小調整（${mod.lab.sec} 秒）</div>
-                  <p class="leading-relaxed">${mod.lab.act}</p>
+                  <div class="font-bold text-[var(--primary)]">2. 做 1 個對症調整（${curLab.sec} 秒）</div>
+                  <p class="leading-relaxed">${curLab.act}</p>
                 </div>
-                <button data-timer-name="${mod.name}體感實驗" data-timer-sec="${mod.lab.sec}" data-timer-cue="${escapeHtml(mod.lab.act)}" class="w-full py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">⏱️ 開始 ${mod.lab.sec} 秒計時</button>
+                <button data-timer-name="${escapeHtml(curLab.title)}" data-timer-sec="${curLab.sec}" data-timer-cue="${escapeHtml(curLab.act)}" class="w-full py-2 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">⏱️ 開始 ${curLab.sec} 秒計時</button>
               </div>
               <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-                <div class="font-bold text-[var(--success)]">3. 重做動作感受變化</div>
-                <button data-lab-res="better" class="w-full py-1.5 px-2.5 rounded-lg border text-left ${res==='better'?'bg-[var(--success)]/20 border-[var(--success)] font-bold':'bg-[var(--card)] border-[var(--border)]'}">✨ 變順、變輕鬆了！</button>
+                <div class="font-bold text-[var(--success)]">3. 重測一次感受變化</div>
+                <button data-lab-res="better" class="w-full py-1.5 px-2.5 rounded-lg border text-left ${res==='better'?'bg-[var(--success)]/20 border-[var(--success)] font-bold':'bg-[var(--card)] border-[var(--border)]'}">✨ 變順、角度變大了！</button>
                 <button data-lab-res="same" class="w-full py-1.5 px-2.5 rounded-lg border text-left ${res==='same'?'bg-[var(--warning)]/20 border-[var(--warning)] font-bold':'bg-[var(--card)] border-[var(--border)]'}">🤔 差不多沒太大感覺</button>
                 <button data-lab-res="worse" class="w-full py-1.5 px-2.5 rounded-lg border text-left ${res==='worse'?'bg-[var(--error)]/20 border-[var(--error)] font-bold':'bg-[var(--card)] border-[var(--border)]'}">⚠️ 反而有點卡或不舒服</button>
               </div>
             </div>
-            ${res ? `<div class="p-3.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/40 text-xs font-bold fade-in">${res==='better' ? '🎉 命中方向！每天花 3 分鐘持續 2 週最有感。' : (res==='same' ? '💡 變化不大代表原因可能在 Step 3 的另一個動作或鄰近部位，回去換一招試試！' : '🛡️ 立刻停止！請改用降階動作或檢查紅旗警訊。')}</div>` : ''}
+
+            ${curLab.match ? `
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--primary)]/40 text-xs flex flex-wrap items-center justify-between gap-2">
+                <span>🎯 若這項測出來很卡，建議優先練 Step 3：<strong>${curLab.match}</strong></span>
+                <button type="button" data-region-step="3" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold shrink-0">去看對應動作 →</button>
+              </div>
+            ` : ''}
+
+            ${res ? `<div class="p-3.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/40 text-xs font-bold fade-in">${res==='better' ? `🎉 命中卡點！接下來每天花 3 分鐘練「${curLab.match}」，持續 2 週最有感。` : (res==='same' ? '💡 變化不大代表主要卡點可能在上方另一個方向測試，或鄰近關節，點另一個方向測測看！' : '🛡️ 立刻停止！請改用降階動作或先檢查 Step 3 的就醫紅旗警訊。')}</div>` : ''}
           </div>
         `;
       }
@@ -2197,18 +3618,18 @@
       if (tw) tw.addEventListener('click', () => { state.introWorkerGood = !state.introWorkerGood; saveState(); render(); });
       document.querySelectorAll('[data-intro-pain]').forEach(btn => btn.addEventListener('click', () => { state.introPainIdx = Number(btn.dataset.introPain); saveState(); render(); }));
       document.querySelectorAll('[data-go-regions]').forEach(btn => btn.addEventListener('click', () => {
-        state.pillar = 'regions'; state.regionId = btn.dataset.goRegions; state.regionStep = 1; state.hiddenParts = []; state.peelLevel = 0; state.selectedPartKey = null; state.labResult = null;
+        state.pillar = 'regions'; state.regionId = btn.dataset.goRegions; state.regionStep = 1; state.hiddenParts = []; state.peelLevel = 0; state.selectedPartKey = null; state.labResult = null; state.labIdx = 0; state.exCat = 'all';
         saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
       }));
 
       document.querySelectorAll('[data-pick-region]').forEach(btn => btn.addEventListener('click', () => {
-        state.regionId = btn.dataset.pickRegion; state.regionStep = 1; state.hiddenParts = []; state.peelLevel = 0; state.selectedPartKey = null; state.labResult = null;
+        state.regionId = btn.dataset.pickRegion; state.regionStep = 1; state.hiddenParts = []; state.peelLevel = 0; state.selectedPartKey = null; state.labResult = null; state.labIdx = 0; state.exCat = 'all';
         saveState(); render();
       }));
       document.querySelectorAll('[data-region-step]').forEach(btn => btn.addEventListener('click', () => { state.regionStep = Number(btn.dataset.regionStep); saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
       document.querySelectorAll('[data-next-module]').forEach(btn => btn.addEventListener('click', () => {
         const mod = MODULES[Number(btn.dataset.nextModule)] || MODULES[0];
-        state.regionId = mod.id; state.regionStep = 1; state.hiddenParts = []; state.peelLevel = 0; state.selectedPartKey = null; state.labResult = null;
+        state.regionId = mod.id; state.regionStep = 1; state.hiddenParts = []; state.peelLevel = 0; state.selectedPartKey = null; state.labResult = null; state.labIdx = 0; state.exCat = 'all';
         saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
       }));
       document.querySelectorAll('[data-anat-tab]').forEach(btn => btn.addEventListener('click', () => { state.anatSubTab = btn.dataset.anatTab; saveState(); render(); }));
@@ -2299,6 +3720,8 @@
         });
         ls.addEventListener('change', () => saveState());
       }
+      document.querySelectorAll('[data-ex-cat]').forEach(btn => btn.addEventListener('click', () => { state.exCat = btn.dataset.exCat; saveState(); render(); }));
+      document.querySelectorAll('[data-pick-lab]').forEach(btn => btn.addEventListener('click', () => { state.labIdx = Number(btn.dataset.pickLab); state.labResult = null; saveState(); render(); }));
       document.querySelectorAll('[data-lab-res]').forEach(btn => btn.addEventListener('click', () => { state.labResult = btn.dataset.labRes; saveState(); render(); }));
       document.querySelectorAll('[data-case-id]').forEach(btn => btn.addEventListener('click', () => { state.caseAnswers[btn.dataset.caseId] = Number(btn.dataset.caseOpt); saveState(); render(); }));
     }
