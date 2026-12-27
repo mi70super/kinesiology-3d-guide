@@ -1158,6 +1158,12 @@
         addPart('iliopsoas', '髂腰肌（久坐縮短拉骨盆前傾）', 'Iliopsoas', 'deep', C_TIGHT, E_TIGHT, '從腰椎前側斜穿骨盆到大腿骨內側，久坐縮短造成骨盆前傾。', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.10,0.44,0.04], [s*0.20,0.02,0.12], [s*0.28,-0.46,0.10], 0.04, 0.078, 12, 12, 'muscle'));
         });
+        addPart('multifidus_m', '多裂肌（腰椎深層微調肌）', 'Multifidus', 'deep', C_WEAK, E_WEAK, '一節一節緊貼腰椎正後方深處，腰痛後常休眠，需靠死蟲／鳥狗式喚醒。', mb => {
+          [-1,1].forEach(s => mb.addTube([s*0.055,0.58,-0.10], [s*0.065,0.22,-0.11], [s*0.065,-0.24,-0.13], 0.028, 0.048, 12, 10, 'muscle'));
+        });
+        addPart('piriformis_m', '梨狀肌（深層髖外旋肌）', 'Piriformis', 'deep', C_TIGHT, E_TIGHT, '藏在臀大肌深處、橫跨薦骨到大轉子，正下方就是坐骨神經！', mb => {
+          [-1,1].forEach(s => mb.addTube([s*0.08,-0.28,-0.12], [s*0.22,-0.34,-0.10], [s*0.37,-0.38,-0.02], 0.032, 0.052, 10, 10, 'muscle'));
+        });
         addPart('glute_med', '臀中肌（穩定骨盆與膝蓋）', 'Gluteus Medius', 'deep', C_WEAK, E_WEAK, '藏在骨盆外側（褲子後口袋外上角），貝殼式可精準喚醒。', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.36,-0.06,-0.04], [s*0.44,-0.22,-0.04], [s*0.42,-0.40,0.02], 0.045, 0.095, 12, 12, 'muscle'));
         });
@@ -1232,11 +1238,14 @@
       else if (part.layer === 'deep') a = Math.max(0, Math.min(1, (50 - v) / 25));
       else if (part.layer === 'fascia') a = Math.max(0, Math.min(1, (75 - v) / 25));
       else if (part.layer === 'nerve') a = Math.max(0, Math.min(1, (100 - v) / 25));
-      // Spotlight X-ray mode: when a part is selected by name, ONLY it stays 100% solid & glowing,
-      // while EVERY other part becomes crisp see-through X-ray glass (0.20) so you can't miss it!
+      // Balanced highlight: keep the whole anatomy clearly visible!
+      // Only gently soften (0.48) outer layers that physically cover a deeper selected part.
       if (state.selectedPartKey && !state.hiddenParts.includes(state.selectedPartKey)) {
         if (part.key === state.selectedPartKey) return 1.0;
-        return Math.min(a, 0.20);
+        const sel = glCtx && glCtx.parts ? glCtx.parts.find(x => x.key === state.selectedPartKey) : null;
+        if (sel && (LAYER_DEPTH[sel.layer] || 0) > (LAYER_DEPTH[part.layer] || 0)) {
+          return Math.min(a, 0.55);
+        }
       }
       return a;
     }
@@ -1304,12 +1313,11 @@
       gl.uniformMatrix4fv(locs.uMVP, false, mvp);
       gl.uniformMatrix4fv(locs.uMV, false, mv);
 
-      const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.008);
       const drawOne = (p, alpha) => {
         const isSel = state.selectedPartKey === p.key;
-        // Unmistakable pulsing neon cyan-aqua spotlight glow!
-        const col = isSel ? [0.15 + 0.25 * pulse, 0.96, 0.82 + 0.16 * pulse] : p.color;
-        const em = isSel ? [0.10 + 0.15 * pulse, 0.55 + 0.25 * pulse, 0.45 + 0.20 * pulse] : p.emissive;
+        // Refined medical teal highlight — preserves full 3D shading & striations without blowing out!
+        const col = isSel ? [0.20, 0.72, 0.84] : p.color;
+        const em = isSel ? [0.04, 0.14, 0.17] : p.emissive;
         const striation = (p.layer === 'superficial' || p.layer === 'deep') ? 1.0 : 0.0;
         const shininess = p.layer === 'bone' ? 48.0 : (p.layer === 'nerve' ? 56.0 : 26.0);
         gl.bindBuffer(gl.ARRAY_BUFFER, p.buf.vb); gl.enableVertexAttribArray(locs.aPos); gl.vertexAttribPointer(locs.aPos, 3, gl.FLOAT, false, 0, 0);
@@ -2039,7 +2047,27 @@
         }
         if (score > bestScore) { bestScore = score; best = p; }
       });
-      return bestScore >= 3 ? best : null;
+      if (bestScore >= 3) return best;
+      // Clean anatomical region aliases for closely adjacent structures
+      const fullTxt = ((item.en || '') + ' ' + (item.zh || '')).toLowerCase();
+      const aliasRules = [
+        [/transversus|oblique|腹橫|腹斜/, 'core_tra'],
+        [/multifidus|多裂/, 'multifidus_m'],
+        [/piriformis|梨狀/, 'piriformis_m'],
+        [/occipital|枕骨|longus colli|頸長|深層頸屈/, 'spine_c'],
+        [/rib cage|sternum|肋骨|胸廓/, 'serratus'],
+        [/rhomboid|菱形|latissimus|背闊/, 'lower_trap'],
+        [/clavipectoral|胸鎖筋膜|上背深層筋膜/, 'pec_min'],
+        [/bursa|滑囊/, 'capsule_sh'],
+        [/tfcc|三角纖維/, 'distal_rad_ulna']
+      ];
+      for (const [re, targetKey] of aliasRules) {
+        if (re.test(fullTxt)) {
+          const hit = parts.find(p => p.key === targetKey);
+          if (hit) return hit;
+        }
+      }
+      return null;
     }
 
     function syncPartChipStyles() {
