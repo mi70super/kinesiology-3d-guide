@@ -769,19 +769,45 @@
           <ellipse cx="116" cy="36" rx="15" ry="17" fill="url(#bodyG)" stroke="#38bdf8" stroke-width="1.5"/>
           <path d="M154,38 L134,38" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
         // --- THORACIC ---
-        thoracic_rot:`<circle cx="130" cy="58" r="36" fill="url(#glowB)"/>
-          <path d="M96,104 C96,68 104,46 130,46 C156,46 164,68 164,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
-          <path d="M108,58 C122,54 138,54 152,58 L148,86 L112,86 Z" fill="url(#muscG)" opacity="0.8"/>
-          <circle cx="130" cy="28" r="12" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M88,68 Q130,48 172,68" stroke="#fbbf24" stroke-width="2.8" fill="none" marker-end="url(#arrY)"/>`,
-        thoracic_ext:`<rect x="84" y="14" width="8" height="92" rx="3" fill="#334155"/>
-          <path d="M98,104 C98,74 104,54 118,52 C132,52 138,72 138,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <circle cx="116" cy="38" r="11" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M114,58 C108,42 104,28 102,16 L112,16 C116,30 120,44 124,58 Z" fill="url(#muscG)" opacity="0.9"/>
-          <line x1="94" y1="20" x2="94" y2="96" stroke="#34d399" stroke-width="1.6" stroke-dasharray="3 3"/>`,
-        thoracic_breath:`<path d="M94,102 C92,66 102,42 130,42 C158,42 168,66 166,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
-          <ellipse cx="130" cy="70" rx="28" ry="22" fill="url(#muscG)" opacity="0.72"/>
-          <path d="M92,70 L66,70 M168,70 L194,70" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
+        thoracic_rot:`<!-- Chair + Full Seated Person Crossing Arms Over Chest -->
+          <path d="M96,76 L164,76 L160,106 M100,76 L104,106" stroke="#475569" stroke-width="3" fill="none"/>
+          <circle cx="130" cy="20" r="9.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M112,32 C122,30 138,30 148,32 L146,72 L114,72 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- Seated thighs & knees locked straight -->
+          <path d="M114,70 L108,104 L118,104 L124,74 Z M146,70 L152,104 L142,104 L136,74 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+          <circle cx="130" cy="86" r="5" fill="#34d399" opacity="0.85"/>
+          <!-- Crossed arms hugging shoulders (X) -->
+          <path d="M112,38 L144,54 M148,38 L116,54" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Rotation arrows around upper chest -->
+          <path d="M84,48 Q130,28 176,48" stroke="#fbbf24" stroke-width="2.6" fill="none" marker-end="url(#arrY)"/>
+          <text x="206" y="48" fill="#fbbf24" font-size="9.5" font-weight="700">轉 45°</text>
+          <text x="196" y="90" fill="#34d399" font-size="9">骨盆鎖穩</text>`,
+        thoracic_ext:`<!-- Full Standing Side-Profile Back Against Wall, Arms Raised Overhead -->
+          <rect x="82" y="10" width="8" height="98" rx="3" fill="#475569"/>
+          <line x1="68" y1="108" x2="210" y2="108" stroke="#334155" stroke-width="1.5"/>
+          <text x="68" y="24" fill="#94a3b8" font-size="9.5" font-weight="700">牆</text>
+          <!-- Standing legs (knees slightly bent, feet slightly forward) -->
+          <path d="M98,66 L114,86 L112,106 L102,106 L104,88 L90,68 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <!-- Torso flush against wall -->
+          <path d="M91,34 C99,32 108,36 108,52 L106,68 L91,68 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- Head looking forward (clearly in front of raised arm!) -->
+          <circle cx="106" cy="24" r="8.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- Raised Arm going straight up alongside ear to touch wall -->
+          <path d="M96,40 L92,12 L98,12 L103,40 Z" fill="url(#muscG)" opacity="0.95"/>
+          <!-- Green alignment markers: Hand touches wall + Lumbar touches wall -->
+          <circle cx="93" cy="14" r="4.5" fill="#34d399"/>
+          <line x1="91" y1="36" x2="91" y2="66" stroke="#34d399" stroke-width="2.2" stroke-dasharray="3 2"/>
+          <text x="164" y="24" fill="#34d399" font-size="9.5" font-weight="700">← 手背貼牆</text>
+          <text x="164" y="54" fill="#7dd3fc" font-size="9.5">← 腰背貼牆不翹</text>`,
+        thoracic_breath:`<!-- Front-View Person With Hands Holding Both Sides of Lower Ribs -->
+          <circle cx="130" cy="20" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M108,34 C118,30 142,30 152,34 L150,104 L110,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- Glowing expanding lower ribcage -->
+          <ellipse cx="130" cy="66" rx="22" ry="16" fill="url(#muscG)" opacity="0.88"/>
+          <!-- Both arms bent with hands cupping lower ribs -->
+          <path d="M108,38 L90,60 L108,70 M152,38 L170,60 L152,70" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M96,68 L68,68 M164,68 L192,68" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="206" y="71" fill="#fbbf24" font-size="9" font-weight="700">撐開</text>`,
         // --- SHOULDER ---
         shoulder_oh:`<path d="M108,104 C108,70 114,48 130,48 C146,48 152,70 152,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
           <circle cx="130" cy="30" r="11" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
@@ -829,9 +855,11 @@
           <path d="M162,72 L162,102 L172,102 L172,72 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
           <path d="M104,58 L44,56 C38,56 38,66 46,66 L104,70 Z" fill="url(#muscG)" opacity="0.9"/>
           <circle cx="106" cy="64" r="8" fill="#f87171" opacity="0.7"/>`,
-        lumbar_core_iap:`<path d="M94,102 C92,66 100,40 130,40 C160,40 168,66 166,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
-          <rect x="104" y="54" width="52" height="36" rx="12" fill="url(#muscG)" opacity="0.82"/>
-          <path d="M94,72 L66,72 M166,72 L194,72" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
+        lumbar_core_iap:`<circle cx="130" cy="20" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M108,34 C118,30 142,30 152,34 L150,104 L110,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <rect x="110" y="58" width="40" height="28" rx="10" fill="url(#muscG)" opacity="0.9"/>
+          <path d="M108,38 L92,62 L110,74 M152,38 L168,62 L150,74" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M96,74 L68,74 M164,74 L192,74" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>`,
         // --- PELVIS & HIP ---
         pelvis_hip_rot:`<line x1="20" y1="108" x2="240" y2="108" stroke="#334155" stroke-width="1.5"/>
           <circle cx="130" cy="24" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
