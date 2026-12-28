@@ -4,23 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D 實用肌動學完整學習系統｜逐層剝離 3D 解剖 × 3D 動作示範 × 體感回測</title>
-  <meta name="theme-color" content="#0b1120" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       --background: #0b1120;
-      --card: #111827;
       --foreground: #f3f4f6;
-      --muted-foreground: #9ca3af;
-      --border: #263145;
+      --card: #111827;
+      --border: #1f2937;
       --primary: #3b82f6;
       --primary-foreground: #ffffff;
-      --success: #22c55e;
-      --warning: #f59e0b;
+      --muted-foreground: #9ca3af;
+      --success: #10b981;
       --error: #ef4444;
-      --link: #60a5fa;
     }
     .tab-scroll::-webkit-scrollbar { height: 4px; }
     .tab-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
@@ -3406,6 +3401,7 @@
                 <h2 class="text-base sm:text-lg font-bold">🧭 全身部位分布總覽｜點選部位開始學</h2>
                 <p class="text-xs text-[var(--muted-foreground)] mt-0.5">由上到下選一個你最有興趣的部位，直接進入 3D 逐層剝離、中英結構圖鑑與動作示範！</p>
               </div>
+              <a href="class.html" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-95 transition-opacity shrink-0">🎓 10 大部位圖解互動課堂 →</a>
             </div>
             ${[
               { z: 'upper', title: '🧠 上半身與上肢（5 個部位）', sub: '頸部・胸椎・肩關節・手肘微彎・手掌手指' },
@@ -3856,7 +3852,10 @@
                 </div>
                 <h2 class="text-lg font-bold">${mod.name} <span class="text-xs font-normal text-[var(--muted-foreground)]">｜${mod.tagline}</span></h2>
               </div>
-              <button data-toggle-done="${mod.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${isDone ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--background)] border-[var(--border)]'}">${isDone ? '✓ 本部位已學完' : '標記本部位學完'}</button>
+              <div class="flex items-center gap-2 flex-wrap">
+                <a href="class.html#${mod.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)]/15 border border-[var(--primary)]/40 text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">🎓 上本區圖解課</a>
+                <button data-toggle-done="${mod.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${isDone ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]' : 'bg-[var(--background)] border-[var(--border)]'}">${isDone ? '✓ 本部位已學完' : '標記本部位學完'}</button>
+              </div>
             </div>
 
             <!-- 4-Step Grid (All 4 Steps Visible Without Swiping!) -->
@@ -4353,6 +4352,16 @@
     document.querySelectorAll('.pillar-btn').forEach(btn => btn.addEventListener('click', () => { state.pillar = btn.dataset.pillar; saveState(); render(); }));
     document.getElementById('resetBtn').addEventListener('click', () => { state = JSON.parse(JSON.stringify(defaultState)); saveState(); render(); });
 
+    function applyHashRegion() {
+      const h = (window.location.hash || '').replace('#', '').trim();
+      if (h && MODULES.some(m => m.id === h)) {
+        state.pillar = 'regions';
+        state.regionId = h;
+        state.regionStep = 1;
+      }
+    }
+    applyHashRegion();
+    window.addEventListener('hashchange', () => { applyHashRegion(); render(); });
     render();
   </script>
 </body>
