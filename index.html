@@ -1216,7 +1216,7 @@
           ]
         },
         "massageGuide": {
-          "safe": "平躺屈膝做「腹式 360° 慢吐氣」60 秒，或用按摩球輕壓「骨盆上緣臀肌側邊」30 秒，比硬壓腰部安全且有效十倍！",
+          "safe": "平躺屈膝做「腹式 360° 慢吐氣」60 秒，或用按摩球輕壓「骨盆上緣臀肌側邊」30 秒，比硬壓腰部更安全且更有效！",
           "avoid": "嚴禁直接用硬滾筒在腰椎上來回硬滾，也不要硬壓腰椎正中央棘突！",
           "redFlags": [
             "大小便失禁、解尿困難或跨下會陰部麻木（馬尾症候群，立即急診！）",
@@ -1328,7 +1328,7 @@
             "y": 55,
             "role": "tight",
             "label": "髂腰肌 Iliopsoas",
-            "tip": "久坐縮短把骨盆往前拉傾，引發腰痠。"
+            "tip": "久坐常伴隨前髖緊繃感，可能影響骨盆控制與下背負荷。"
           }
         ],
         "anatomy": {
@@ -1948,7 +1948,7 @@
               "desc": "沿腳掌內側緣把大拇趾往內側拉直、同時撐起內側足弓！拇趾外翻的人這條肌肉通常被拉長失能，必須練「大拇趾主動外張＋縮足運動」！"
             },
             {
-              "zh": "拇趾內收肌（🔴 拉歪大拇趾的元兇）",
+              "zh": "拇趾內收肌（🔴 失衡時較容易把大拇趾往內拉偏）",
               "en": "Adductor Hallucis",
               "role": "tight",
               "desc": "藏在前腳掌深層、橫向連到大拇趾外側！過度緊繃會把大拇趾往第二趾方向拉歪，可用小按摩球輕滾前掌橫弓處溫和放鬆。"
@@ -2386,7 +2386,7 @@
         addPart('serratus', '前鋸肌（肩胛上轉引擎）', 'Serratus Anterior', 'deep', C_WEAK, E_WEAK, '包覆側肋連接肩胛內緣，靠牆滑手可精準喚醒。', mb => {
           mb.addTube([0.22, -0.06, -0.20], [0.44, -0.12, 0.04], [0.34, -0.16, 0.22], 0.04, 0.085, 12, 12, 'muscle');
         });
-        addPart('pec_min', '胸小肌（拉圓肩元兇）', 'Pectoralis Minor', 'deep', C_TIGHT, E_TIGHT, '藏在胸大肌下方，緊繃會把肩胛骨往前拉斜，下方緊貼臂神經叢。', mb => {
+        addPart('pec_min', '胸小肌（久坐或過度緊繃時常伴隨圓肩前傾）', 'Pectoralis Minor', 'deep', C_TIGHT, E_TIGHT, '藏在胸大肌下方，緊繃會把肩胛骨往前拉斜，下方緊貼臂神經叢。', mb => {
           mb.addTube([0.44, 0.22, 0.08], [0.34, 0.06, 0.20], [0.22, -0.10, 0.24], 0.035, 0.068, 12, 12, 'muscle');
         });
         // Superficial muscles
@@ -2613,7 +2613,7 @@
           mb.addTube([-0.04, 0.14, -0.34], [-0.11, 0.0, 0.06], [-0.16, -0.12, 0.58], 0.018, 0.016, 12, 8, 'smooth');
         });
         // Deep muscles (Anti-hallux valgus / Transverse arch)
-        addPart('adductor_hal', '拇趾內收肌（⚠️ 拉歪大拇趾的元兇）', 'Adductor Hallucis', 'deep', C_TIGHT, E_TIGHT, '橫跨前腳掌橫弓與斜向連到大拇趾外側！過度緊繃會把大拇趾往第二趾方向拉歪（拇趾外翻）。', mb => {
+        addPart('adductor_hal', '拇趾內收肌（⚠️ 失衡時較容易把大拇趾往內拉偏）', 'Adductor Hallucis', 'deep', C_TIGHT, E_TIGHT, '橫跨前腳掌橫弓與斜向連到大拇趾外側！過度緊繃會把大拇趾往第二趾方向拉歪（拇趾外翻）。', mb => {
           mb.addTube([0.12, -0.18, 0.30], [0.0, -0.19, 0.33], [-0.13, -0.17, 0.37], 0.022, 0.036, 10, 10, 'muscle');
           mb.addTube([0.04, -0.16, 0.04], [-0.04, -0.18, 0.20], [-0.13, -0.17, 0.36], 0.024, 0.040, 10, 10, 'muscle');
         });
@@ -3510,7 +3510,7 @@
         const anatTabs = [
           { k: 'bones', label: '🦴 骨骼', cnt: mod.anatomy.bones.length },
           { k: 'muscles', label: '💪 肌肉', cnt: mod.anatomy.muscles.length },
-          { k: 'fascia', label: '🕸️ 韌帶筋膜', cnt: mod.anatomy.fascia.length },
+          { k: 'fascia', label: '🕸️ 結締組織', cnt: mod.anatomy.fascia.length },
           { k: 'nerves', label: '⚡ 神經', cnt: mod.anatomy.nerves.length }
         ];
         const list = mod.anatomy[state.anatSubTab] || mod.anatomy.muscles;
@@ -4358,6 +4358,13 @@
         state.pillar = 'regions';
         state.regionId = h;
         state.regionStep = 1;
+        state.hiddenParts = [];
+        state.peelLevel = 0;
+        state.selectedPartKey = null;
+        state.activePinIdx = 0;
+        state.labResult = null;
+        state.labIdx = 0;
+        state.exCat = 'all';
       }
     }
     applyHashRegion();
