@@ -748,119 +748,163 @@
       </div>`;
     }
 
-    // Slide 7: Unified Medical Silhouette Self-Assessment Diagrams (All 10 Regions x 3 = 30)
+    // Slide 7: Ultra-Clear Full-Context Self-Assessment Diagrams (All 10 Regions x 3 = 30)
     function svgPostureCard(regionId, testKey, label) {
       const k = regionId + '_' + testKey;
       const figs = {
-        // --- NECK ---
-        neck_rot: `<circle cx="130" cy="54" r="34" fill="url(#glowB)"/>
-          <path d="M90,104 C96,76 112,70 130,70 C148,70 164,76 170,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <rect x="122" y="54" width="16" height="20" rx="6" fill="url(#muscG)" opacity="0.85"/>
-          <ellipse cx="130" cy="40" rx="17" ry="20" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
-          <path d="M92,38 Q130,18 168,38" stroke="#fbbf24" stroke-width="2.8" fill="none" marker-end="url(#arrY)"/>`,
-        neck_ext: `<path d="M104,104 C106,76 116,62 128,60 C140,62 146,78 148,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M118,52 C116,60 116,68 122,72 L134,68 L132,50 Z" fill="url(#muscG)" opacity="0.88"/>
-          <ellipse cx="136" cy="36" rx="16" ry="18" transform="rotate(-18 136 36)" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
-          <circle cx="118" cy="54" r="6" fill="#f87171" opacity="0.85"/>
-          <path d="M154,32 L182,18" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
-        neck_flex:`<rect x="86" y="14" width="8" height="92" rx="3" fill="#334155"/>
-          <path d="M98,104 C98,74 108,64 124,64 C138,64 144,78 144,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <rect x="112" y="50" width="12" height="18" rx="4" fill="url(#muscG)" opacity="0.9"/>
-          <ellipse cx="116" cy="36" rx="15" ry="17" fill="url(#bodyG)" stroke="#38bdf8" stroke-width="1.5"/>
-          <path d="M154,38 L134,38" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
-        // --- THORACIC ---
-        thoracic_rot:`<!-- Chair + Full Seated Person Crossing Arms Over Chest -->
-          <path d="M96,76 L164,76 L160,106 M100,76 L104,106" stroke="#475569" stroke-width="3" fill="none"/>
+        // ==================== 1. NECK ====================
+        neck_rot: `<circle cx="130" cy="48" r="34" fill="url(#glowB)"/>
+          <path d="M84,104 C90,74 108,66 130,66 C152,66 170,74 176,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <rect x="122" y="52" width="16" height="18" rx="6" fill="url(#muscG)" opacity="0.9"/>
+          <ellipse cx="130" cy="36" rx="16" ry="19" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
+          <path d="M90,34 Q130,14 170,34" stroke="#fbbf24" stroke-width="2.6" fill="none" marker-end="url(#arrY)"/>
+          <text x="206" y="38" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">左右慢轉</text>
+          <text x="54" y="92" text-anchor="middle" fill="#34d399" font-size="9">肩膀不動</text>`,
+
+        neck_ext: `<path d="M98,104 C100,76 110,64 126,64 C140,64 148,78 150,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M116,52 L130,50 L134,68 L118,70 Z" fill="url(#muscG)" opacity="0.9"/>
+          <ellipse cx="134" cy="34" rx="15" ry="17" transform="rotate(-22 134 34)" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
+          <circle cx="116" cy="54" r="6" fill="#f87171"/>
+          <path d="M152,28 L182,14" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="204" y="24" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">看天花板</text>
+          <text x="64" y="58" text-anchor="middle" fill="#f87171" font-size="9">後腦卡緊？</text>`,
+
+        neck_flex: `<rect x="78" y="12" width="8" height="94" rx="3" fill="#475569"/>
+          <text x="64" y="26" fill="#94a3b8" font-size="9" font-weight="700">牆</text>
+          <path d="M90,104 C92,74 102,64 118,64 C132,64 140,78 142,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <rect x="106" y="50" width="12" height="18" rx="4" fill="url(#muscG)" opacity="0.92"/>
+          <ellipse cx="108" cy="36" rx="15" ry="16" fill="url(#bodyG)" stroke="#34d399" stroke-width="1.5"/>
+          <circle cx="92" cy="36" r="4.5" fill="#34d399"/>
+          <path d="M150,38 L128,38" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="194" y="40" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">收下巴貼牆</text>`,
+
+        // ==================== 2. THORACIC ====================
+        thoracic_rot: `<path d="M96,76 L164,76 L160,106 M100,76 L104,106" stroke="#475569" stroke-width="3" fill="none"/>
           <circle cx="130" cy="20" r="9.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
           <path d="M112,32 C122,30 138,30 148,32 L146,72 L114,72 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <!-- Seated thighs & knees locked straight -->
           <path d="M114,70 L108,104 L118,104 L124,74 Z M146,70 L152,104 L142,104 L136,74 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
-          <circle cx="130" cy="86" r="5" fill="#34d399" opacity="0.85"/>
-          <!-- Crossed arms hugging shoulders (X) -->
+          <circle cx="130" cy="86" r="5" fill="#34d399"/>
           <path d="M112,38 L144,54 M148,38 L116,54" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round"/>
-          <!-- Rotation arrows around upper chest -->
           <path d="M84,48 Q130,28 176,48" stroke="#fbbf24" stroke-width="2.6" fill="none" marker-end="url(#arrY)"/>
-          <text x="206" y="48" fill="#fbbf24" font-size="9.5" font-weight="700">轉 45°</text>
-          <text x="196" y="90" fill="#34d399" font-size="9">骨盆鎖穩</text>`,
-        thoracic_ext:`<!-- Full Standing Side-Profile Back Against Wall, Arms Raised Overhead -->
-          <rect x="82" y="10" width="8" height="98" rx="3" fill="#475569"/>
-          <line x1="68" y1="108" x2="210" y2="108" stroke="#334155" stroke-width="1.5"/>
-          <text x="68" y="24" fill="#94a3b8" font-size="9.5" font-weight="700">牆</text>
-          <!-- Standing legs (knees slightly bent, feet slightly forward) -->
-          <path d="M98,66 L114,86 L112,106 L102,106 L104,88 L90,68 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
-          <!-- Torso flush against wall -->
-          <path d="M91,34 C99,32 108,36 108,52 L106,68 L91,68 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <!-- Head looking forward (clearly in front of raised arm!) -->
-          <circle cx="106" cy="24" r="8.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <!-- Raised Arm going straight up alongside ear to touch wall -->
-          <path d="M96,40 L92,12 L98,12 L103,40 Z" fill="url(#muscG)" opacity="0.95"/>
-          <!-- Green alignment markers: Hand touches wall + Lumbar touches wall -->
-          <circle cx="93" cy="14" r="4.5" fill="#34d399"/>
-          <line x1="91" y1="36" x2="91" y2="66" stroke="#34d399" stroke-width="2.2" stroke-dasharray="3 2"/>
-          <text x="164" y="24" fill="#34d399" font-size="9.5" font-weight="700">← 手背貼牆</text>
-          <text x="164" y="54" fill="#7dd3fc" font-size="9.5">← 腰背貼牆不翹</text>`,
-        thoracic_breath:`<!-- Front-View Person With Hands Holding Both Sides of Lower Ribs -->
-          <circle cx="130" cy="20" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <text x="208" y="48" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">抱胸轉 45°</text>
+          <text x="204" y="90" text-anchor="middle" fill="#34d399" font-size="9">骨盆鎖穩</text>`,
+
+        thoracic_ext: `<rect x="80" y="10" width="8" height="98" rx="3" fill="#475569"/>
+          <line x1="66" y1="108" x2="210" y2="108" stroke="#334155" stroke-width="1.5"/>
+          <text x="66" y="24" fill="#94a3b8" font-size="9" font-weight="700">牆</text>
+          <path d="M96,66 L112,86 L110,106 L100,106 L102,88 L88,68 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M89,34 C97,32 106,36 106,52 L104,68 L89,68 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <circle cx="104" cy="24" r="8.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M94,40 L90,12 L96,12 L101,40 Z" fill="url(#muscG)" opacity="0.95"/>
+          <circle cx="91" cy="14" r="4.5" fill="#34d399"/>
+          <line x1="89" y1="36" x2="89" y2="66" stroke="#34d399" stroke-width="2.2" stroke-dasharray="3 2"/>
+          <text x="166" y="24" fill="#34d399" font-size="9" font-weight="700">← 手背貼牆</text>
+          <text x="166" y="54" fill="#7dd3fc" font-size="9">← 腰貼牆不翹</text>`,
+
+        thoracic_breath: `<circle cx="130" cy="20" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
           <path d="M108,34 C118,30 142,30 152,34 L150,104 L110,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <!-- Glowing expanding lower ribcage -->
           <ellipse cx="130" cy="66" rx="22" ry="16" fill="url(#muscG)" opacity="0.88"/>
-          <!-- Both arms bent with hands cupping lower ribs -->
           <path d="M108,38 L90,60 L108,70 M152,38 L170,60 L152,70" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           <path d="M96,68 L68,68 M164,68 L192,68" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
-          <text x="206" y="71" fill="#fbbf24" font-size="9" font-weight="700">撐開</text>`,
-        // --- SHOULDER ---
-        shoulder_oh:`<path d="M108,104 C108,70 114,48 130,48 C146,48 152,70 152,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <circle cx="130" cy="30" r="11" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M144,52 L182,22 C188,20 192,26 186,32 L152,64 Z" fill="url(#muscG)" opacity="0.9"/>
-          <circle cx="146" cy="52" r="7" fill="#f87171" opacity="0.85"/>`,
-        shoulder_er:`<path d="M106,104 C106,68 114,46 130,46 C146,46 154,68 154,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <circle cx="130" cy="28" r="11" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M146,52 L160,78 L194,68 C200,66 202,74 196,78 L156,88 L138,60 Z" fill="url(#muscG)" opacity="0.88"/>
-          <path d="M170,92 Q196,86 200,60" stroke="#fbbf24" stroke-width="2.8" fill="none" marker-end="url(#arrY)"/>`,
-        shoulder_back:`<path d="M102,104 C102,68 110,44 130,44 C150,44 158,68 158,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <circle cx="130" cy="26" r="11" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M152,54 C166,68 168,86 156,92 L134,80 L138,70 L154,78 L146,60 Z" fill="url(#muscG)" opacity="0.9"/>
-          <path d="M132,92 L132,64" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
-        // --- ELBOW ---
-        elbow_lat:`<path d="M54,62 C94,58 144,60 184,64 L184,78 C144,82 94,82 54,78 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M184,66 L216,52 C222,52 222,60 216,64 L184,76 Z" fill="url(#muscG)" opacity="0.9"/>
-          <circle cx="116" cy="64" r="8" fill="#f87171" opacity="0.85"/>
-          <path d="M206,34 L206,52" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
-        elbow_med:`<path d="M54,60 C94,58 144,60 184,64 L184,78 C144,82 94,82 54,78 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M184,68 L212,86 C216,92 208,96 202,92 L180,78 Z" fill="url(#muscG)" opacity="0.9"/>
-          <circle cx="116" cy="78" r="8" fill="#f87171" opacity="0.85"/>`,
-        elbow_sup:`<path d="M78,20 L94,20 L96,74 L178,68 L178,84 L82,86 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M120,70 L176,68 L176,82 L120,82 Z" fill="url(#muscG)" opacity="0.85"/>
-          <path d="M188,52 A22,22 0 1,1 188,96" stroke="#fbbf24" stroke-width="2.8" fill="none" marker-end="url(#arrY)"/>`,
-        // --- WRIST & HAND ---
-        wrist_hand_ext:`<path d="M64,80 L124,70 L126,84 L66,94 Z M196,80 L136,70 L134,84 L194,94 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <rect x="122" y="28" width="16" height="46" rx="7" fill="url(#muscG)" opacity="0.9"/>
-          <path d="M130,82 L130,102" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
-        wrist_hand_thumb:`<path d="M64,60 L146,60 L146,78 L64,78 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M144,62 L188,82 C194,86 188,96 180,94 L142,78 Z" fill="url(#muscG)" opacity="0.9"/>
-          <circle cx="144" cy="58" r="7" fill="#f87171" opacity="0.85"/>
-          <path d="M196,66 L196,94" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
-        wrist_hand_tfcc:`<line x1="36" y1="98" x2="224" y2="98" stroke="#475569" stroke-width="3"/>
-          <path d="M120,22 L138,22 L138,88 L178,86 C184,86 184,96 176,96 L120,96 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <circle cx="122" cy="88" r="8" fill="#f87171" opacity="0.85"/>`,
-        // --- LUMBAR & CORE ---
-        lumbar_core_ext:`<line x1="20" y1="104" x2="240" y2="104" stroke="#334155" stroke-width="1.5"/>
-          <circle cx="54" cy="88" r="11" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M66,92 C86,74 124,74 146,92 L144,102 C122,90 88,90 66,102 Z" fill="#f87171" opacity="0.85"/>
-          <path d="M144,92 L176,62 L204,100 L192,102 L174,76 L152,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M74,88 L36,64 L44,58 L82,82 Z" fill="url(#muscG)" opacity="0.9"/>`,
-        lumbar_core_rot:`<line x1="20" y1="104" x2="240" y2="104" stroke="#334155" stroke-width="1.5"/>
-          <path d="M104,56 C126,52 154,52 174,56 C180,58 180,72 172,74 C150,76 124,76 106,74 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <circle cx="188" cy="54" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M162,72 L162,102 L172,102 L172,72 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
-          <path d="M104,58 L44,56 C38,56 38,66 46,66 L104,70 Z" fill="url(#muscG)" opacity="0.9"/>
-          <circle cx="106" cy="64" r="8" fill="#f87171" opacity="0.7"/>`,
-        lumbar_core_iap:`<circle cx="130" cy="20" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <text x="212" y="71" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">雙手感覺撐開</text>`,
+
+        // ==================== 3. SHOULDER ====================
+        shoulder_oh: `<circle cx="116" cy="22" r="9.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M100,34 L132,34 L130,72 L102,72 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M104,72 L114,72 L112,106 L102,106 Z M118,72 L128,72 L130,106 L120,106 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+          <path d="M128,38 L176,18 L182,26 L134,48 Z" fill="url(#muscG)" opacity="0.95"/>
+          <circle cx="132" cy="40" r="6.5" fill="#f87171"/>
+          <path d="M166,54 Q182,42 184,26" stroke="#fbbf24" stroke-width="2.4" fill="none" marker-end="url(#arrY)"/>
+          <text x="206" y="42" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">60–120°夾卡？</text>`,
+
+        shoulder_er: `<circle cx="114" cy="22" r="9.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M98,34 L130,34 L128,98 L100,98 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M126,42 L138,68 L178,60 L180,70 L132,78 L118,48 Z" fill="url(#muscG)" opacity="0.95"/>
+          <path d="M156,88 Q186,84 190,56" stroke="#fbbf24" stroke-width="2.6" fill="none" marker-end="url(#arrY)"/>
+          <text x="208" y="48" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">前臂往外開</text>
+          <text x="56" y="68" text-anchor="middle" fill="#34d399" font-size="9">手肘夾緊身</text>`,
+
+        shoulder_back: `<circle cx="122" cy="22" r="9.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M100,34 L144,34 L142,102 L102,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <text x="122" y="46" text-anchor="middle" fill="#94a3b8" font-size="8.5">背面</text>
+          <path d="M140,44 C156,58 158,82 146,88 L120,76 L124,66 L142,74 L134,52 Z" fill="url(#muscG)" opacity="0.95"/>
+          <path d="M122,88 L122,58" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="198" y="68" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">手背往上摸背</text>`,
+
+        // ==================== 4. ELBOW ====================
+        elbow_lat: `<circle cx="50" cy="34" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M36,48 L64,48 L62,102 L38,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M60,54 L174,58 L174,72 L60,68 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M174,60 L206,46 L210,54 L174,70 Z" fill="url(#muscG)" opacity="0.95"/>
+          <circle cx="116" cy="58" r="7.5" fill="#f87171"/>
+          <path d="M196,26 L196,46" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="198" y="22" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">輕壓中指抗阻</text>
+          <text x="116" y="88" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">紅點：肘外側痠？</text>`,
+
+        elbow_med: `<circle cx="50" cy="34" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M36,48 L64,48 L62,102 L38,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M60,54 L174,58 L174,72 L60,68 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M174,62 L204,80 L198,88 L170,72 Z" fill="url(#muscG)" opacity="0.95"/>
+          <circle cx="116" cy="72" r="7.5" fill="#f87171"/>
+          <path d="M210,94 L210,72" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="200" y="42" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="700">掌心朝上勾腕</text>
+          <text x="118" y="96" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">紅點：肘內側痠？</text>`,
+
+        elbow_sup: `<circle cx="76" cy="24" r="9.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M62,36 L90,36 L88,102 L64,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M84,48 L96,74 L170,68 L170,82 L88,86 L74,56 Z" fill="url(#muscG)" opacity="0.92"/>
+          <path d="M180,50 A22,22 0 1,1 180,96" stroke="#fbbf24" stroke-width="2.6" fill="none" marker-end="url(#arrY)"/>
+          <text x="208" y="42" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">掌心翻上↔下</text>`,
+
+        // ==================== 5. WRIST & HAND ====================
+        wrist_hand_ext: `<circle cx="130" cy="20" r="9.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M108,34 L152,34 L150,104 L110,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M76,76 L124,68 L126,80 L78,88 Z M184,76 L136,68 L134,80 L182,88 Z" fill="#cbd5e1"/>
+          <rect x="123" y="38" width="14" height="36" rx="6" fill="url(#muscG)" opacity="0.95"/>
+          <path d="M130,78 L130,100" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="204" y="56" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">雙手合十下壓</text>`,
+
+        wrist_hand_thumb: `<path d="M46,54 L138,54 L138,74 L46,74 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M136,56 L184,78 C190,82 184,94 176,92 L134,74 Z" fill="url(#muscG)" opacity="0.95"/>
+          <circle cx="136" cy="52" r="7" fill="#f87171"/>
+          <path d="M194,58 L194,90" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="196" y="46" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">握拇指微下傾</text>
+          <text x="112" y="96" text-anchor="middle" fill="#f87171" font-size="9">紅點：拇指側痛？</text>`,
+
+        wrist_hand_tfcc: `<rect x="44" y="94" width="172" height="10" rx="3" fill="#475569"/>
+          <text x="64" y="102" fill="#cbd5e1" font-size="8.5" font-weight="700">桌面</text>
+          <path d="M118,20 L138,20 L138,84 L182,82 C188,82 188,92 180,92 L118,92 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <circle cx="122" cy="84" r="8" fill="#f87171"/>
+          <path d="M156,42 L156,74" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="196" y="54" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">輕撐桌面</text>
+          <text x="72" y="80" text-anchor="middle" fill="#f87171" font-size="9">小指側卡？</text>`,
+
+        // ==================== 6. LUMBAR & CORE ====================
+        lumbar_core_ext: `<line x1="16" y1="102" x2="244" y2="102" stroke="#334155" stroke-width="1.5"/>
+          <circle cx="58" cy="86" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M70,90 C92,70 124,70 146,90 L144,100 C122,86 92,86 70,100 Z" fill="#f87171" opacity="0.9"/>
+          <path d="M144,90 L176,62 L206,98 L196,102 L174,76 L152,100 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M78,86 L34,62 L40,54 L84,78 Z" fill="url(#muscG)" opacity="0.95"/>
+          <text x="108" y="64" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">下背拱起懸空？</text>
+          <text x="48" y="44" text-anchor="middle" fill="#7dd3fc" font-size="9">舉手過頭</text>`,
+
+        lumbar_core_rot: `<line x1="16" y1="104" x2="244" y2="104" stroke="#334155" stroke-width="1.5"/>
+          <circle cx="188" cy="52" r="9.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M104,56 C126,52 154,52 174,56 C180,60 180,72 172,74 L106,74 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M160,72 L160,102 L170,102 L170,72 Z M106,72 L106,102 L116,102 L116,72 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+          <path d="M104,58 L40,56 C34,56 34,66 42,66 L104,70 Z" fill="url(#muscG)" opacity="0.95"/>
+          <circle cx="106" cy="64" r="8" fill="#f87171" opacity="0.8"/>
+          <text x="106" y="42" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">骨盆會歪掉？</text>
+          <text x="58" y="84" text-anchor="middle" fill="#7dd3fc" font-size="9">單腳後伸</text>`,
+
+        lumbar_core_iap: `<circle cx="130" cy="20" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
           <path d="M108,34 C118,30 142,30 152,34 L150,104 L110,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <rect x="110" y="58" width="40" height="28" rx="10" fill="url(#muscG)" opacity="0.9"/>
+          <rect x="110" y="58" width="40" height="28" rx="10" fill="url(#muscG)" opacity="0.92"/>
           <path d="M108,38 L92,62 L110,74 M152,38 L168,62 L150,74" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M96,74 L68,74 M164,74 L192,74" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>`,
-        // --- PELVIS & HIP ---
+          <path d="M96,74 L68,74 M164,74 L192,74" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="210" y="76" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">雙手插腰頂開</text>`,
+
+        // ==================== 7. PELVIS & HIP ====================
         pelvis_hip_rot: `<ellipse cx="130" cy="100" rx="108" ry="12" fill="#1e293b" stroke="#475569" stroke-width="1.3"/>
           <text x="36" y="103" fill="#94a3b8" font-size="8.5" font-weight="700">瑜珈墊</text>
           <path d="M112,48 L88,88 L96,92 L118,54 Z M148,48 L172,88 L164,92 L142,54 Z" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
@@ -872,72 +916,125 @@
           <text x="64" y="70" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-weight="700">90°</text>
           <text x="196" y="70" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-weight="700">90°</text>
           <text x="204" y="44" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">坐地雙手撐後</text>`,
-        pelvis_hip_front:`<line x1="20" y1="104" x2="240" y2="104" stroke="#334155" stroke-width="1.5"/>
+
+        pelvis_hip_front: `<line x1="16" y1="104" x2="244" y2="104" stroke="#334155" stroke-width="1.5"/>
           <circle cx="52" cy="88" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
           <path d="M64,84 L138,84 L138,100 L64,100 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M138,90 L220,90 L220,100 L138,100 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
-          <path d="M136,88 L116,42 L166,42 L166,52 L130,52 L146,88 Z" fill="url(#muscG)" opacity="0.9"/>
-          <circle cx="128" cy="82" r="7" fill="#f87171"/>`,
-        pelvis_hip_side:`<line x1="60" y1="54" x2="200" y2="54" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3"/>
-          <circle cx="130" cy="20" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M114,32 L146,32 L148,58 L112,52 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M112,52 L124,54 L122,106 L110,106 Z" fill="url(#muscG)" opacity="0.9"/>
-          <path d="M136,56 L152,80 L140,86 L128,62 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
-          <line x1="108" y1="48" x2="154" y2="58" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>`,
-        // --- KNEE & THIGH ---
-        knee_thigh_track:`<line x1="130" y1="14" x2="130" y2="108" stroke="#34d399" stroke-dasharray="4 3" opacity="0.55"/>
-          <path d="M122,18 L138,18 L122,64 L138,106 L124,106 L108,64 Z" fill="url(#bodyG)" stroke="#f87171" stroke-width="1.6"/>
-          <circle cx="114" cy="64" r="9" fill="#f87171" opacity="0.85"/>`,
-        knee_thigh_step:`<rect x="64" y="76" width="84" height="28" rx="5" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
-          <circle cx="114" cy="18" r="9" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M104,28 L124,28 L124,52 L104,52 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M106,52 L122,64 L116,76 L106,76 L110,64 L102,52 Z" fill="url(#muscG)" opacity="0.9"/>
-          <path d="M118,52 L162,96 L154,100 L114,56 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
-          <path d="M174,62 L174,94" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
-        knee_thigh_flex:`<rect x="82" y="64" width="46" height="40" rx="5" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
-          <path d="M104,50 L156,50 L156,102 L144,102 L144,62 L104,62 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M150,50 L206,50 C212,50 212,62 206,62 L150,62 Z" fill="url(#muscG)" opacity="0.9"/>`,
-        // --- ANKLE & CALF ---
-        ankle_calf_df:`<rect x="184" y="16" width="8" height="90" rx="3" fill="#334155"/>
-          <line x1="56" y1="106" x2="196" y2="106" stroke="#334155" stroke-width="2"/>
-          <path d="M92,94 L152,96 C158,96 158,104 150,104 L92,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M102,94 L170,46 L180,54 L116,98 Z" fill="url(#muscG)" opacity="0.9"/>`,
-        ankle_calf_bal:`<circle cx="130" cy="18" r="9" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M118,28 L142,28 L140,60 L120,60 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M120,60 L132,60 L130,104 L120,104 Z" fill="url(#muscG)" opacity="0.9"/>
-          <path d="M134,60 L152,82 L144,86 L130,66 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
-          <path d="M98,100 Q126,88 152,100" stroke="#fbbf24" stroke-width="2.4" fill="none"/>`,
-        ankle_calf_calf:`<line x1="60" y1="104" x2="200" y2="104" stroke="#334155" stroke-width="1.5"/>
-          <path d="M114,20 C128,20 134,42 130,80 L114,80 C110,48 110,28 114,20 Z" fill="url(#muscG)" opacity="0.9"/>
-          <path d="M114,80 L160,96 C164,98 160,104 154,104 L112,90 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <path d="M94,84 L94,46" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
-        // --- FOOT & TOES ---
-        foot_toes_toe:`<path d="M106,102 C98,80 96,58 102,42 C116,32 146,34 162,48 C168,68 162,88 152,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
-          <ellipse cx="104" cy="34" rx="9" ry="12" fill="url(#muscG)" stroke="#bae6fd" stroke-width="1.4"/>
-          <path d="M104,22 L104,8" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
-        foot_toes_arch:`<path d="M106,102 C98,80 96,58 102,42 C116,32 146,34 162,48 C168,68 162,88 152,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
-          <line x1="108" y1="68" x2="124" y2="34" stroke="#f87171" stroke-width="7" stroke-linecap="round"/>
-          <line x1="154" y1="68" x2="142" y2="42" stroke="#f87171" stroke-width="6" stroke-linecap="round"/>`,
-        foot_toes_tripod:`<path d="M106,102 C98,80 96,58 102,42 C116,32 146,34 162,48 C168,68 162,88 152,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
-          <circle cx="106" cy="46" r="7" fill="#34d399"/><circle cx="156" cy="52" r="7" fill="#34d399"/><circle cx="130" cy="92" r="7" fill="#34d399"/>
-          <polygon points="106,46 156,52 130,92" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="3 2"/>`
-      };
-      const art = figs[k] || figs.pelvis_hip_rot;
-      return `<svg viewBox="0 0 260 126" class="w-full h-28 rounded-xl bg-[#080f1d] border border-sky-500/25 block">${ARROW_DEF}${art}
-        <text x="130" y="121" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">${label}</text>
-      </svg>`;
-    }
+          <path d="M138,90 L222,90 L222,100 L138,100 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+          <path d="M136,88 L116,42 L168,42 L168,52 L130,52 L146,88 Z" fill="url(#muscG)" opacity="0.95"/>
+          <circle cx="128" cy="82" r="7" fill="#f87171"/>
+          <text x="150" y="34" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="700">平躺抬膝 ≤90°</text>
+          <text x="86" y="66" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">鼠蹊硬夾？</text>`,
 
-    // Slide 8: Unified Medical Silhouette Drill Illustrations (All 40 Drills!)
-    function svgDrillVisual(key, title) {
-      const m = {
-        // --- NECK (4) ---
-        mob_suboccip_nod: `<line x1="16" y1="104" x2="244" y2="104" stroke="#334155" stroke-width="1.5"/>
-          <path d="M102,82 C132,78 164,80 192,84 L192,100 L102,100 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
-          <rect x="86" y="92" width="22" height="10" rx="5" fill="#fbbf24"/>
-          <ellipse cx="78" cy="76" rx="15" ry="14" fill="url(#bodyG)" stroke="#38bdf8" stroke-width="1.5"/>
-          <path d="M82,50 Q98,54 98,68" stroke="#fbbf24" stroke-width="2.6" fill="none" marker-end="url(#arrY)"/>
-          <text x="150" y="54" fill="#fbbf24" font-size="9.5" font-weight="700">極小幅點頭「嗯」</text>`,
+        pelvis_hip_side: `<line x1="56" y1="54" x2="204" y2="54" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <circle cx="124" cy="18" r="9.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M108,30 L140,30 L142,58 L106,52 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M106,52 L118,54 L116,106 L104,106 Z" fill="url(#muscG)" opacity="0.95"/>
+          <path d="M130,56 L148,80 L136,86 L122,62 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+          <line x1="102" y1="48" x2="148" y2="58" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>
+          <text x="196" y="62" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">骨盆掉下？</text>
+          <text x="64" y="46" text-anchor="middle" fill="#34d399" font-size="9">水平線</text>`,
+
+        // ==================== 8. KNEE & THIGH ====================
+        knee_thigh_track: `<!-- Full Front-View Person Doing Single-Leg Mini Squat Facing Mirror -->
+          <line x1="120" y1="12" x2="120" y2="108" stroke="#34d399" stroke-dasharray="3 3" opacity="0.65"/>
+          <circle cx="120" cy="18" r="8.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M106,28 L134,28 L132,54 L108,54 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- Standing leg buckling inward (valgus) -->
+          <path d="M110,54 L120,54 L112,80 L124,106 L114,106 L102,80 Z" fill="url(#muscG)" stroke="#f87171" stroke-width="1.4"/>
+          <!-- Lifted other leg -->
+          <path d="M126,54 L144,74 L136,80 L122,62 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+          <circle cx="107" cy="80" r="7" fill="#f87171" opacity="0.9"/>
+          <text x="64" y="82" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">膝蓋內偏？</text>
+          <text x="184" y="42" text-anchor="middle" fill="#34d399" font-size="9">對鏡單腳微蹲</text>`,
+
+        knee_thigh_step: `<!-- Full Side-View Person Standing on Low Step Slowly Lowering Other Heel -->
+          <rect x="58" y="76" width="84" height="30" rx="5" fill="#334155" stroke="#64748b" stroke-width="1.3"/>
+          <text x="100" y="96" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">矮階</text>
+          <line x1="40" y1="106" x2="220" y2="106" stroke="#334155" stroke-width="1.5"/>
+          <circle cx="114" cy="18" r="8.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M104,28 L124,28 L124,52 L104,52 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- Standing bent knee on step -->
+          <path d="M106,52 L122,64 L116,76 L106,76 L110,64 L102,52 Z" fill="url(#muscG)" opacity="0.95"/>
+          <!-- Opposite leg reaching heel gently down to floor -->
+          <path d="M120,52 L162,98 L154,104 L114,58 Z" fill="#cbd5e1" opacity="0.9"/>
+          <path d="M174,60 L174,96" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="206" y="76" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">慢放腳跟</text>
+          <text x="206" y="90" text-anchor="middle" fill="#7dd3fc" font-size="9">輕點地板</text>`,
+
+        knee_thigh_flex: `<!-- Full Side-View Person Sitting on Chair Extending & Bending Knee -->
+          <path d="M74,64 L126,64 L126,106 M78,64 L78,106" stroke="#475569" stroke-width="3" fill="none"/>
+          <text x="102" y="88" text-anchor="middle" fill="#94a3b8" font-size="8.5">椅子</text>
+          <circle cx="96" cy="20" r="9" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M86,30 L106,30 L108,62 L86,62 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- Thigh resting on chair -->
+          <path d="M98,52 L148,52 L148,64 L98,64 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- Bent shin (dashed/ghost) vs Fully extended shin (cyan!) -->
+          <path d="M138,62 L148,62 L148,104 L138,104 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <path d="M144,52 L198,52 C204,52 204,64 198,64 L144,64 Z" fill="url(#muscG)" opacity="0.95"/>
+          <path d="M162,92 Q186,86 194,68" stroke="#fbbf24" stroke-width="2.6" fill="none" marker-end="url(#arrY)"/>
+          <text x="192" y="42" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">踢直 ↔ 彎到底</text>`,
+
+        // ==================== 9. ANKLE & CALF ====================
+        ankle_calf_df: `<rect x="186" y="12" width="8" height="94" rx="3" fill="#475569"/>
+          <text x="206" y="26" fill="#94a3b8" font-size="9" font-weight="700">牆</text>
+          <line x1="48" y1="106" x2="206" y2="106" stroke="#334155" stroke-width="1.5"/>
+          <path d="M94,94 L154,96 C160,96 160,104 152,104 L94,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M104,94 L172,44 L182,52 L118,98 Z" fill="url(#muscG)" opacity="0.95"/>
+          <circle cx="102" cy="100" r="5" fill="#34d399"/>
+          <text x="66" y="94" text-anchor="middle" fill="#34d399" font-size="9" font-weight="700">腳跟貼地</text>
+          <text x="132" y="34" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">膝蓋往前碰牆 →</text>`,
+
+        ankle_calf_bal: `<circle cx="126" cy="18" r="9" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M114,28 L138,28 L136,60 L116,60 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M116,60 L128,60 L126,104 L116,104 Z" fill="url(#muscG)" opacity="0.95"/>
+          <path d="M130,60 L150,82 L142,88 L126,66 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+          <path d="M92,100 Q122,86 150,100" stroke="#fbbf24" stroke-width="2.4" fill="none"/>
+          <text x="192" y="54" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">單腳站 10 秒</text>
+          <text x="192" y="70" text-anchor="middle" fill="#f87171" font-size="9">腳踝狂晃？</text>`,
+
+        ankle_calf_calf: `<line x1="56" y1="104" x2="204" y2="104" stroke="#334155" stroke-width="1.5"/>
+          <path d="M112,20 C126,20 132,42 128,80 L112,80 C108,48 108,28 112,20 Z" fill="url(#muscG)" opacity="0.95"/>
+          <path d="M112,80 L160,96 C164,98 160,104 154,104 L110,90 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <path d="M90,84 L90,42" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="188" y="56" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">單腳墊高到底</text>
+          <text x="188" y="70" text-anchor="middle" fill="#7dd3fc" font-size="9">比對左右下數</text>`,
+
+        // ==================== 10. FOOT & TOES ====================
+        foot_toes_toe: `<path d="M110,104 C102,84 98,64 102,48 C118,40 144,42 158,54 C162,72 156,88 148,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- 5 Individual Toes: Big Toe glowing & lifting UP, 4 toes staying flat -->
+          <ellipse cx="104" cy="34" rx="9" ry="12" fill="url(#muscG)" stroke="#bae6fd" stroke-width="1.5"/>
+          <ellipse cx="120" cy="36" rx="5" ry="9" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="132" cy="38" rx="4.8" ry="8.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="144" cy="42" rx="4.5" ry="7.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="155" cy="48" rx="4.5" ry="6.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M104,20 L104,6" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="200" y="38" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">大拇指單抬 ↑</text>
+          <text x="200" y="54" text-anchor="middle" fill="#7dd3fc" font-size="9">其餘四趾貼地</text>`,
+
+        foot_toes_arch: `<path d="M110,104 C102,84 98,64 102,48 C118,40 144,42 158,54 C162,72 156,88 148,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- 5 Toes showing Hallux Valgus (big toe angling in) & Tailor's Bunion (pinky angling in) -->
+          <ellipse cx="110" cy="34" rx="8.5" ry="11.5" transform="rotate(22 110 34)" fill="#f87171" opacity="0.88" stroke="#fecaca" stroke-width="1.3"/>
+          <ellipse cx="124" cy="35" rx="4.8" ry="9" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="135" cy="38" rx="4.5" ry="8.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="145" cy="42" rx="4.2" ry="7.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="153" cy="48" rx="4.5" ry="6.5" transform="rotate(-24 153 48)" fill="#f87171" opacity="0.88" stroke="#fecaca" stroke-width="1.3"/>
+          <circle cx="100" cy="48" r="5" fill="#f87171"/>
+          <circle cx="160" cy="56" r="4.5" fill="#fbbf24"/>
+          <text x="58" y="42" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">拇趾外翻？</text>
+          <text x="202" y="52" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">小趾內翻？</text>`,
+
+        foot_toes_tripod: `<path d="M110,104 C102,84 98,64 102,48 C118,40 144,42 158,54 C162,72 156,88 148,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- 5 Natural Spread Toes + Green Tripod Triangle -->
+          <ellipse cx="102" cy="35" rx="8.5" ry="11" transform="rotate(-8 102 35)" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="119" cy="34" rx="4.8" ry="9" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="132" cy="37" rx="4.6" ry="8.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="144" cy="41" rx="4.4" ry="7.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="156" cy="48" rx="4.5" ry="6.5" transform="rotate(10 156 48)" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="108" cy="54" r="6" fill="#34d399"/><circle cx="152" cy="60" r="6" fill="#34d399"/><circle cx="130" cy="96" r="6" fill="#34d399"/>
+          <polygon points="108,54 152,60 130,96" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="200" y="54" text-anchor="middle" fill="#34d399" font-size="9" font-weight="700">三點平均貼地</text>
+          <text x="58" y="58" text-anchor="middle" fill="#7dd3fc" font-size="9">大拇指球</text>`,
         mob_neck_side: `<path d="M94,104 C98,74 112,64 130,64 C148,64 162,74 166,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
           <path d="M134,54 L154,70 L138,74 L126,58 Z" fill="url(#muscG)" opacity="0.9"/>
           <ellipse cx="122" cy="40" rx="15" ry="18" transform="rotate(-20 122 40)" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
@@ -1135,21 +1232,32 @@
           <path d="M114,80 L162,96 C166,98 162,104 156,104 L112,90 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
           <path d="M94,82 L94,44" stroke="#fbbf24" stroke-width="2.8" marker-end="url(#arrY)"/>`,
         // --- FOOT & TOES (4) ---
-        mob_toe_spacer: `<path d="M104,102 C96,78 96,56 102,42 C116,32 146,34 162,48 C168,68 162,88 152,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
-          <ellipse cx="106" cy="36" rx="8" ry="10" fill="url(#muscG)"/><ellipse cx="122" cy="34" rx="5" ry="9" fill="url(#bodyG)" stroke="#94a3b8"/>
-          <ellipse cx="138" cy="36" rx="5" ry="9" fill="url(#bodyG)" stroke="#94a3b8"/><ellipse cx="154" cy="42" rx="5" ry="8" fill="url(#bodyG)" stroke="#94a3b8"/>
-          <line x1="114" y1="22" x2="114" y2="52" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
-          <line x1="130" y1="20" x2="130" y2="50" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
-          <line x1="146" y1="22" x2="146" y2="52" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>`,
+        mob_toe_spacer: `<path d="M110,104 C102,84 98,64 102,48 C118,40 144,42 158,54 C162,72 156,88 148,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- 5 Individual Toes With Amber Fingers/Spacers Gently Separating Each Gap -->
+          <ellipse cx="98" cy="35" rx="8.5" ry="11" transform="rotate(-14 98 35)" fill="url(#muscG)" stroke="#bae6fd" stroke-width="1.3"/>
+          <ellipse cx="118" cy="33" rx="4.8" ry="9" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="133" cy="35" rx="4.6" ry="8.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="147" cy="40" rx="4.4" ry="7.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="161" cy="48" rx="4.6" ry="6.8" transform="rotate(14 161 48)" fill="url(#muscG)" stroke="#bae6fd" stroke-width="1.3"/>
+          <line x1="109" y1="20" x2="109" y2="48" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="126" y1="18" x2="126" y2="46" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="140" y1="20" x2="140" y2="48" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="154" y1="26" x2="154" y2="52" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="206" y="34" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">手指穿趾縫</text>`,
         mob_pf_roll: `<line x1="18" y1="104" x2="242" y2="104" stroke="#334155" stroke-width="1.5"/>
           <path d="M72,76 C106,56 154,56 194,78 L194,88 L70,88 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
           <path d="M84,86 Q132,78 182,86" stroke="#38bdf8" stroke-width="5" fill="none"/>
           <circle cx="130" cy="94" r="10" fill="#fbbf24"/>
           <path d="M98,98 L162,98" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 2"/>`,
-        stab_toe_yoga: `<path d="M106,102 C98,80 96,58 102,42 C116,32 146,34 162,48 C168,68 162,88 152,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
-          <ellipse cx="102" cy="34" rx="9" ry="11" transform="rotate(-14 102 34)" fill="url(#muscG)" stroke="#bae6fd" stroke-width="1.4"/>
-          <ellipse cx="162" cy="46" rx="6" ry="8" transform="rotate(18 162 46)" fill="url(#muscG)" stroke="#bae6fd" stroke-width="1.4"/>
-          <path d="M90,34 L64,26 M174,46 L200,38" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>`,
+        stab_toe_yoga: `<path d="M110,104 C102,84 98,64 102,48 C118,40 144,42 158,54 C162,72 156,88 148,104 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <!-- All 5 Sculpted Toes Fanning Out! -->
+          <ellipse cx="99" cy="35" rx="8.5" ry="11.5" transform="rotate(-16 99 35)" fill="url(#muscG)" stroke="#bae6fd" stroke-width="1.4"/>
+          <ellipse cx="118" cy="34" rx="4.8" ry="9" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="132" cy="36" rx="4.6" ry="8.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="145" cy="41" rx="4.4" ry="7.5" transform="rotate(6 145 41)" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <ellipse cx="160" cy="48" rx="4.8" ry="7" transform="rotate(20 160 48)" fill="url(#muscG)" stroke="#bae6fd" stroke-width="1.4"/>
+          <path d="M86,34 L62,26 M174,48 L198,40" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arrY)"/>
+          <text x="206" y="34" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">五趾展扇</text>`,
         stab_short_foot: `<line x1="18" y1="104" x2="242" y2="104" stroke="#334155" stroke-width="1.5"/>
           <path d="M64,86 C96,56 154,56 198,88 L198,100 L156,100 C138,82 114,82 96,100 L64,100 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
           <path d="M96,94 Q126,74 156,94" stroke="#38bdf8" stroke-width="6" fill="none"/>
