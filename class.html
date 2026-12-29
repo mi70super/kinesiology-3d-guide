@@ -64,6 +64,9 @@
           <button id="toggleCourseMenu" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold transition-colors">
             📚 部位
           </button>
+          <a href="lab.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold transition-colors">
+            ⚙️ 動作實驗室
+          </a>
           <a id="mainAppLink" href="index.html#pelvis_hip" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)]/15 border border-[var(--primary)]/40 text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-semibold transition-colors">
             🧊 3D 模型
           </a>
@@ -94,7 +97,7 @@
       <button id="prevBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
         ← 上一頁
       </button>
-      <a href="videos.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--primary)] transition-colors">🎬 影音播放清單（MP4 / MP3）</a>
+      <a id="footerVideoLink" href="videos.html#pelvis_hip" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--primary)] transition-colors">🎬 本課影音／Podcast</a>
       <button id="nextBtn" type="button" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95 transition-opacity">
         下一頁 →
       </button>
@@ -705,7 +708,7 @@
           <!-- Divider -->
           <line x1="170" y1="14" x2="170" y2="178" stroke="#334155" stroke-dasharray="4 3"/>
           <!-- Right Panel: Front Seated View (Crystal-Clear Internal vs External Rotation!) -->
-          <text x="256" y="18" text-anchor="middle" fill="${statusColor}" font-size="10" font-weight="700">正面坐姿｜${hipRot > 0 ? '外旋 +' + hipRot + '°（盤腿）' : (hipRot < 0 ? '內旋 ' + hipRot + '°（外撇）' : '中立 0°')}</text>
+          <text x="256" y="18" text-anchor="middle" fill="${statusColor}" font-size="10" font-weight="700">正面坐姿（右腳示範）｜${hipRot > 0 ? '外旋 +' + hipRot + '°（盤腿）' : (hipRot < 0 ? '內旋 ' + hipRot + '°（外撇）' : '中立 0°')}</text>
           <rect x="210" y="72" width="92" height="22" rx="6" fill="#334155" stroke="#64748b" stroke-width="1"/>
           <line x1="256" y1="86" x2="256" y2="164" stroke="#475569" stroke-dasharray="3 3"/>
           <!-- Thigh end (knee) facing viewer -->
@@ -1531,10 +1534,10 @@
             </div>
           </div>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-[var(--primary)]">🦴 1. 看結構</div><div class="text-[var(--muted-foreground)] mt-0.5">骨骼地標・肌群・神經避雷</div></div>
-            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-[var(--primary)]">⚙️ 2. 懂原理</div><div class="text-[var(--muted-foreground)] mt-0.5">角度互動模擬＋CSCS 對比</div></div>
-            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-[var(--primary)]">🧭 3. 現場測</div><div class="text-[var(--muted-foreground)] mt-0.5">3 張姿勢圖 30 秒找卡點</div></div>
-            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-[var(--primary)]">💪 4. 安全練</div><div class="text-[var(--muted-foreground)] mt-0.5">解卡＋穩定＋隨堂驗收</div></div>
+            <button type="button" data-jump-slide="1" class="text-left p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors"><div class="font-bold text-[var(--primary)]">🦴 1. 看結構 →</div><div class="text-[var(--muted-foreground)] mt-0.5">3 大地標・${L.muscles.length} 條核心肌・神經避雷</div></button>
+            <button type="button" data-jump-slide="4" class="text-left p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors"><div class="font-bold text-[var(--primary)]">⚙️ 2. 懂原理 →</div><div class="text-[var(--muted-foreground)] mt-0.5">${L.simLabel.split('（')[0]}互動＋動作對比</div></button>
+            <button type="button" data-jump-slide="6" class="text-left p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors"><div class="font-bold text-[var(--primary)]">🧭 3. 現場測 →</div><div class="text-[var(--muted-foreground)] mt-0.5">${L.tests.length} 招圖解快測，30 秒找卡點</div></button>
+            <button type="button" data-jump-slide="7" class="text-left p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors"><div class="font-bold text-[var(--primary)]">💪 4. 安全練 →</div><div class="text-[var(--muted-foreground)] mt-0.5">${L.drills.length} 招解卡穩定＋隨堂驗收</div></button>
           </div>
         </div>`;
       } else if (s === 1) {
@@ -1686,6 +1689,8 @@
         </div>`;
       }
 
+      const fvl = document.getElementById('footerVideoLink');
+      if (fvl) fvl.href = 'videos.html#' + L.id;
       document.getElementById('slideStage').innerHTML = html;
       bindEvents();
     }
@@ -1699,7 +1704,7 @@
         window.history.replaceState(null, '', '#' + LESSONS[state.lessonIdx].id);
         render();
       }));
-      document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => { state.slide = Number(b.dataset.goto); render(); }));
+      document.querySelectorAll('[data-goto], [data-jump-slide]').forEach(b => b.addEventListener('click', () => { state.slide = Number(b.dataset.goto ?? b.dataset.jumpSlide); render(); }));
       document.querySelectorAll('[data-midx]').forEach(b => b.addEventListener('click', () => { state.muscleIdx = Number(b.dataset.midx); render(); }));
       document.querySelectorAll('[data-selftest]').forEach(b => b.addEventListener('click', () => { state.selfTest = b.dataset.selftest; render(); }));
       document.querySelectorAll('[data-qidx]').forEach(b => b.addEventListener('click', () => { state.quizAns[LESSONS[state.lessonIdx].id] = Number(b.dataset.qidx); render(); }));

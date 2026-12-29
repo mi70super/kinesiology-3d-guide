@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨關節動作分析實驗室｜3D 實用肌動學</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b1120%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2218%22>⚙️</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b1120;
+      --foreground: #f3f4f6;
+      --card: #111827;
+      --border: #1f2937;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --muted-foreground: #9ca3af;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    input[type="range"] {
+      accent-color: #3b82f6;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Shared Global SVG Paint Server (Zero Duplicate IDs) -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#475569"/>
+        <stop offset="100%" stop-color="#1e293b"/>
+      </linearGradient>
+      <linearGradient id="muscG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#0284c7"/>
+      </linearGradient>
+      <linearGradient id="warnG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fbbf24"/>
+        <stop offset="100%" stop-color="#f97316"/>
+      </linearGradient>
+      <marker id="arrY" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L9,5 L0,9 z" fill="#fbbf24"/>
+      </marker>
+      <marker id="arrR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L9,5 L0,9 z" fill="#f87171"/>
+      </marker>
+      <marker id="arrG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L9,5 L0,9 z" fill="#34d399"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <div class="max-w-5xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-white flex items-center justify-center text-base font-bold">⚙️</div>
+        <div>
+          <div class="text-xs text-[var(--muted-foreground)]">3D 實用肌動學｜實戰動力鏈</div>
+          <h1 class="text-base sm:text-lg font-bold">跨關節動作分析實驗室</h1>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="class.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold">📖 互動課堂</a>
+        <a href="videos.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold">🎧 影音 Podcast</a>
+        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-[var(--primary)]/15 border border-[var(--primary)]/40 text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white font-semibold">🧊 3D 主系統</a>
+      </div>
+    </header>
+
+    <!-- 5 Movement Tabs -->
+    <nav id="moveTabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs"></nav>
+
+    <!-- Main Dynamic Content -->
+    <main id="labMain" class="space-y-4"></main>
+
+    <footer class="pt-2 pb-4 text-center text-[11px] text-[var(--muted-foreground)]/70">
+      © 2026 MI70 · 僅供個人學習，請勿商用
+    </footer>
+  </div>
+
+  <script>
+    const MOVES = [
+      {
+        id: 'squat',
+        icon: '🏋️',
+        name: '深蹲',
+        en: 'Back Squat',
+        chain: '足底 → 腳踝背屈 → 膝前移 → 髖屈曲 → 胸椎伸展',
+        summary: '深蹲不是只有腿在動，而是「重心垂直落在足中」的全身幾何平衡。只要腳踝或骨型比例改變，軀幹角度就會跟著連動調整。',
+        sliders: [
+          { key: 'depth', label: '下蹲深度', min: 0, max: 100, val: 85, unit: '%', hint: '0% 站姿 → 100% 全蹲' },
+          { key: 'ankle', label: '踝背屈活動度', min: 10, max: 40, val: 28, unit: '°', hint: '拉低體驗「腳踝卡住」的連鎖反應' },
+          { key: 'femur', label: '股骨比例', min: 0, max: 100, val: 50, unit: '', hint: '偏短 ← 中等 → 偏長股骨' }
+        ],
+        phases: [
+          {
+            title: '1. 離心下放（Eccentric）',
+            joints: '踝背屈 ＋ 膝屈曲 ＋ 髖屈曲',
+            muscles: '股四頭肌、臀大肌、內收大肌做「離心煞車」，核心 360° 腹內壓維持脊椎中立。',
+            cue: '吸氣撐滿腹內壓，髖與膝同步啟動，重心穩穩壓在足三角（大拇趾球＋小趾球＋腳跟）。'
+          },
+          {
+            title: '2. 底部轉換（Bottom / Hole）',
+            joints: '各關節達最大角度，短暫等長轉換',
+            muscles: '臀大肌與內收大肌處於高伸展張力（伸展-縮短循環 SSC），豎脊肌抗軀幹折疊。',
+            cue: '不要完全鬆掉砸到底；保持骨盆與肋骨對齊，順勢反彈起立。'
+          },
+          {
+            title: '3. 向心站起（Concentric）',
+            joints: '髖伸展 ＋ 膝伸展 ＋ 踝蹠屈回正',
+            muscles: '股四頭肌＋臀大肌＋內收大肌主力向心推進；上背肌群維持槓鈴穩固不前滾。',
+            cue: '腳掌均勻踩地，讓胸口與屁股以「相同速度」一起上升。'
+          }
+        ],
+        issues: [
+          {
+            symptom: '蹲到底部「屁股眨眼」（骨盆後傾）',
+            causes: [
+              '骨盆與股骨頭的先天骨型限制（髖臼較深或角度不同）',
+              '踝背屈受限導致身體往後倒，腰椎被迫彎曲找平衡',
+              '下蹲到最底時核心腹內壓鬆掉'
+            ],
+            note: '輕微骨盆後傾在無痛、低負荷下未必等於受傷，但大重量反覆負重腰屈需留意。',
+            links: [
+              { label: 'CH.7 骨盆與髖關節', href: 'class.html#pelvis_hip' },
+              { label: 'CH.9 小腿與腳踝', href: 'class.html#ankle_calf' },
+              { label: 'CH.6 腰椎與核心', href: 'class.html#lumbar_core' }
+            ]
+          },
+          {
+            symptom: '起身時「膝蓋微內扣」（Knee Valgus）',
+            causes: [
+              '大重量起立時內收大肌參與伸髖的常見動作策略',
+              '足弓塌陷或腳踝活動度不足造成脛骨連帶內轉',
+              '髖外旋肌群在高負荷下耐力不足（不等於單純臀中肌無力）'
+            ],
+            note: '先區分是「單純高強度微晃」還是「無控大幅內塌伴隨膝痛」。',
+            links: [
+              { label: 'CH.8 大腿與膝關節', href: 'class.html#knee_thigh' },
+              { label: 'CH.10 足底與腳趾', href: 'class.html#foot_toes' }
+            ]
+          },
+          {
+            symptom: '腳跟容易離地／軀幹前傾很多',
+            causes: [
+              '小腿與踝關節背屈角度受限，膝蓋推不出去',
+              '天生股骨較長（力學上本來就需要較多前傾才能維持重心在足中）',
+              '站距過窄或腳尖開角不適合自己的髖臼方向'
+            ],
+            note: '墊高腳跟（舉重鞋）或微調站距開角，通常立刻就能驗證是否為踝／骨型因素。',
+            links: [
+              { label: 'CH.9 小腿與腳踝', href: 'class.html#ankle_calf' },
+              { label: 'CH.7 骨盆與髖關節', href: 'class.html#pelvis_hip' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'deadlift',
+        icon: '⚡',
+        name: '硬舉',
+        en: 'Deadlift',
+        chain: '足底抓地 → 膝微屈 → 髖鉸鏈主導 → 腹內壓氣缸 → 背闊肌鎖槓',
+        summary: '硬舉的核心力學是「把槓鈴貼緊身體重心線」。槓鈴只要往前飄離小腿幾公分，腰椎承受的水平力臂就會大幅暴增。',
+        sliders: [
+          { key: 'lift', label: '拉起進度', min: 0, max: 100, val: 20, unit: '%', hint: '0% 地面起拉 → 100% 站直鎖定' },
+          { key: 'barDist', label: '槓鈴離小腿距離', min: 0, max: 12, val: 2, unit: ' cm', hint: '拉大觀察腰椎水平力臂暴增！' }
+        ],
+        phases: [
+          {
+            title: '1. 拉緊預張力（Pull the Slack）',
+            joints: '髖高度屈曲 ＋ 膝中度屈曲 ＋ 脊椎中立等長',
+            muscles: '背闊肌收緊把槓鈴拉向小腿，腿後肌群與臀大肌預先繃緊，核心建立 360° 腹內壓。',
+            cue: '先聽到槓片輕響「喀」一聲、把身體像弓一樣拉滿張力，再開始用腿蹬地。'
+          },
+          {
+            title: '2. 離地過膝（Break off Floor）',
+            joints: '膝伸展啟動 ＋ 維持軀幹角度不先翹屁股',
+            muscles: '股四頭肌啟動推離地面，背闊肌與斜方肌等長維持槓鈴緊貼腿前側。',
+            cue: '想像把地板「往腳下踩開」，不要急著用手或下背猛扯。'
+          },
+          {
+            title: '3. 過膝伸髖鎖定（Lockout）',
+            joints: '髖關節強力伸展至中立',
+            muscles: '臀大肌與腿後肌群向心收縮把骨盆往前送，核心與上背保持直立不後仰。',
+            cue: '夾臀把髖推向槓鈴即完成，不需要刻意往後仰壓迫腰椎。'
+          }
+        ],
+        issues: [
+          {
+            symptom: '拉完「下背比屁股跟大腿痠」',
+            causes: [
+              '起拉時槓鈴離小腿太遠，增加腰椎水平力臂負荷',
+              '腹內壓沒建立好或背闊肌沒收緊鎖槓',
+              '啟動時變成「先抬屁股」再用背硬扯（而非腿推＋伸髖）'
+            ],
+            note: '下背豎脊肌在硬舉本來就會大量等長出力，輕微疲勞正常；但若出現刺痛或單側痠麻須停止。',
+            links: [
+              { label: 'CH.6 腰椎與核心', href: 'class.html#lumbar_core' },
+              { label: 'CH.7 骨盆與髖關節', href: 'class.html#pelvis_hip' }
+            ]
+          },
+          {
+            symptom: '離地瞬間「屁股先翹高」（Stripper Pull）',
+            causes: [
+              '起始姿勢蹲太低，身體自動調整回它最有力的較高髖位',
+              '股四頭肌離地推力相對不足，身體改找腿後與下背代打',
+              '沒有先 Pull the Slack 就急著猛拉'
+            ],
+            note: '試著從較高一點的起始髖位開始，通常能讓槓鈴軌道更垂直順暢。',
+            links: [
+              { label: 'CH.8 大腿與膝關節', href: 'class.html#knee_thigh' },
+              { label: 'CH.7 骨盆與髖關節', href: 'class.html#pelvis_hip' }
+            ]
+          },
+          {
+            symptom: '過膝後上背容易圓掉／鎖不太住',
+            causes: [
+              '胸椎伸展耐力與上背（斜方肌／菱形肌）等長力量不足',
+              '握力先撐不住導致整條上肢張力漏掉'
+            ],
+            note: '上胸椎些微屈曲在高水準選手中常見，但腰椎段仍應盡量維持穩定控制。',
+            links: [
+              { label: 'CH.2 胸椎與上背', href: 'class.html#thoracic' },
+              { label: 'CH.5 手腕與握力', href: 'class.html#wrist_hand' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'overhead',
+        icon: '🙌',
+        name: '過頭舉',
+        en: 'Overhead Press / OHS',
+        chain: '核心抗反弓 → 胸椎伸展 → 肩胛上旋 → 盂肱外展 → 手腕中立承重',
+        summary: '雙手要輕鬆舉到正上方 180°，不只靠肩膀——需要「胸椎打開＋肩胛骨確實上旋」。只要胸椎卡住，腰椎就會被迫往前挺來湊角度！',
+        sliders: [
+          { key: 'armAng', label: '上舉角度', min: 90, max: 180, val: 175, unit: '°', hint: '90° 前舉 → 180° 正上方鎖定' },
+          { key: 'tSpine', label: '胸椎伸展活動度', min: 0, max: 100, val: 35, unit: '%', hint: '拉低看「胸椎卡住 → 腰椎反弓代償」' }
+        ],
+        phases: [
+          {
+            title: '1. 架槓啟動（Front Rack）',
+            joints: '手肘略微在槓前 ＋ 核心與臀部輕微收緊',
+            muscles: '前鋸肌與核心穩定肋骨位置，前三角肌準備發力。',
+            cue: '先吐氣把肋骨稍微下收對齊骨盆，不要還沒推就先挺腰。'
+          },
+          {
+            title: '2. 推過頭頂（Press & Scapular Upward Rotation）',
+            joints: '肩屈曲／外展 ＋ 肩胛骨同步上旋 ＋ 肘伸展',
+            muscles: '三角肌、肱三頭肌主力推舉；前鋸肌＋上下斜方肌力偶帶動肩胛骨上旋開出肩峰空間。',
+            cue: '槓鈴一過頭頂，頭與胸口微微往前「穿過窗戶」，讓槓回到耳後正上方。'
+          },
+          {
+            title: '3. 過頭鎖定（Overhead Lockout）',
+            joints: '手腕中立承重 ＋ 肘鎖定 ＋ 胸椎伸展 ＋ 核心防反弓',
+            muscles: '旋轉肌袖動態把肱骨頭居中，核心腹壁防止腰椎過度前凸。',
+            cue: '手臂貼近耳朵，感受重量順著「手腕 → 手肘 → 肩胛 → 核心」垂直傳進地板。'
+          }
+        ],
+        issues: [
+          {
+            symptom: '雙手一舉過頭「腰就反弓、肋骨外翻」',
+            causes: [
+              '胸椎伸展活動度不足，身體只好彎腰椎來讓手臂看起來垂直',
+              '背闊肌或胸小肌張力偏高，限制肩屈末端角度',
+              '核心前側（腹直肌／腹斜肌）沒有同步維持肋骨位置'
+            ],
+            note: '可先試背貼牆舉手測試，看手臂舉高時下背空隙會不會突然變大。',
+            links: [
+              { label: 'CH.2 胸椎與上背', href: 'class.html#thoracic' },
+              { label: 'CH.6 腰椎與核心', href: 'class.html#lumbar_core' }
+            ]
+          },
+          {
+            symptom: '舉到 60°–120° 肩前外側容易夾擠不適',
+            causes: [
+              '肩胛骨上旋太晚或不順，肩峰下空間相對吃緊',
+              '旋轉肌袖（棘下肌／小圓肌）負荷耐受不足',
+              '推舉軌道太偏前或負荷跳升太快'
+            ],
+            note: '出現明顯刺痛應先降重或改用中立握法啞鈴推舉，痛感持續請找專業評估。',
+            links: [
+              { label: 'CH.3 肩關節與肩胛', href: 'class.html#shoulder' }
+            ]
+          },
+          {
+            symptom: '手腕向後折太多會痠痛',
+            causes: [
+              '槓鈴壓在手指根部而非掌根（魚際上方），產生過大手腕背屈力臂',
+              '前臂與腕屈肌耐力不足'
+            ],
+            note: '讓槓鈴落在掌根靠近前臂骨頭正上方，能大幅減少手腕壓力。',
+            links: [
+              { label: 'CH.5 手腕與手掌', href: 'class.html#wrist_hand' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'pullup',
+        icon: '🧗',
+        name: '引體向上',
+        en: 'Pull-up',
+        chain: '手指握力 → 肘屈肌 → 肩伸／內收（背闊肌）→ 肩胛下壓後收 → 核心穩定',
+        summary: '引體向上常被練成「純二頭肌彎舉」，關鍵差在第一步有沒有先啟動「肩胛骨下壓＋後收」，把力量接進背闊肌與中下斜方肌。',
+        sliders: [
+          { key: 'pull', label: '拉起進度', min: 0, max: 100, val: 65, unit: '%', hint: '0% 懸吊 → 100% 下巴過槓' },
+          { key: 'scap', label: '肩胛下壓控制', min: 0, max: 100, val: 85, unit: '%', hint: '拉低對比「聳肩拉」vs「沉肩背闊發力」' }
+        ],
+        phases: [
+          {
+            title: '1. 底部肩胛啟動（Scapular Pull）',
+            joints: '肘仍伸直，肩胛骨先做「下壓＋微後收」',
+            muscles: '下斜方肌、背闊肌率先啟動，讓肩膀遠離耳朵。',
+            cue: '先不彎手肘，想像把單槓「往下壓進口袋」，身體會自然微升 3–5 公分。'
+          },
+          {
+            title: '2. 中段拉升（Mid-Pull）',
+            joints: '肩內收／伸展 ＋ 肘屈曲 ＋ 肩胛下旋',
+            muscles: '背闊肌、大圓肌、菱形肌主力拉升；肱肌與肱橈肌協助屈肘。',
+            cue: '想像把「兩邊手肘往身體兩側肋骨夾」，而不是拼命把下巴往前伸。'
+          },
+          {
+            title: '3. 頂部控制與離心下放（Eccentric）',
+            joints: '胸口靠近槓，控制性回到懸吊位',
+            muscles: '全背肌群與肘屈肌慢速離心控制（建立肌力最有效的區段）。',
+            cue: '下放至少控制 2 秒，避免直接自由落體甩到肩關節囊與手肘肌腱。'
+          }
+        ],
+        issues: [
+          {
+            symptom: '拉完「手臂超痠，但背幾乎沒感覺」',
+            causes: [
+              '少了底部肩胛下壓，一開始就靠彎手肘把身體扯上去',
+              '頂部過度聳肩、胸口含胸，背闊肌力線縮短不好出力',
+              '對新手而言，原本就是肘屈肌較先力竭（很正常，會隨訓練改善）'
+            ],
+            note: '加入「懸吊肩胛拉（Scapular Pull-up）」當熱身，背部感受度會差超多。',
+            links: [
+              { label: 'CH.3 肩關節與肩胛', href: 'class.html#shoulder' },
+              { label: 'CH.2 胸椎與上背', href: 'class.html#thoracic' }
+            ]
+          },
+          {
+            symptom: '手肘內側或外側拉完緊繃不適',
+            causes: [
+              '訓練量突然暴增，前臂屈肌／伸肌肌腱負荷過快',
+              '底部完全放掉用力「甩拉」，對肘關節肌腱造成高衝擊',
+              '握距過寬或固定正握角度讓前臂長期緊繃'
+            ],
+            note: '暫時改用「對握（掌心相對）」或吊環可大幅降低手肘扭轉壓力。',
+            links: [
+              { label: 'CH.4 上臂與手肘', href: 'class.html#elbow' },
+              { label: 'CH.5 手腕與手指', href: 'class.html#wrist_hand' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'running',
+        icon: '🏃',
+        name: '跑步步態',
+        en: 'Running Gait',
+        chain: '足底吸震 → 小腿阿基里斯腱儲能（SSC）→ 膝微屈緩衝 → 臀中肌穩骨盆 → 髖伸推進',
+        summary: '跑步本質上是一連串「單腳落地彈跳」。每一次著地都會承受約 2–3 倍體重的地面反作用力，靠足弓、跟腱彈性與臀部單腳穩定接住再彈出去。',
+        sliders: [
+          { key: 'gait', label: '步態週期', min: 0, max: 100, val: 35, unit: '%', hint: '0% 著地 → 35% 支撐吸震 → 65% 蹬離 → 90% 擺盪' },
+          { key: 'pelvis', label: '骨盆單腳穩定', min: 0, max: 100, val: 85, unit: '%', hint: '拉低觀察「對側骨盆掉落」如何帶動膝內扣' }
+        ],
+        phases: [
+          {
+            title: '1. 著地吸震（Initial Contact & Loading）',
+            joints: '足部微旋前吸震 ＋ 踝背屈 ＋ 膝微屈緩衝',
+            muscles: '脛前肌、比目魚肌、股四頭肌離心吸收衝擊；臀中肌等長穩住骨盆不向對側塌陷。',
+            cue: '落腳點盡量靠近身體重心正下方，避免跨步過大造成煞車效應。'
+          },
+          {
+            title: '2. 中期支撐與彈簧儲能（Mid-Stance / SSC）',
+            joints: '全身重量壓在單腳，阿基里斯腱與足底筋膜被拉長儲能',
+            muscles: '小腿三頭肌（特別是比目魚肌）承受高達數倍體重的負荷，跟腱像彈簧儲存彈性位能。',
+            cue: '維持高步頻與輕快觸地時間，善用肌腱彈性而非純靠肌肉硬撐。'
+          },
+          {
+            title: '3. 推蹬離地（Propulsion / Toe-off）',
+            joints: '大拇趾背屈啟動絞盤機制 ＋ 踝蹠屈 ＋ 髖伸展',
+            muscles: '小腿肌群與跟腱釋放彈性能量，臀大肌與腿後肌群向後推蹬推進。',
+            cue: '順著重心往前倒的節奏自然推離，大拇趾是最後離地的發力點。'
+          }
+        ],
+        issues: [
+          {
+            symptom: '跑久「膝蓋前側或外側」開始不適',
+            causes: [
+              '跑量或配速跳升太快，超過膝關節組織當下耐受度（最常見主因）',
+              '單腳落地時對側骨盆掉落較明顯，增加膝關節側向負荷',
+              '跨步過大（Overstriding）讓落地煞車衝擊集中在膝蓋'
+            ],
+            note: '適度把步頻微調高 5%–7% 搭配漸進式單腳肌力訓練，往往比拼命拉筋更有幫助。',
+            links: [
+              { label: 'CH.8 大腿與膝關節', href: 'class.html#knee_thigh' },
+              { label: 'CH.7 骨盆與髖關節', href: 'class.html#pelvis_hip' }
+            ]
+          },
+          {
+            symptom: '小腿緊繃、阿基里斯腱或足底發痠',
+            causes: [
+              '比目魚肌（屈膝提踵）與足底內在肌耐力跟不上目前跑量',
+              '突然大幅換穿低足跟差跑鞋或改前掌著地',
+              '大拇趾伸展活動度受限，影響推蹬時的絞盤穩定機制'
+            ],
+            note: '小腿在跑步承受極高負荷，「漸進負重提踵（直膝＋屈膝）」是跑者最划算的保險。',
+            links: [
+              { label: 'CH.9 小腿與腳踝', href: 'class.html#ankle_calf' },
+              { label: 'CH.10 足底與腳趾', href: 'class.html#foot_toes' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let curMoveId = 'squat';
+    let curPhaseIdx = 0;
+    const simState = {
+      depth: 85, ankle: 28, femur: 50,
+      lift: 20, barDist: 2,
+      armAng: 175, tSpine: 35,
+      pull: 65, scap: 85,
+      gait: 35, pelvis: 85
+    };
+
+    function getMove() {
+      return MOVES.find(m => m.id === curMoveId) || MOVES[0];
+    }
+
+    function drawSimulatorSVG(moveId) {
+      const s = simState;
+      if (moveId === 'squat') {
+        const d = s.depth / 100; // 0..1
+        const ankleRad = (s.ankle * d) * Math.PI / 180;
+        const shinLen = 70;
+        const femurLen = 64 + (s.femur / 100) * 22; // 64..86
+        const torsoLen = 78;
+        const ax = 155, ay = 205; // ankle over midfoot
+        const kx = ax + Math.sin(ankleRad) * shinLen;
+        const ky = ay - Math.cos(ankleRad) * shinLen;
+        // Hip goes back and down; longer femur or smaller ankle dorsiflexion pushes hip further back
+        const hipFlexDeg = 15 + d * (98 + (40 - s.ankle) * 0.65);
+        const femurAngFromVert = Math.min(84, (hipFlexDeg - s.ankle * d) * 0.85);
+        const fRad = femurAngFromVert * Math.PI / 180;
+        const hx = kx - Math.sin(fRad) * femurLen;
+        const hy = ky - Math.cos(fRad) * femurLen * (1 - d * 0.82);
+        // To keep barbell over midfoot (ax), shoulder must lean forward to x ≈ ax
+        const dxNeeded = Math.max(8, ax - hx);
+        const leanRad = Math.asin(Math.min(0.92, dxNeeded / torsoLen));
+        const torsoLeanDeg = Math.round(leanRad * 180 / Math.PI);
+        const sx = hx + Math.sin(leanRad) * torsoLen;
+        const sy = hy - Math.cos(leanRad) * torsoLen;
+        const hipMoment = Math.round(Math.abs(ax - hx));
+        const kneeMoment = Math.round(Math.abs(kx - ax));
+        const warnLean = torsoLeanDeg >= 48;
+        const statusText = warnLean
+          ? `軀幹前傾 ${torsoLeanDeg}°（踝受限或長股骨 → 重心逼迫前傾，髖主導／腰負荷上升）`
+          : `軀幹前傾 ${torsoLeanDeg}°（重心線穩落足中，膝與髖負荷分配均衡）`;
+
+        return {
+          svg: `
+            <line x1="28" y1="212" x2="292" y2="212" stroke="#334155" stroke-width="2"/>
+            <!-- Midfoot CoM Plumb Line -->
+            <line x1="${ax}" y1="24" x2="${ax}" y2="212" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>
+            <text x="${ax + 4}" y="34" fill="#34d399" font-size="9" font-weight="700">重心線（足中）</text>
+            <!-- Hip Moment Arm (horizontal bar-to-hip) -->
+            <line x1="${hx}" y1="${hy}" x2="${ax}" y2="${hy}" stroke="${warnLean ? '#fbbf24' : '#38bdf8'}" stroke-width="2" stroke-dasharray="3 2"/>
+            <!-- Foot -->
+            <line x1="${ax - 10}" y1="208" x2="${ax + 26}" y2="208" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+            <!-- Shin -->
+            <line x1="${ax}" y1="${ay}" x2="${kx}" y2="${ky}" stroke="url(#muscG)" stroke-width="10" stroke-linecap="round"/>
+            <!-- Femur -->
+            <line x1="${kx}" y1="${ky}" x2="${hx}" y2="${hy}" stroke="url(#muscG)" stroke-width="12" stroke-linecap="round"/>
+            <!-- Torso -->
+            <line x1="${hx}" y1="${hy}" x2="${sx}" y2="${sy}" stroke="${warnLean ? 'url(#warnG)' : 'url(#bodyG)'}" stroke-width="14" stroke-linecap="round"/>
+            <!-- Head -->
+            <circle cx="${sx + 7}" cy="${sy - 15}" r="11" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Barbell on upper back -->
+            <circle cx="${sx - 4}" cy="${sy + 2}" r="9" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5"/>
+            <circle cx="${sx - 4}" cy="${sy + 2}" r="2.5" fill="#38bdf8"/>
+            <!-- Joints -->
+            <circle cx="${ax}" cy="${ay}" r="4.5" fill="#f8fafc"/>
+            <circle cx="${kx}" cy="${ky}" r="5" fill="#f8fafc"/>
+            <circle cx="${hx}" cy="${hy}" r="5.5" fill="${warnLean ? '#fbbf24' : '#38bdf8'}"/>
+            <!-- Readout Pills -->
+            <text x="16" y="22" fill="#94a3b8" font-size="9">📐 示意力學模型</text>
+            <text x="16" y="232" fill="#7dd3fc" font-size="9.5" font-weight="700">髖水平力臂示意：${hipMoment} ｜ 膝前移示意：${kneeMoment}</text>
+          `,
+          status: statusText,
+          warn: warnLean
+        };
+      }
+
+      if (moveId === 'deadlift') {
+        const l = s.lift / 100; // 0 bottom -> 1 lockout
+        const ax = 160, ay = 205;
+        const barX = ax + 14 + s.barDist * 3.4; // bar drifts away from shins
+        const barY = 194 - l * 74;
+        const kx = ax + (1 - l) * 18;
+        const ky = ay - 64;
+        const hx = kx - (1 - l) * 62;
+        const hy = ky - 18 - l * 46;
+        const sx = hx + (1 - l) * 58;
+        const sy = hy - (38 + l * 40);
+        const momentPx = Math.round(Math.abs(barX - hx));
+        const warnBar = s.barDist >= 6 && l < 0.75;
+        const statusText = warnBar
+          ? `槓鈴偏離小腿 ${s.barDist} cm → 腰椎水平力臂明顯放大！請收緊背闊肌把槓貼近小腿。`
+          : `槓鈴貼近小腿（+${s.barDist} cm）→ 水平力臂最短，髖鉸鏈效率最高。`;
+
+        return {
+          svg: `
+            <line x1="24" y1="212" x2="296" y2="212" stroke="#334155" stroke-width="2"/>
+            <!-- Horizontal Moment Arm from Hip to Bar -->
+            <line x1="${hx}" y1="${hy}" x2="${barX}" y2="${hy}" stroke="${warnBar ? '#f87171' : '#38bdf8'}" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <line x1="${barX}" y1="${hy}" x2="${barX}" y2="${barY}" stroke="${warnBar ? '#f87171' : '#38bdf8'}" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.7"/>
+            <text x="${(hx + barX) / 2}" y="${hy - 7}" text-anchor="middle" fill="${warnBar ? '#f87171' : '#7dd3fc'}" font-size="9.5" font-weight="700">腰/髖水平力臂示意</text>
+            <!-- Foot -->
+            <line x1="${ax - 10}" y1="208" x2="${ax + 24}" y2="208" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+            <!-- Shin & Femur -->
+            <line x1="${ax}" y1="${ay}" x2="${kx}" y2="${ky}" stroke="url(#muscG)" stroke-width="10" stroke-linecap="round"/>
+            <line x1="${kx}" y1="${ky}" x2="${hx}" y2="${hy}" stroke="url(#muscG)" stroke-width="12" stroke-linecap="round"/>
+            <!-- Torso -->
+            <line x1="${hx}" y1="${hy}" x2="${sx}" y2="${sy}" stroke="${warnBar ? 'url(#warnG)' : 'url(#bodyG)'}" stroke-width="14" stroke-linecap="round"/>
+            <!-- Arm holding bar -->
+            <line x1="${sx}" y1="${sy + 2}" x2="${barX}" y2="${barY}" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+            <!-- Head -->
+            <circle cx="${sx + 10}" cy="${sy - 12}" r="10.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Barbell Plate -->
+            <circle cx="${barX}" cy="${barY}" r="16" fill="#0f172a" stroke="${warnBar ? '#f87171' : '#34d399'}" stroke-width="3"/>
+            <circle cx="${barX}" cy="${barY}" r="3.5" fill="#f8fafc"/>
+            <!-- Joints -->
+            <circle cx="${hx}" cy="${hy}" r="5.5" fill="${warnBar ? '#f87171' : '#38bdf8'}"/>
+            <text x="16" y="22" fill="#94a3b8" font-size="9">📐 示意力學模型</text>
+            <text x="16" y="232" fill="${warnBar ? '#fca5a5' : '#7dd3fc'}" font-size="9.5" font-weight="700">相對力臂指標：${momentPx}（越靠近小腿越省腰力）</text>
+          `,
+          status: statusText,
+          warn: warnBar
+        };
+      }
+
+      if (moveId === 'overhead') {
+        const armProgress = (s.armAng - 90) / 90; // 0..1
+        const tMob = s.tSpine / 100; // 0 stiff -> 1 mobile
+        const compArch = Math.max(0, (1 - tMob) * armProgress); // 0..1 lumbar arch compensation
+        const px = 155, py = 198; // pelvis
+        const midX = px + compArch * 18; // lumbar pushes forward (rib flare!)
+        const midY = 154;
+        const sx = px + compArch * 5;
+        const sy = 112;
+        // Arm angle relative to vertical up: stiff t-spine tilts arm slightly forward unless compensated
+        const forwardTilt = (1 - tMob) * 14 * armProgress;
+        const rad = (180 - s.armAng + forwardTilt) * Math.PI / 180;
+        const armLen = 68;
+        const handX = sx + Math.sin(rad) * armLen;
+        const handY = sy - Math.cos(rad) * armLen;
+        const warnArch = compArch > 0.45;
+        const statusText = warnArch
+          ? '胸椎伸展不足 → 舉到頭頂時「腰椎代償反弓＋肋骨外翻」！先練胸椎伸展與核心吐氣下壓肋骨。'
+          : '胸椎伸展充足 → 肩胛順利上旋，槓鈴輕鬆對齊耳後，腰椎保持中立！';
+
+        return {
+          svg: `
+            <line x1="30" y1="210" x2="290" y2="210" stroke="#334155" stroke-width="2"/>
+            <line x1="${px}" y1="24" x2="${px}" y2="210" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.6"/>
+            <!-- Legs -->
+            <line x1="${px}" y1="${py}" x2="${px}" y2="206" stroke="#475569" stroke-width="12" stroke-linecap="round"/>
+            <!-- Curved Spine / Torso (shows lumbar hyperextension when compArch is high) -->
+            <path d="M${px},${py} Q${midX},${midY} ${sx},${sy}" fill="none" stroke="${warnArch ? 'url(#warnG)' : 'url(#bodyG)'}" stroke-width="16" stroke-linecap="round"/>
+            ${warnArch ? `<circle cx="${midX}" cy="${midY}" r="11" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="3 2"/><text x="${midX + 16}" y="${midY + 4}" fill="#fca5a5" font-size="9.5" font-weight="700">← 腰椎反弓＋肋骨外翻</text>` : `<text x="${px + 18}" y="${midY + 4}" fill="#34d399" font-size="9.5" font-weight="700">✓ 肋骨對齊核心中立</text>`}
+            <!-- Head -->
+            <circle cx="${sx + 4}" cy="${sy - 18}" r="11" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Arm -->
+            <line x1="${sx}" y1="${sy}" x2="${handX}" y2="${handY}" stroke="url(#muscG)" stroke-width="9" stroke-linecap="round"/>
+            <!-- Barbell -->
+            <circle cx="${handX}" cy="${handY}" r="9" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5"/>
+            <text x="16" y="22" fill="#94a3b8" font-size="9">📐 示意力學模型</text>
+            <text x="16" y="232" fill="${warnArch ? '#fca5a5' : '#7dd3fc'}" font-size="9.5" font-weight="700">手臂角度：${s.armAng}° ｜ 胸椎活動度：${s.tSpine}%</text>
+          `,
+          status: statusText,
+          warn: warnArch
+        };
+      }
+
+      if (moveId === 'pullup') {
+        const p = s.pull / 100; // 0 hang -> 1 top
+        const scapGood = s.scap / 100; // 0 shrug -> 1 depressed/retracted
+        const barY = 34;
+        const bodyY = 148 - p * 68; // torso rises toward bar
+        const shY = bodyY - 24 - (1 - scapGood) * 14; // shoulders shrug up if scapGood is low!
+        const lHandX = 96, rHandX = 224;
+        const lShX = 132, rShX = 188;
+        const lElbX = lHandX - p * 18, lElbY = (barY + shY) / 2 + p * 22;
+        const rElbX = rHandX + p * 18, rElbY = (barY + shY) / 2 + p * 22;
+        const warnShrug = scapGood < 0.45;
+        const statusText = warnShrug
+          ? '肩胛聳起沒下壓 → 上斜方與手臂（二頭肌）代打居多，背闊肌感受度偏弱！'
+          : '肩胛確實下壓後收 → 手肘朝肋骨拉動，背闊肌與中下斜方肌主導發力！';
+
+        return {
+          svg: `
+            <!-- Pull-up Bar -->
+            <line x1="40" y1="${barY}" x2="280" y2="${barY}" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <!-- Head (Back View) -->
+            <circle cx="160" cy="${bodyY - 46}" r="13" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Arms -->
+            <polyline points="${lHandX},${barY} ${lElbX},${lElbY} ${lShX},${shY}" fill="none" stroke="${warnShrug ? 'url(#warnG)' : 'url(#muscG)'}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="${rHandX},${barY} ${rElbX},${rElbY} ${rShX},${shY}" fill="none" stroke="${warnShrug ? 'url(#warnG)' : 'url(#muscG)'}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Torso Back View -->
+            <path d="M${lShX},${shY} L${rShX},${shY} L178,${bodyY + 42} L142,${bodyY + 42} Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Scapulae (Triangles on Back) -->
+            <polygon points="${lShX + 6},${shY + 6} ${lShX + 22},${shY + 8} ${lShX + 16},${shY + 28}" fill="${warnShrug ? '#fbbf24' : '#38bdf8'}" opacity="0.9"/>
+            <polygon points="${rShX - 6},${shY + 6} ${rShX - 22},${shY + 8} ${rShX - 16},${shY + 28}" fill="${warnShrug ? '#fbbf24' : '#38bdf8'}" opacity="0.9"/>
+            <!-- Scapula depression arrows -->
+            ${!warnShrug ? `<line x1="146" y1="${shY + 26}" x2="146" y2="${shY + 44}" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrG)"/><line x1="174" y1="${shY + 26}" x2="174" y2="${shY + 44}" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrG)"/>` : `<text x="160" y="${shY - 6}" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">⚠ 聳肩代償</text>`}
+            <text x="16" y="22" fill="#94a3b8" font-size="9">📐 背面示意模型</text>
+            <text x="16" y="232" fill="${warnShrug ? '#fbbf24' : '#34d399'}" font-size="9.5" font-weight="700">拉起：${s.pull}% ｜ 肩胛下壓控制：${s.scap}%</text>
+          `,
+          status: statusText,
+          warn: warnShrug
+        };
+      }
+
+      // Running Gait
+      const g = s.gait / 100; // 0 contact -> 0.35 mid-stance -> 0.65 toe-off -> 1 swing
+      const pelvStab = s.pelvis / 100;
+      const dropDeg = Math.round((1 - pelvStab) * 14);
+      const warnDrop = dropDeg >= 7;
+      // Compute side-view stance leg positions
+      const hx = 128, hy = 112 + Math.sin(g * Math.PI) * 10;
+      const thighAng = (0.45 - g * 1.15); // forward at contact -> backward at toe-off
+      const kneeBend = g < 0.5 ? (0.28 + Math.sin(g * Math.PI * 2) * 0.25) : 0.35;
+      const kx = hx + Math.sin(thighAng) * 48;
+      const ky = hy + Math.cos(thighAng) * 48;
+      const ax = kx + Math.sin(thighAng - kneeBend) * 48;
+      const ay = Math.min(204, ky + Math.cos(thighAng - kneeBend) * 48);
+      const phaseName = g < 0.2 ? '著地吸震' : (g < 0.55 ? '中期支撐（跟腱 SSC 儲能）' : (g < 0.8 ? '推蹬離地（大拇趾絞盤）' : '騰空擺盪'));
+      const statusText = warnDrop
+        ? `${phaseName}｜單腳骨盆側傾約 ${dropDeg}° → 膝蓋承受較多內扣力矩！建議強化臀中肌單腳穩定。`
+        : `${phaseName}｜骨盆保持水平穩定，足弓與阿基里斯腱有效儲能回彈！`;
+
+      return {
+        svg: `
+          <line x1="20" y1="208" x2="215" y2="208" stroke="#334155" stroke-width="2"/>
+          <!-- Side-View Runner -->
+          <circle cx="${hx + 10}" cy="${hy - 62}" r="10.5" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="${hx}" y1="${hy}" x2="${hx + 8}" y2="${hy - 48}" stroke="url(#bodyG)" stroke-width="13" stroke-linecap="round"/>
+          <!-- Stance Leg -->
+          <polyline points="${hx},${hy} ${kx},${ky} ${ax},${ay}" fill="none" stroke="url(#muscG)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="${ax - 6}" y1="${ay + 2}" x2="${ax + 16}" y2="${ay + 2}" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+          ${g < 0.72 ? `<line x1="${ax}" y1="206" x2="${ax - 6}" y2="162" stroke="#34d399" stroke-width="2.4" marker-end="url(#arrG)"/><text x="${ax + 10}" y="182" fill="#34d399" font-size="8.5" font-weight="700">地面反作用力</text>` : ''}
+          <!-- Mini Front-View Pelvis Stability Indicator on Right -->
+          <rect x="224" y="42" width="84" height="148" rx="10" fill="#0f172a" stroke="#1f2937"/>
+          <text x="266" y="58" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="700">正面骨盆穩定</text>
+          <g transform="rotate(${dropDeg} 266 96)">
+            <rect x="242" y="90" width="48" height="12" rx="6" fill="${warnDrop ? '#fbbf24' : '#38bdf8'}"/>
+          </g>
+          <line x1="252" y1="102" x2="${252 + dropDeg * 0.8}" y2="146" stroke="${warnDrop ? '#f87171' : '#38bdf8'}" stroke-width="6" stroke-linecap="round"/>
+          <line x1="${252 + dropDeg * 0.8}" y1="146" x2="252" y2="178" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+          <text x="266" y="176" text-anchor="middle" fill="${warnDrop ? '#fca5a5' : '#34d399'}" font-size="8.5" font-weight="700">${warnDrop ? '⚠ 骨盆微掉' : '✓ 水平穩定'}</text>
+          <text x="16" y="22" fill="#94a3b8" font-size="9">📐 步態示意模型</text>
+          <text x="16" y="232" fill="#7dd3fc" font-size="9.5" font-weight="700">目前階段：${phaseName}</text>
+        `,
+        status: statusText,
+        warn: warnDrop
+      };
+    }
+
+    function renderTabs() {
+      document.getElementById('moveTabs').innerHTML = MOVES.map(m => {
+        const on = m.id === curMoveId;
+        return `<button type="button" data-mid="${m.id}" class="px-3 py-2.5 rounded-xl border text-left transition-colors ${on ? 'bg-[var(--primary)]/15 border-[var(--primary)] ring-1 ring-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]'}">
+          <div class="font-bold text-sm">${m.icon} ${m.name}</div>
+          <div class="text-[10px] text-[var(--muted-foreground)] truncate">${m.en}</div>
+        </button>`;
+      }).join('');
+      document.querySelectorAll('[data-mid]').forEach(b => b.addEventListener('click', () => {
+        curMoveId = b.dataset.mid;
+        curPhaseIdx = 0;
+        try { history.replaceState(null, '', '#' + curMoveId); } catch (e) {}
+        renderAll();
+      }));
+    }
+
+    function updateSimOnly() {
+      const res = drawSimulatorSVG(curMoveId);
+      const svgEl = document.getElementById('simSvg');
+      const stEl = document.getElementById('simStatus');
+      if (svgEl) svgEl.innerHTML = res.svg;
+      if (stEl) {
+        stEl.textContent = res.status;
+        stEl.className = res.warn
+          ? 'p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-300 text-xs font-semibold'
+          : 'p-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs font-semibold';
+      }
+    }
+
+    function renderAll() {
+      renderTabs();
+      const m = getMove();
+      const res = drawSimulatorSVG(m.id);
+      const p = m.phases[curPhaseIdx] || m.phases[0];
+
+      document.getElementById('labMain').innerHTML = `
+        <!-- Overview + Interactive Simulator -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+          <div>
+            <div class="text-xs font-mono text-[var(--primary)] font-bold">${m.en} · 動力鏈傳遞</div>
+            <h2 class="text-lg sm:text-xl font-bold mt-0.5">${m.icon} ${m.name}：跨關節連動分析</h2>
+            <div class="mt-2 inline-block px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-sky-300 font-semibold">${m.chain}</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-2 leading-relaxed">${m.summary}</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-7 bg-[#080e1a] border border-[var(--border)] rounded-xl p-2">
+              <svg id="simSvg" viewBox="0 0 320 242" class="w-full h-auto block">${res.svg}</svg>
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              ${m.sliders.map(sl => `
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold">${sl.label}</span>
+                    <span id="lbl_${sl.key}" class="font-mono font-bold text-[var(--primary)]">${simState[sl.key]}${sl.unit}</span>
+                  </div>
+                  <input type="range" data-skey="${sl.key}" data-unit="${sl.unit}" min="${sl.min}" max="${sl.max}" value="${simState[sl.key]}" class="w-full cursor-pointer" />
+                  <div class="text-[11px] text-[var(--muted-foreground)]">${sl.hint}</div>
+                </div>
+              `).join('')}
+              <div id="simStatus" class="${res.warn ? 'p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-300 text-xs font-semibold' : 'p-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs font-semibold'}">${res.status}</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Phase Breakdown -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold">🔄 分階段肌群與關節分工</h3>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              ${m.phases.map((ph, i) => `<button type="button" data-pidx="${i}" class="px-2.5 py-1 rounded-lg border font-semibold ${i === curPhaseIdx ? 'bg-[var(--primary)] border-[var(--primary)] text-white' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]'}">${ph.title.split('（')[0]}</button>`).join('')}
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2 text-xs sm:text-sm">
+            <div class="font-bold text-sky-300">${p.title}</div>
+            <div><span class="text-[var(--muted-foreground)] font-semibold">關節動作：</span>${p.joints}</div>
+            <div><span class="text-[var(--muted-foreground)] font-semibold">肌群分工：</span>${p.muscles}</div>
+            <div class="pt-1 border-t border-[var(--border)] text-emerald-300"><span class="font-bold">💡 動作提示：</span>${p.cue}</div>
+          </div>
+        </section>
+
+        <!-- Compensation Detective -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold">🔍 常見卡關偵探（多因思考・一鍵回課堂解卡）</h3>
+            <span class="text-[11px] text-[var(--muted-foreground)]">動作差異不等於錯誤，先看多重可能原因</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${m.issues.map(iss => `
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2 text-xs">
+                <div class="font-bold text-sm text-amber-300">❓ ${iss.symptom}</div>
+                <ul class="list-disc pl-4 space-y-1 text-[var(--foreground)]/90">
+                  ${iss.causes.map(c => `<li>${c}</li>`).join('')}
+                </ul>
+                <div class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">📌 ${iss.note}</div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${iss.links.map(lk => `<a href="${lk.href}" class="px-2.5 py-1 rounded-lg bg-[var(--primary)]/15 border border-[var(--primary)]/40 text-sky-300 hover:bg-[var(--primary)] hover:text-white font-semibold">📖 ${lk.label} →</a>`).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      let rafPending = false;
+      document.querySelectorAll('input[data-skey]').forEach(inp => {
+        inp.addEventListener('input', e => {
+          const k = e.target.dataset.skey;
+          const u = e.target.dataset.unit;
+          simState[k] = Number(e.target.value);
+          const lbl = document.getElementById('lbl_' + k);
+          if (lbl) lbl.textContent = simState[k] + u;
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(() => { rafPending = false; updateSimOnly(); });
+          }
+        });
+      });
+      document.querySelectorAll('[data-pidx]').forEach(b => b.addEventListener('click', () => {
+        curPhaseIdx = Number(b.dataset.pidx);
+        renderAll();
+      }));
+    }
+
+    const h = (location.hash || '').replace('#', '').trim();
+    if (MOVES.some(m => m.id === h)) curMoveId = h;
+    renderAll();
+  </script>
+</body>
+</html>
