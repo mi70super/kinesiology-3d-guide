@@ -804,12 +804,29 @@
           <circle cx="292" cy="108" r="9" fill="#f87171" opacity="0.75"/>
           <text x="270" y="144" text-anchor="middle" fill="#f87171" font-size="9.5">折腕硬扯・肘腱超載</text>`;
       } else if (id === 'wrist_hand') {
-        // Forearm + Wrist straight vs bent back 90 deg
-        art = `<line x1="90" y1="138" x2="90" y2="62" stroke="#34d399" stroke-width="12" stroke-linecap="round"/>
-          <circle cx="90" cy="52" r="11" fill="#fbbf24"/><text x="90" y="150" text-anchor="middle" fill="#94a3b8" font-size="9.5">垂直傳力最省腕</text>
-          <line x1="264" y1="138" x2="264" y2="76" stroke="#cbd5e1" stroke-width="12" stroke-linecap="round"/>
-          <line x1="264" y1="76" x2="306" y2="70" stroke="#f87171" stroke-width="11" stroke-linecap="round"/>
-          <circle cx="302" cy="58" r="11" fill="#fbbf24"/><circle cx="264" cy="76" r="8" fill="#f87171" opacity="0.7"/>`;
+        // Real Side-View Barbell Grip: Straight Neutral Fist over Forearm vs Wrist Bent Back 90°!
+        art = `<!-- Left: Neutral Fist Holding Barbell Directly Over Forearm -->
+          <line x1="90" y1="36" x2="90" y2="144" stroke="#34d399" stroke-dasharray="3 3" opacity="0.6"/>
+          <path d="M80,142 L82,78 L98,78 L100,142 Z" fill="url(#bodyG)" stroke="#34d399" stroke-width="1.5"/>
+          <!-- Sculpted Fist Wrapping Around Barbell -->
+          <rect x="75" y="48" width="30" height="32" rx="10" fill="url(#bodyG)" stroke="#34d399" stroke-width="1.6"/>
+          <path d="M78,56 L102,56 M78,64 L102,64" stroke="#94a3b8" stroke-width="1.2"/>
+          <!-- Barbell Cross-Section sitting directly over wrist center -->
+          <circle cx="90" cy="52" r="11" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/>
+          <text x="90" y="55" text-anchor="middle" fill="#0f172a" font-size="8" font-weight="800">槓</text>
+          <text x="136" y="68" text-anchor="middle" fill="#34d399" font-size="9">中立握拳</text>
+          <text x="90" y="152" text-anchor="middle" fill="#34d399" font-size="9.5">垂直傳力・不折腕</text>
+          <!-- Right: Wrist Hyperextended Back 90° Under Barbell -->
+          <path d="M242,142 L244,82 L260,82 L262,142 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
+          <!-- Hand bent sharply backward to the right -->
+          <path d="M246,84 L298,74 C306,72 308,84 298,88 L250,94 Z" fill="url(#bodyG)" stroke="#f87171" stroke-width="1.6"/>
+          <!-- Barbell sitting far off forearm axis -->
+          <circle cx="288" cy="64" r="11" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/>
+          <text x="288" y="67" text-anchor="middle" fill="#0f172a" font-size="8" font-weight="800">槓</text>
+          <!-- Red bend stress warning at wrist crease -->
+          <circle cx="252" cy="84" r="9" fill="#f87171" opacity="0.75"/>
+          <text x="218" y="88" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">折壓!</text>
+          <text x="272" y="152" text-anchor="middle" fill="#f87171" font-size="9.5">重量偏離軸線・傷腕</text>`;
       } else if (id === 'knee_thigh') {
         // Front view leg alignment straight vs valgus inward
         art = `<line x1="90" y1="36" x2="90" y2="142" stroke="#34d399" stroke-width="12" stroke-linecap="round"/>
