@@ -64,6 +64,9 @@
           <button id="toggleCourseMenu" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold transition-colors">
             📚 部位
           </button>
+          <button id="openGlossaryBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold transition-colors">
+            📖 名詞白話
+          </button>
           <a href="lab.html" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold transition-colors">
             ⚙️ 動作實驗室
           </a>
@@ -105,6 +108,26 @@
   </div>
 
   
+  <div id="glossaryModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full max-h-[82vh] overflow-y-auto p-4 sm:p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
+        <div class="font-bold text-sm sm:text-base">📖 肌動學常見名詞大白話（10 秒速查）</div>
+        <button id="closeGlossaryBtn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold hover:border-[var(--primary)]">✕ 關閉</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-sky-300">背屈 / 蹠屈</div><div class="text-[var(--muted-foreground)] mt-0.5">腳尖往自己勾＝背屈（深蹲需要）；踮腳尖踩油門＝蹠屈。</div></div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-sky-300">內旋 / 外旋</div><div class="text-[var(--muted-foreground)] mt-0.5">關節往身體中線轉＝內旋；往外轉開（如盤腿）＝外旋。</div></div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-sky-300">內翻 / 外翻</div><div class="text-[var(--muted-foreground)] mt-0.5">腳底板往內翻＝內翻（常見翻船扭傷）；往小趾側推開＝外翻。</div></div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-sky-300">旋前 / 旋後</div><div class="text-[var(--muted-foreground)] mt-0.5">前臂掌心朝下（或足弓吸震微塌）＝旋前；掌心朝上（或足弓拱起）＝旋後。</div></div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-sky-300">肩胛上旋</div><div class="text-[var(--muted-foreground)] mt-0.5">舉手過頭時，肩胛骨下角要順勢往腋下外轉，幫肩膀騰出空間。</div></div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-sky-300">骨盆前傾 / 後傾</div><div class="text-[var(--muted-foreground)] mt-0.5">把骨盆想像成水盆：水往前倒（翹屁股）＝前傾；往後倒（夾尾巴）＝後傾。</div></div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-sky-300">向心 / 離心 / 等長</div><div class="text-[var(--muted-foreground)] mt-0.5">肌肉縮短舉起＝向心；拉長煞車慢放＝離心；不動硬撐＝等長。</div></div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-sky-300">360° 腹內壓</div><div class="text-[var(--muted-foreground)] mt-0.5">吸氣把肚子與側腰像氣球一樣四面撐緊，幫脊椎穿上天然護腰。</div></div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-sky-300">絞盤機制</div><div class="text-[var(--muted-foreground)] mt-0.5">跑步推蹬大拇趾翹起時，足底筋膜被拉緊讓足弓自動變硬好發力。</div></div>
+        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><div class="font-bold text-sky-300">開放鏈 / 閉鎖鏈</div><div class="text-[var(--muted-foreground)] mt-0.5">手腳懸空自由動（踢腿）＝開放鏈；手腳踩地／撐地（深蹲）＝閉鎖鏈。</div></div>
+      </div>
+    </div>
+  </div>
   <footer class="max-w-5xl mx-auto px-4 pt-2 pb-6 text-center text-[11px] text-[var(--muted-foreground)] opacity-70">© 2026 MI70 · 僅供個人學習，請勿商用</footer>
 
   <script>
@@ -1570,13 +1593,17 @@
 
       let html = '';
       if (s === 0) {
-        // SLIDE 1: VISUAL COVER
-        html = `<div class="slide-enter my-auto space-y-5 py-1">
+        // SLIDE 1: CLEAR VISUAL OVERVIEW MAP
+        const kwPills = [...L.landmarks.slice(0, 2).map(x => '🦴 ' + x.zh), ...L.muscles.slice(0, 3).map(x => '💪 ' + x.zh.split('（')[0])];
+        html = `<div class="slide-enter my-auto space-y-4 py-1">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-bold">第 ${L.num} 課｜${L.name} ${spk(L.en)}</div>
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div class="md:col-span-7 space-y-2.5">
+            <div class="md:col-span-7 space-y-3">
               <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">${L.title}</h2>
               <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${L.subtitle}</p>
+              <div class="flex flex-wrap gap-1.5 pt-0.5 text-[11px]">
+                ${kwPills.map(k => `<span class="px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-sky-300 font-semibold">${k}</span>`).join('')}
+              </div>
             </div>
             <div class="md:col-span-5 rounded-2xl overflow-hidden border border-[var(--border)] bg-[#0e1625]">
               <img src="${STUDIO_IMGS[L.heroImg]}" alt="${L.name} 3D 解剖圖" class="w-full h-52 object-cover block" />
@@ -1590,11 +1617,18 @@
           </div>
         </div>`;
       } else if (s === 1) {
-        // SLIDE 2: BONE LANDMARKS
+        // SLIDE 2: BONE LANDMARKS (Toggleable 3D Studio Render vs Landmark Schematic!)
+        const show3d = state.boneView === '3d';
         html = `<div class="slide-enter space-y-4">
-          <div><div class="text-xs font-bold text-[var(--primary)]">Part 1｜認識結構（1/3）</div><h2 class="text-xl sm:text-2xl font-bold mt-0.5">${L.boneTitle}</h2></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><div class="text-xs font-bold text-[var(--primary)]">Part 1｜認識結構（1/3）</div><h2 class="text-xl sm:text-2xl font-bold mt-0.5">${L.boneTitle}</h2></div>
+            <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
+              <button type="button" data-bone-view="svg" class="px-2.5 py-1 rounded-md font-semibold ${!show3d ? 'bg-[var(--primary)] text-white' : 'text-[var(--muted-foreground)]'}">📐 地標簡圖</button>
+              <button type="button" data-bone-view="3d" class="px-2.5 py-1 rounded-md font-semibold ${show3d ? 'bg-[var(--primary)] text-white' : 'text-[var(--muted-foreground)]'}">🖼️ 寫實 3D 圖</button>
+            </div>
+          </div>
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-            <div class="md:col-span-7">${svgBoneDiagram(L.id)}</div>
+            <div class="md:col-span-7">${show3d ? `<div class="rounded-xl overflow-hidden border border-sky-500/25 bg-[#080f1d]"><img src="${STUDIO_IMGS[L.heroImg]}" alt="${L.name} 3D 解剖圖" class="w-full h-64 object-cover block"/></div>` : svgBoneDiagram(L.id)}</div>
             <div class="md:col-span-5 space-y-2.5 text-xs">
               <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
                 <div class="font-bold text-sm">對照左圖 3 大地標</div>
@@ -1758,6 +1792,7 @@
       document.querySelectorAll('[data-selftest]').forEach(b => b.addEventListener('click', () => { state.selfTest = b.dataset.selftest; render(); }));
       document.querySelectorAll('[data-qidx]').forEach(b => b.addEventListener('click', () => { state.quizAns[LESSONS[state.lessonIdx].id] = Number(b.dataset.qidx); render(); }));
       document.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); speakEn(b.dataset.speak); }));
+      document.querySelectorAll('[data-bone-view]').forEach(b => b.addEventListener('click', () => { state.boneView = b.dataset.boneView; render(); }));
 
       const L = LESSONS[state.lessonIdx];
       let simRaf = 0;
@@ -1784,6 +1819,10 @@
     }
 
     document.getElementById('toggleCourseMenu').addEventListener('click', () => { state.menuOpen = !state.menuOpen; render(); });
+    const glModal = document.getElementById('glossaryModal');
+    document.getElementById('openGlossaryBtn').addEventListener('click', () => glModal.classList.remove('hidden'));
+    document.getElementById('closeGlossaryBtn').addEventListener('click', () => glModal.classList.add('hidden'));
+    glModal.addEventListener('click', e => { if (e.target === glModal) glModal.classList.add('hidden'); });
     document.getElementById('prevBtn').addEventListener('click', () => { if (state.slide > 0) { state.slide--; render(); } });
     document.getElementById('nextBtn').addEventListener('click', () => {
       if (state.slide < SLIDE_LABELS.length - 1) {
