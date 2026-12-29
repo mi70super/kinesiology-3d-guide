@@ -1594,7 +1594,7 @@
       let html = '';
       if (s === 0) {
         // SLIDE 1: CLEAR VISUAL OVERVIEW MAP
-        const kwPills = [...L.landmarks.slice(0, 2).map(x => '🦴 ' + x.zh), ...L.muscles.slice(0, 3).map(x => '💪 ' + x.zh.split('（')[0])];
+        const kwPills = [...L.landmarks.slice(0, 2).map(x => '🦴 ' + x.zh), ...L.muscles.slice(0, 3).map(x => '💪 ' + x.tab)];
         html = `<div class="slide-enter my-auto space-y-4 py-1">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-bold">第 ${L.num} 課｜${L.name} ${spk(L.en)}</div>
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
