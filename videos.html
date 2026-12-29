@@ -79,14 +79,15 @@
         <!-- Companion Podcast Audio Bar (Continuous Auto-Play + Lock-Screen Media Session!) -->
         <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-semibold text-[var(--foreground)]">🎧 純語音 Podcast 版（支援黑畫面背景連續播放）</span>
+            <span class="font-semibold text-[var(--foreground)]">🎧 純語音 Podcast 連播（鎖屏背景聽）</span>
             <div class="flex items-center gap-1.5">
               <button id="podPrevBtn" type="button" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">⏮ 上一集</button>
               <button id="podNextBtn" type="button" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">下一集 ⏭</button>
               <button id="autoPlayBtn" type="button" class="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold">🔁 連播：開</button>
             </div>
           </div>
-          <audio id="mainAudio" controls preload="metadata" src="media/lesson01_neck.mp3" class="w-full h-9"></audio>
+          <audio id="mainAudio" controls playsinline preload="metadata" src="media/lesson01_neck.mp3" class="w-full h-9"></audio>
+          <div class="text-[11px] text-[var(--muted-foreground)]">💡 關螢幕續播請點上方 🎧 音訊播放，並用 Safari／Chrome 開啟（App 內建瀏覽器鎖屏會中斷）。</div>
         </div>
       </section>
 
@@ -120,6 +121,9 @@
 
     let curIdx = 0;
     let ccOn = true;
+    let autoPlay = true;
+    let curRate = 1.0;
+    let loadedVideoIdx = 0;
     const vid = document.getElementById('mainVideo');
     const aud = document.getElementById('mainAudio');
     const ccBtn = document.getElementById('ccToggleBtn');
@@ -135,7 +139,21 @@
         : 'px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-semibold transition-colors';
     }
 
-    function selectVideo(idx) {
+    function loadVideoElement(idx) {
+      const v = VIDEOS[idx];
+      if (!v) return;
+      loadedVideoIdx = idx;
+      vid.innerHTML = `<source src="${v.mp4}" type="video/mp4" />` +
+        (v.vtt ? `<track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="${v.vtt}" default />` : '');
+      vid.load();
+      vid.playbackRate = curRate;
+      ccBtn.style.display = v.vtt ? '' : 'none';
+      if (v.vtt) {
+        setTimeout(syncSubtitleMode, 120);
+      }
+    }
+
+    function selectVideo(idx, audioOnly = false) {
       const v = VIDEOS[idx];
       if (!v || !v.ready) return;
       curIdx = idx;
@@ -144,19 +162,15 @@
       document.getElementById('dlMp4').href = v.mp4;
       document.getElementById('dlMp3').href = v.mp3;
       aud.src = v.mp3;
-
-      // Rebuild video source & optional VTT subtitle track cleanly
-      vid.innerHTML = `<source src="${v.mp4}" type="video/mp4" />` +
-        (v.vtt ? `<track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="${v.vtt}" default />` : '');
-      vid.load();
-      vid.playbackRate = curRate;
       aud.playbackRate = curRate;
-      ccBtn.style.display = v.vtt ? '' : 'none';
-      if (v.vtt) {
-        setTimeout(syncSubtitleMode, 120);
+
+      // Avoid calling vid.load() during background Podcast auto-advance so iOS/Android keeps the audio session alive
+      if (!audioOnly) {
+        loadVideoElement(idx);
       }
       try { history.replaceState(null, '', '#' + v.id); } catch (e) {}
       renderPlaylist();
+      updateMediaSession();
     }
 
     function renderPlaylist() {
@@ -169,13 +183,20 @@
           </div>
         </button>`;
       }).join('');
-      document.querySelectorAll('[data-vidx]').forEach(b => b.addEventListener('click', () => selectVideo(Number(b.dataset.vidx))));
+      document.querySelectorAll('[data-vidx]').forEach(b => b.addEventListener('click', () => {
+        const wasPlayingAudio = !aud.paused;
+        selectVideo(Number(b.dataset.vidx), wasPlayingAudio);
+        if (wasPlayingAudio) {
+          aud.play().catch(() => {});
+        }
+      }));
     }
 
     ccBtn.addEventListener('click', () => { ccOn = !ccOn; syncSubtitleMode(); });
     vid.addEventListener('loadedmetadata', syncSubtitleMode);
     document.querySelectorAll('.rate-btn').forEach(b => b.addEventListener('click', () => {
       const r = Number(b.dataset.rate);
+      curRate = r;
       vid.playbackRate = r;
       aud.playbackRate = r;
       document.querySelectorAll('.rate-btn').forEach(x => {
@@ -186,8 +207,6 @@
       });
     }));
 
-    let autoPlay = true;
-    let curRate = 1.0;
     const readyIndices = () => VIDEOS.map((v, i) => v.ready ? i : -1).filter(i => i >= 0);
 
     function updateMediaSession() {
@@ -199,8 +218,10 @@
           artist: '3D 實用肌動學課堂',
           album: '全身 10 大部位 Podcast 清單'
         });
-        navigator.mediaSession.setActionHandler('previoustrack', () => stepTrack(-1, !aud.paused));
-        navigator.mediaSession.setActionHandler('nexttrack', () => stepTrack(1, !aud.paused));
+        navigator.mediaSession.setActionHandler('previoustrack', () => stepTrack(-1, true));
+        navigator.mediaSession.setActionHandler('nexttrack', () => stepTrack(1, true));
+        navigator.mediaSession.setActionHandler('seekbackward', () => { aud.currentTime = Math.max(0, aud.currentTime - 15); });
+        navigator.mediaSession.setActionHandler('seekforward', () => { aud.currentTime = Math.min(aud.duration || 9999, aud.currentTime + 15); });
         navigator.mediaSession.setActionHandler('play', () => { aud.play().catch(() => {}); });
         navigator.mediaSession.setActionHandler('pause', () => { aud.pause(); vid.pause(); });
       } catch (e) {}
@@ -211,35 +232,41 @@
       if (!list.length) return;
       const pos = list.indexOf(curIdx);
       const nextIdx = list[(pos + dir + list.length) % list.length];
-      selectVideo(nextIdx);
-      vid.playbackRate = curRate;
-      aud.playbackRate = curRate;
-      updateMediaSession();
+      selectVideo(nextIdx, shouldPlayAudio);
       if (shouldPlayAudio) {
         aud.play().catch(() => {});
       }
     }
 
-    // Auto-advance Podcast (works with screen locked / background audio!)
+    // Auto-advance Podcast (keeps audio session alive with screen locked!)
     aud.addEventListener('ended', () => {
       if (autoPlay) stepTrack(1, true);
     });
     aud.addEventListener('play', () => {
-      vid.pause();
+      if (!vid.paused) vid.pause();
       aud.playbackRate = curRate;
       updateMediaSession();
+      if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
     });
-    // Also auto-advance video if user is watching playlist continuously
+    aud.addEventListener('pause', () => {
+      if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+    });
+    // Lazily sync video element when user taps play on video after audio-only switching
+    vid.addEventListener('play', () => {
+      if (!aud.paused) aud.pause();
+      if (loadedVideoIdx !== curIdx) {
+        loadVideoElement(curIdx);
+        vid.play().catch(() => {});
+        return;
+      }
+      vid.playbackRate = curRate;
+      updateMediaSession();
+    });
     vid.addEventListener('ended', () => {
       if (autoPlay) {
         stepTrack(1, false);
         vid.play().catch(() => {});
       }
-    });
-    vid.addEventListener('play', () => {
-      aud.pause();
-      vid.playbackRate = curRate;
-      updateMediaSession();
     });
 
     document.getElementById('podPrevBtn').addEventListener('click', () => stepTrack(-1, !aud.paused));
