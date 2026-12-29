@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D 肌動學互動圖解課堂｜全身 10 大部位完整課程</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b1120%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2218%22>🦴</text></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -665,15 +666,21 @@
           <circle cx="150" cy="122" r="10" fill="#fbbf24"/>
           <text x="260" y="48" fill="${statusColor}" font-size="11" font-weight="700">屈肘 ${val}°</text>`;
       } else if (t === 'wrist') {
+        // Real floor-support view: Hand flat on floor (right), Forearm pivoting from horizontal (0° neutral) to vertical/past-vertical (90° high dorsiflexion)!
         const rad = (val * Math.PI) / 180;
-        const wx = 170, wy = 134;
-        const hx = wx + Math.cos(rad) * 66, hy = wy - Math.sin(rad) * 66;
+        const wx = 158, wy = 148;
+        const fx = wx - Math.cos(rad) * 92, fy = wy - Math.sin(rad) * 92;
         statusColor = val >= 75 ? '#f87171' : (val >= 45 ? '#fbbf24' : '#34d399');
-        statusText = val >= 75 ? '高背屈角度：腕隧道與小指側 TFCC 壓力大增！記得指腹抓地或用啞鈴架！' : (val >= 45 ? '中等背屈：撐地時請五指張開分壓。' : '中立腕關節（0°–30°）：推舉與握拳撐地最省力保護！');
-        inner = `<line x1="70" y1="134" x2="170" y2="134" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/>
-          <line x1="170" y1="134" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="${statusColor}" stroke-width="14" stroke-linecap="round"/>
-          <circle cx="170" cy="134" r="${val>=75?14:10}" fill="${statusColor}" opacity="0.5"/>
-          <text x="260" y="46" fill="${statusColor}" font-size="11" font-weight="700">背屈 ${val}°</text>`;
+        statusText = val >= 75 ? '高背屈角度（90° 撐地）：腕隧道與小指側 TFCC 壓力大增！記得指腹抓地或用啞鈴架！' : (val >= 45 ? '中等背屈：撐地時請五指張開分壓，別全壓在腕根。' : '中立腕關節（0°–30°）：推舉與握拳撐地最省力保護！');
+        inner = `<line x1="36" y1="162" x2="304" y2="162" stroke="#334155" stroke-width="2"/>
+          <text x="64" y="176" text-anchor="middle" fill="#64748b" font-size="9.5">地板／墊面</text>
+          <!-- Flat Hand + Fingers on Floor -->
+          <path d="M152,146 L234,148 C242,148 242,158 232,158 L152,158 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
+          <text x="204" y="176" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="700">手掌平貼地板</text>
+          <!-- Forearm pivoting up as dorsiflexion increases -->
+          <line x1="${wx}" y1="${wy}" x2="${fx.toFixed(1)}" y2="${fy.toFixed(1)}" stroke="${statusColor}" stroke-width="15" stroke-linecap="round"/>
+          <circle cx="${wx}" cy="${wy}" r="${val>=75?15:10}" fill="${statusColor}" opacity="0.55"/>
+          <text x="${Math.max(54, Math.min(270, fx)).toFixed(0)}" y="${Math.max(24, fy - 14).toFixed(0)}" text-anchor="middle" fill="${statusColor}" font-size="10.5" font-weight="700">前臂（背屈 ${val}°）</text>`;
       } else if (t === 'lumbar') {
         const arch = (100 - val) * 0.35;
         statusColor = val >= 70 ? '#34d399' : (val >= 40 ? '#fbbf24' : '#f87171');
@@ -687,9 +694,9 @@
         const hx = 68, hy = 98, len = 64;
         const kx = hx + Math.sin(rad) * len, ky = hy + Math.cos(rad) * len;
         const rotRad = (hipRot * Math.PI) / 180;
-        // Front view right leg seated: knee at (256, 86); External Rotation (+rot) swings foot INWARD (left), Internal Rotation (-rot) swings foot OUTWARD (right)!
-        const rx = 256, ry = 86, shinLen = 72;
-        const fx = rx - Math.sin(rotRad) * shinLen;
+        // Front view LEFT leg seated (body midline on RIGHT): dragging slider LEFT (-內旋) swings shin LEFT (outward), dragging RIGHT (+外旋/盤腿) swings shin RIGHT (inward)!
+        const rx = 256, ry = 86, shinLen = 70;
+        const fx = rx + Math.sin(rotRad) * shinLen;
         const fy = ry + Math.cos(rotRad) * shinLen;
         const pinch = val >= 105 && hipRot <= -15;
         statusColor = pinch ? '#f87171' : (Math.abs(hipRot) >= 25 ? '#fbbf24' : '#38bdf8');
@@ -713,8 +720,8 @@
           <!-- Swinging Shin + Foot -->
           <line x1="256" y1="86" x2="${fx.toFixed(1)}" y2="${fy.toFixed(1)}" stroke="${statusColor}" stroke-width="12" stroke-linecap="round"/>
           <ellipse cx="${fx.toFixed(1)}" cy="${(fy+4).toFixed(1)}" rx="10" ry="6" fill="#e2e8f0"/>
-          <text x="196" y="178" text-anchor="middle" fill="#7dd3fc" font-size="9">← 外旋（腳往內）</text>
-          <text x="314" y="178" text-anchor="middle" fill="#fbbf24" font-size="9">內旋（腳往外）→</text>`;
+          <text x="198" y="178" text-anchor="middle" fill="#fbbf24" font-size="9">← 內旋（腳外撇）</text>
+          <text x="312" y="178" text-anchor="middle" fill="#7dd3fc" font-size="9">外旋（盤腿）→</text>`;
       } else if (t === 'knee') {
         const inward = val * 1.6;
         statusColor = val >= 15 ? '#f87171' : (val >= 10 ? '#fbbf24' : '#34d399');
@@ -736,10 +743,10 @@
         const dev = val;
         statusColor = dev >= 25 ? '#f87171' : (dev >= 15 ? '#fbbf24' : '#34d399');
         statusText = dev >= 25 ? '尖頭鞋擠壓模式：大拇指明顯外翻＋小趾向內擠，足底推進力下降！' : (dev >= 15 ? '輕度偏移：換寬楦鞋＋練拇展肌與小趾展肌很關鍵！' : '自然寬楦對線：五趾自然展開，三點支撐與絞盤機制最穩！');
-        const bigX = (134 + dev * 0.55).toFixed(1);
-        const bigRot = (-8 + dev * 1.1).toFixed(1);
-        const smX = (204 - dev * 0.45).toFixed(1);
-        const smRot = (10 - dev * 1.1).toFixed(1);
+        const bigX = (134 + dev * 0.40).toFixed(1);
+        const bigRot = (-8 + dev * 0.95).toFixed(1);
+        const smX = (204 - dev * 0.24).toFixed(1);
+        const smRot = (10 - dev * 0.90).toFixed(1);
         inner = `<path d="M148,178 C134,146 130,112 134,82 C154,72 186,74 204,90 C210,120 202,150 188,178 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.6"/>
           <!-- 5 Individual Toes responding to squeeze angle -->
           <ellipse cx="${bigX}" cy="54" rx="11" ry="15" transform="rotate(${bigRot} ${bigX} 54)" fill="${statusColor}" opacity="0.88" stroke="#fff" stroke-width="1.2"/>
@@ -1214,7 +1221,7 @@
         // --- SHOULDER (4) ---
         mob_sleeper: `<!-- Standing Back Against Wall, Cross-Body Posterior Shoulder Stretch -->
           <rect x="64" y="14" width="132" height="90" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.2"/>
-          <text x="72" y="26" fill="#64748b" font-size="8.5" font-weight="700">背靠牆固定肩胛</text>
+          <text x="72" y="26" fill="#cbd5e1" font-size="8.5" font-weight="700">背靠牆固定肩胛</text>
           <circle cx="130" cy="30" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
           <path d="M108,44 C118,40 142,40 152,44 L150,102 L110,102 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.3"/>
           <circle cx="152" cy="52" r="9" fill="url(#muscG)" opacity="0.92"/>
@@ -1694,6 +1701,7 @@
       render();
     });
     document.addEventListener('keydown', e => {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
       if (e.key === 'ArrowRight' && state.slide < SLIDE_LABELS.length - 1) { state.slide++; render(); }
       if (e.key === 'ArrowLeft' && state.slide > 0) { state.slide--; render(); }
       if (e.key === 'Escape' && state.menuOpen) { state.menuOpen = false; render(); }
