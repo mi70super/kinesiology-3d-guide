@@ -78,10 +78,17 @@
           </div>
         </div>
 
-        <!-- Companion Podcast Audio Bar -->
-        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
-          <div class="text-xs font-semibold text-[var(--muted-foreground)]">🎧 純語音 Podcast 版（鎖定螢幕通勤聽）：</div>
-          <audio id="mainAudio" controls preload="none" src="media/foot_class_lesson10.mp3" class="w-full h-9"></audio>
+        <!-- Companion Podcast Audio Bar (Continuous Auto-Play + Lock-Screen Media Session!) -->
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-[var(--foreground)]">🎧 純語音 Podcast 版（支援黑畫面背景連續播放）</span>
+            <div class="flex items-center gap-1.5">
+              <button id="podPrevBtn" type="button" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">⏮ 上一集</button>
+              <button id="podNextBtn" type="button" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">下一集 ⏭</button>
+              <button id="autoPlayBtn" type="button" class="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold">🔁 連播：開</button>
+            </div>
+          </div>
+          <audio id="mainAudio" controls preload="metadata" src="media/foot_class_lesson10.mp3" class="w-full h-9"></audio>
         </div>
       </section>
 
@@ -183,7 +190,80 @@
       });
     }));
 
+    let autoPlay = true;
+    let curRate = 1.0;
+    const readyIndices = () => VIDEOS.map((v, i) => v.ready ? i : -1).filter(i => i >= 0);
+
+    function updateMediaSession() {
+      if (!('mediaSession' in navigator)) return;
+      const v = VIDEOS[curIdx];
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: `CH.${v.num} ${v.title}`,
+          artist: '3D 實用肌動學課堂',
+          album: '全身 10 大部位 Podcast 清單'
+        });
+        navigator.mediaSession.setActionHandler('previoustrack', () => stepTrack(-1, !aud.paused));
+        navigator.mediaSession.setActionHandler('nexttrack', () => stepTrack(1, !aud.paused));
+        navigator.mediaSession.setActionHandler('play', () => { aud.play().catch(() => {}); });
+        navigator.mediaSession.setActionHandler('pause', () => { aud.pause(); vid.pause(); });
+      } catch (e) {}
+    }
+
+    function stepTrack(dir, shouldPlayAudio) {
+      const list = readyIndices();
+      if (!list.length) return;
+      const pos = list.indexOf(curIdx);
+      const nextIdx = list[(pos + dir + list.length) % list.length];
+      selectVideo(nextIdx);
+      vid.playbackRate = curRate;
+      aud.playbackRate = curRate;
+      updateMediaSession();
+      if (shouldPlayAudio) {
+        aud.play().catch(() => {});
+      }
+    }
+
+    // Auto-advance Podcast (works with screen locked / background audio!)
+    aud.addEventListener('ended', () => {
+      if (autoPlay) stepTrack(1, true);
+    });
+    aud.addEventListener('play', () => {
+      vid.pause();
+      aud.playbackRate = curRate;
+      updateMediaSession();
+    });
+    // Also auto-advance video if user is watching playlist continuously
+    vid.addEventListener('ended', () => {
+      if (autoPlay) {
+        stepTrack(1, false);
+        vid.play().catch(() => {});
+      }
+    });
+    vid.addEventListener('play', () => {
+      aud.pause();
+      vid.playbackRate = curRate;
+      updateMediaSession();
+    });
+
+    document.getElementById('podPrevBtn').addEventListener('click', () => stepTrack(-1, !aud.paused));
+    document.getElementById('podNextBtn').addEventListener('click', () => stepTrack(1, !aud.paused));
+    document.getElementById('autoPlayBtn').addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      const btn = document.getElementById('autoPlayBtn');
+      btn.textContent = autoPlay ? '🔁 連播：開' : '🔁 連播：關';
+      btn.className = autoPlay
+        ? 'px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold'
+        : 'px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]';
+    });
+
+    // Keep curRate synced when speed buttons clicked
+    document.querySelectorAll('.rate-btn').forEach(b => b.addEventListener('click', () => {
+      curRate = Number(b.dataset.rate);
+    }));
+
     renderPlaylist();
+    updateMediaSession();
     setTimeout(syncSubtitleMode, 200);
   </script>
 </body>
