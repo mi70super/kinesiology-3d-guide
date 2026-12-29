@@ -49,16 +49,16 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span id="vBadge" class="inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">圖解微課｜可開關字幕</span>
-            <h2 id="vTitle" class="text-base sm:text-lg font-bold mt-1">CH.10 足底與腳趾（拇趾外翻・小趾內翻）</h2>
+            <h2 id="vTitle" class="text-base sm:text-lg font-bold mt-1">CH.1 頸部（低頭族減壓＆深層頸屈肌）</h2>
           </div>
-          <a id="vSlideLink" href="class.html#foot_toes" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold">📖 開啟本課互動投影片</a>
+          <a id="vSlideLink" href="class.html#neck" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold">📖 開啟本課互動投影片</a>
         </div>
 
         <!-- 16:9 Video Container -->
         <div class="rounded-xl overflow-hidden bg-black border border-[var(--border)] aspect-video">
           <video id="mainVideo" controls playsinline preload="metadata" crossorigin="anonymous" class="w-full h-full block">
-            <source id="vSrc" src="media/foot_class_lesson10.mp4" type="video/mp4" />
-            <track id="vTrack" kind="subtitles" srclang="zh-Hant" label="繁體中文" src="media/foot_class_lesson10.vtt" default />
+            <source id="vSrc" src="media/lesson01_neck.mp4" type="video/mp4" />
+            <track id="vTrack" kind="subtitles" srclang="zh-Hant" label="繁體中文" src="media/lesson01_neck.vtt" default />
           </video>
         </div>
 
@@ -68,13 +68,14 @@
             <button id="ccToggleBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-white font-bold transition-colors">
               💬 字幕：開
             </button>
+            <button type="button" data-rate="0.75" class="rate-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-mono">0.75x</button>
             <button type="button" data-rate="1" class="rate-btn px-2.5 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)]/15 text-[var(--primary)] font-mono font-bold">1.0x</button>
             <button type="button" data-rate="1.25" class="rate-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-mono">1.25x</button>
             <button type="button" data-rate="1.5" class="rate-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-mono">1.5x</button>
           </div>
           <div class="flex items-center gap-1.5">
-            <a id="dlMp4" href="media/foot_class_lesson10.mp4" download class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold">⬇ 下載 MP4</a>
-            <a id="dlMp3" href="media/foot_class_lesson10.mp3" download class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold">🎧 下載 MP3</a>
+            <a id="dlMp4" href="media/lesson01_neck.mp4" download class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold">⬇ 下載 MP4</a>
+            <a id="dlMp3" href="media/lesson01_neck.mp3" download class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold">🎧 下載 MP3</a>
           </div>
         </div>
 
@@ -88,7 +89,7 @@
               <button id="autoPlayBtn" type="button" class="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold">🔁 連播：開</button>
             </div>
           </div>
-          <audio id="mainAudio" controls preload="metadata" src="media/foot_class_lesson10.mp3" class="w-full h-9"></audio>
+          <audio id="mainAudio" controls preload="metadata" src="media/lesson01_neck.mp3" class="w-full h-9"></audio>
         </div>
       </section>
 
@@ -105,16 +106,16 @@
 
   <script>
     const VIDEOS = [
-      { id: 'foot_toes',   num: 10, title: '足底與腳趾（拇趾外翻・小趾內翻）', badge: '✨ 圖解微課｜可開關字幕', mp4: 'media/foot_class_lesson10.mp4', mp3: 'media/foot_class_lesson10.mp3', vtt: 'media/foot_class_lesson10.vtt', ready: true },
-      { id: 'pelvis_hip',  num: 7,  title: '骨盆與髖關節（左右卡＆前側夾）',   badge: '語音版（可待升級圖解版）',             mp4: 'media/hip_class_lesson1.mp4',   mp3: 'media/hip_class_lesson1.mp3',   vtt: '', ready: true },
-      { id: 'lumbar_core', num: 6,  title: '腰椎與核心（360° 腹內壓氣缸）',    badge: '語音版（可待升級圖解版）',             mp4: 'media/lumbar_class_lesson6.mp4', mp3: 'media/lumbar_class_lesson6.mp3', vtt: '', ready: true },
-      { id: 'neck',        num: 1,  title: '頸部（低頭族減壓）',               badge: '待示範片驗收後批次生成', ready: false },
-      { id: 'thoracic',    num: 2,  title: '胸椎與上背（過頭活動度）',         badge: '待示範片驗收後批次生成', ready: false },
-      { id: 'shoulder',    num: 3,  title: '肩關節與肩胛（疼痛弧＆旋轉肌）',   badge: '待示範片驗收後批次生成', ready: false },
-      { id: 'elbow',       num: 4,  title: '上臂與手肘（網球／高球肘）',       badge: '待示範片驗收後批次生成', ready: false },
-      { id: 'wrist_hand',  num: 5,  title: '手腕、手掌與手指（TFCC＆握槓）',   badge: '待示範片驗收後批次生成', ready: false },
-      { id: 'knee_thigh',  num: 8,  title: '大腿與膝關節（髕骨＆半月板）',     badge: '待示範片驗收後批次生成', ready: false },
-      { id: 'ankle_calf',  num: 9,  title: '小腿與腳踝（背屈＆抗內翻）',       badge: '待示範片驗收後批次生成', ready: false }
+      { id: 'neck',        num: 1,  title: '頸部（低頭族減壓＆深層頸屈肌）',   badge: '圖解微課｜可開關字幕', mp4: 'media/lesson01_neck.mp4',        mp3: 'media/lesson01_neck.mp3',        vtt: 'media/lesson01_neck.vtt',        ready: true },
+      { id: 'thoracic',    num: 2,  title: '胸椎與上背（過頭活動度）',         badge: '圖解微課｜可開關字幕', mp4: 'media/lesson02_thoracic.mp4',    mp3: 'media/lesson02_thoracic.mp3',    vtt: 'media/lesson02_thoracic.vtt',    ready: true },
+      { id: 'shoulder',    num: 3,  title: '肩關節與肩胛（疼痛弧＆旋轉肌）',   badge: '圖解微課｜可開關字幕', mp4: 'media/lesson03_shoulder.mp4',    mp3: 'media/lesson03_shoulder.mp3',    vtt: 'media/lesson03_shoulder.vtt',    ready: true },
+      { id: 'elbow',       num: 4,  title: '上臂與手肘（網球／高球肘）',       badge: '圖解微課｜可開關字幕', mp4: 'media/lesson04_elbow.mp4',       mp3: 'media/lesson04_elbow.mp3',       vtt: 'media/lesson04_elbow.vtt',       ready: true },
+      { id: 'wrist_hand',  num: 5,  title: '手腕、手掌與手指（TFCC＆握槓）',   badge: '圖解微課｜可開關字幕', mp4: 'media/lesson05_wrist_hand.mp4',  mp3: 'media/lesson05_wrist_hand.mp3',  vtt: 'media/lesson05_wrist_hand.vtt',  ready: true },
+      { id: 'lumbar_core', num: 6,  title: '腰椎與核心（360° 腹內壓氣缸）',    badge: '圖解微課｜可開關字幕', mp4: 'media/lumbar_class_lesson6.mp4', mp3: 'media/lumbar_class_lesson6.mp3', vtt: 'media/lumbar_class_lesson6.vtt', ready: true },
+      { id: 'pelvis_hip',  num: 7,  title: '骨盆與髖關節（左右卡＆前側夾）',   badge: '圖解微課｜可開關字幕', mp4: 'media/hip_class_lesson1.mp4',    mp3: 'media/hip_class_lesson1.mp3',    vtt: 'media/hip_class_lesson1.vtt',    ready: true },
+      { id: 'knee_thigh',  num: 8,  title: '大腿與膝關節（髕骨＆半月板）',     badge: '圖解微課｜可開關字幕', mp4: 'media/lesson08_knee_thigh.mp4',  mp3: 'media/lesson08_knee_thigh.mp3',  vtt: 'media/lesson08_knee_thigh.vtt',  ready: true },
+      { id: 'ankle_calf',  num: 9,  title: '小腿與腳踝（背屈＆抗內翻）',       badge: '圖解微課｜可開關字幕', mp4: 'media/lesson09_ankle_calf.mp4',  mp3: 'media/lesson09_ankle_calf.mp3',  vtt: 'media/lesson09_ankle_calf.vtt',  ready: true },
+      { id: 'foot_toes',   num: 10, title: '足底與腳趾（拇趾外翻・小趾內翻）', badge: '圖解微課｜可開關字幕', mp4: 'media/foot_class_lesson10.mp4',  mp3: 'media/foot_class_lesson10.mp3',  vtt: 'media/foot_class_lesson10.vtt',  ready: true }
     ];
 
     let curIdx = 0;
@@ -149,28 +150,25 @@
       vid.innerHTML = `<source src="${v.mp4}" type="video/mp4" />` +
         (v.vtt ? `<track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="${v.vtt}" default />` : '');
       vid.load();
+      vid.playbackRate = curRate;
+      aud.playbackRate = curRate;
       ccBtn.style.display = v.vtt ? '' : 'none';
       if (v.vtt) {
         setTimeout(syncSubtitleMode, 120);
       }
+      try { history.replaceState(null, '', '#' + v.id); } catch (e) {}
       renderPlaylist();
     }
 
     function renderPlaylist() {
       document.getElementById('playlist').innerHTML = VIDEOS.map((v, i) => {
-        if (!v.ready) {
-          return `<div class="p-2.5 rounded-xl border border-[var(--border)]/60 bg-[var(--background)]/50 opacity-65 flex items-center justify-between gap-2">
-            <div class="min-w-0"><div class="font-semibold truncate">CH.${v.num} ${v.title}</div><div class="text-[11px] text-[var(--muted-foreground)]">${v.badge}</div></div>
-            <a href="class.html#${v.id}" class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-[10px] shrink-0">看投影片</a>
-          </div>`;
-        }
         const active = i === curIdx;
         return `<button type="button" data-vidx="${i}" class="w-full text-left p-3 rounded-xl border transition-colors ${active ? 'bg-[var(--primary)]/15 border-[var(--primary)] ring-1 ring-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'}">
           <div class="flex items-center justify-between gap-1">
             <span class="font-bold text-[var(--foreground)]">CH.${v.num} ${v.title}</span>
             ${active ? '<span class="text-[10px] font-bold text-[var(--primary)] shrink-0">▶ 播放中</span>' : ''}
           </div>
-          <div class="text-[11px] ${i===0 ? 'text-emerald-400 font-semibold' : 'text-[var(--muted-foreground)]'} mt-0.5">${v.badge}</div>
+          <div class="text-[11px] ${active ? 'text-emerald-400 font-semibold' : 'text-[var(--muted-foreground)]'} mt-0.5">${v.badge}</div>
         </button>`;
       }).join('');
       document.querySelectorAll('[data-vidx]').forEach(b => b.addEventListener('click', () => selectVideo(Number(b.dataset.vidx))));
@@ -262,7 +260,13 @@
       curRate = Number(b.dataset.rate);
     }));
 
-    renderPlaylist();
+    const initHash = (location.hash || '').replace('#', '').trim();
+    const initIdx = VIDEOS.findIndex(v => v.id === initHash);
+    if (initIdx >= 0) {
+      selectVideo(initIdx);
+    } else {
+      renderPlaylist();
+    }
     updateMediaSession();
     setTimeout(syncSubtitleMode, 200);
   </script>
