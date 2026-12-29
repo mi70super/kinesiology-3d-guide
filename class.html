@@ -1639,9 +1639,88 @@
           </div>
         </div>`;
       } else if (s === 2) {
-        // SLIDE 3: MUSCLE GROUPS (DISTINCT DIRECTIONAL SVG PER TAB!)
+        // SLIDE 3: MUSCLE GROUPS (DISTINCT DIRECTIONAL SVG PER TAB + PROGRESSIVE SUB-MUSCLE DETAIL!)
         const mg = L.muscles[state.muscleIdx] || L.muscles[0];
         const mCols = L.muscles.length === 5 ? 'sm:grid-cols-5' : 'sm:grid-cols-4';
+        const subData = mg.k === 'hams' ? [
+          {
+            name: '半腱肌', en: 'Semitendinosus', tag: '繞到膝蓋前內側（鵝足）',
+            origin: '坐骨粗隆（骨盆後下方）',
+            insertion: '繞過膝內側 → 脛骨「前內側」鵝足（Pes Anserinus）',
+            detail: '你老師說「大腿後側連到膝蓋前側」指的就是這條！它跟縫匠肌、股薄肌匯聚在膝蓋內下方偏前側，負責伸髖、屈膝＋小腿「內轉」。'
+          },
+          {
+            name: '半膜肌', en: 'Semimembranosus', tag: '停在膝蓋後內側',
+            origin: '坐骨粗隆（偏深層）',
+            insertion: '脛骨內髁「後內側」（沒有繞到前面）',
+            detail: '墊在半腱肌正下方，肌腹較寬扁，負責伸髖、屈膝＋小腿「內轉」，同時協助穩定膝關節後內側關節囊。'
+          },
+          {
+            name: '股二頭肌', en: 'Biceps Femoris', tag: '接到膝蓋後外側（腓骨頭）',
+            origin: '長頭：坐骨粗隆｜短頭：股骨後側粗線',
+            insertion: '小腿外側「腓骨頭」（Fibular Head）',
+            detail: '唯一往「外側」走的膕繩肌！負責伸髖（長頭）、屈膝，並讓小腿「外轉」（剛好跟內側兩條拮抗平衡）。'
+          }
+        ] : null;
+        const si = state.subIdx || 0;
+        const curSub = subData ? (subData[si] || subData[0]) : null;
+        const hamsDetailSvg = curSub ? `
+          <svg viewBox="0 0 340 190" class="w-full h-44 block rounded-xl bg-[#080f1d] border border-sky-500/25">
+            <!-- Left Panel: Posterior View (Right Leg: Medial on Left, Lateral on Right) -->
+            <text x="85" y="16" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">右腿背面｜← 內側　外側 →</text>
+            <!-- Pelvis / Ischial Tuberosity -->
+            <path d="M46,24 C65,20 105,20 122,26 L114,48 L56,48 Z" fill="url(#bodyG)" stroke="#64748b" stroke-width="1.2"/>
+            <!-- Femur, Tibia (Medial/Left), Fibula (Lateral/Right) -->
+            <line x1="86" y1="46" x2="86" y2="112" stroke="#475569" stroke-width="12" stroke-linecap="round"/>
+            <line x1="78" y1="118" x2="78" y2="174" stroke="#475569" stroke-width="11" stroke-linecap="round"/>
+            <line x1="98" y1="122" x2="98" y2="172" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+            <text x="48" y="152" fill="#94a3b8" font-size="8">脛骨(內)</text>
+            <text x="110" y="152" fill="#94a3b8" font-size="8">腓骨(外)</text>
+            <!-- 3 Hamstring Paths -->
+            <!-- 0: Semitendinosus (wraps medial & forward) -->
+            <path d="M72,44 C64,78 60,104 68,128 C72,136 78,140 82,140" fill="none" stroke="${si===0?'#38bdf8':'#334155'}" stroke-width="${si===0?6:3}" stroke-linecap="round" opacity="${si===0?1:0.55}"/>
+            <!-- 1: Semimembranosus (stops postero-medial tibia) -->
+            <path d="M74,44 C70,76 70,102 74,122" fill="none" stroke="${si===1?'#38bdf8':'#334155'}" stroke-width="${si===1?6:3}" stroke-linecap="round" opacity="${si===1?1:0.55}"/>
+            <!-- 2: Biceps Femoris (lateral to fibular head) -->
+            <path d="M76,44 C94,76 102,102 98,124" fill="none" stroke="${si===2?'#38bdf8':'#334155'}" stroke-width="${si===2?6:3}" stroke-linecap="round" opacity="${si===2?1:0.55}"/>
+            <!-- Origin Red Dot (Ischial Tuberosity) -->
+            <circle cx="74" cy="44" r="5" fill="#f87171" stroke="#fff" stroke-width="1.2"/>
+            <!-- Insertion Green Dot -->
+            <circle cx="${si===0?80:(si===1?74:98)}" cy="${si===0?140:(si===1?122:124)}" r="5" fill="#34d399" stroke="#fff" stroke-width="1.2"/>
+            <text x="16" y="47" fill="#fca5a5" font-size="8" font-weight="700">🔴 起點</text>
+            <text x="16" y="136" fill="#6ee7b7" font-size="8" font-weight="700">🟢 止點</text>
+
+            <!-- Divider -->
+            <line x1="170" y1="12" x2="170" y2="178" stroke="#334155" stroke-dasharray="3 3"/>
+
+            <!-- Right Panel: Side/Medial View Showing Front vs Back of Knee! -->
+            <text x="255" y="16" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">膝蓋側面｜← 後側　前側(膝蓋骨) →</text>
+            <!-- Femur + Tibia Side Silhouette -->
+            <rect x="242" y="28" width="22" height="62" rx="8" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
+            <rect x="242" y="96" width="22" height="72" rx="7" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
+            <!-- Patella (Kneecap on FRONT / Right side!) -->
+            <ellipse cx="272" cy="88" rx="6" ry="12" fill="#cbd5e1" stroke="#fff" stroke-width="1"/>
+            <text x="304" y="91" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="700">膝蓋骨(前)</text>
+            ${si === 0 ? `
+              <!-- Semitendinosus wrapping from BACK around medial side to FRONT-MEDIAL tibia (Pes Anserinus)! -->
+              <path d="M234,30 C226,64 228,96 242,118 C252,130 264,132 268,128" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="268" cy="128" r="5.5" fill="#34d399" stroke="#fff" stroke-width="1.2"/>
+              <text x="298" y="144" text-anchor="middle" fill="#34d399" font-size="8.5" font-weight="700">繞到前內側「鵝足」!</text>
+            ` : (si === 1 ? `
+              <!-- Semimembranosus stopping on POSTERIOR medial tibia -->
+              <path d="M234,30 C230,66 232,94 242,108" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="242" cy="108" r="5.5" fill="#34d399" stroke="#fff" stroke-width="1.2"/>
+              <text x="210" y="126" text-anchor="middle" fill="#34d399" font-size="8.5" font-weight="700">停在脛骨後內側</text>
+            ` : `
+              <!-- Biceps Femoris stopping on POSTERO-LATERAL fibular head -->
+              <rect x="230" y="106" width="10" height="58" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
+              <path d="M232,30 C226,64 226,90 234,110" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="234" cy="110" r="5.5" fill="#34d399" stroke="#fff" stroke-width="1.2"/>
+              <text x="206" y="130" text-anchor="middle" fill="#34d399" font-size="8.5" font-weight="700">接後外側腓骨頭</text>
+            `)}
+          </svg>
+        ` : '';
+
         html = `<div class="slide-enter space-y-4">
           <div><div class="text-xs font-bold text-[var(--primary)]">Part 1｜認識結構（2/3）</div><h2 class="text-xl sm:text-2xl font-bold mt-0.5">${L.name}核心肌群分工（切換分頁看專屬方向圖）</h2></div>
           <div class="grid grid-cols-2 ${mCols} gap-1.5 text-xs">
@@ -1659,6 +1738,29 @@
                 <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1"><div class="font-bold text-[var(--success)]">起止點＆神經（CSCS）</div><p class="text-[var(--muted-foreground)]">${mg.origin}<br/>神經：${mg.nerve}</p></div>
               </div>
               <div class="p-3 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 leading-relaxed"><strong>一句話記住：</strong>${mg.tip}</div>
+              ${subData ? `
+                <button type="button" id="toggleSubDetailBtn" class="w-full py-2 px-3 rounded-xl border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 font-bold text-xs transition-colors flex items-center justify-between">
+                  <span>🔬 ${state.subDetailOpen ? '收起細部拆解（起止點＆3 條分拆）' : '展開細部拆解：看半腱／半膜／股二頭肌起止點！'}</span>
+                  <span>${state.subDetailOpen ? '▲' : '▼'}</span>
+                </button>
+                ${state.subDetailOpen ? `
+                  <div class="p-3.5 rounded-xl bg-[var(--card)] border border-sky-500/35 space-y-3">
+                    <div class="grid grid-cols-3 gap-1.5">
+                      ${subData.map((sd, idx) => `<button type="button" data-subidx="${idx}" class="py-1.5 px-2 rounded-lg border font-bold text-[11px] transition-colors ${si===idx ? 'bg-[var(--primary)] border-[var(--primary)] text-white' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]'}">${sd.name}</button>`).join('')}
+                    </div>
+                    ${hamsDetailSvg}
+                    <div class="space-y-1.5 text-xs">
+                      <div class="flex flex-wrap items-center justify-between gap-1">
+                        <span class="font-bold text-sm text-[var(--foreground)]">${curSub.name} ${spk(curSub.en)}</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">${curSub.tag}</span>
+                      </div>
+                      <div><span class="text-rose-300 font-bold">🔴 起點：</span>${curSub.origin}</div>
+                      <div><span class="text-emerald-300 font-bold">🟢 止點：</span>${curSub.insertion}</div>
+                      <div class="text-[var(--muted-foreground)] leading-relaxed pt-1 border-t border-[var(--border)]">${curSub.detail}</div>
+                    </div>
+                  </div>
+                ` : ''}
+              ` : ''}
             </div>
           </div>
         </div>`;
@@ -1793,6 +1895,9 @@
       document.querySelectorAll('[data-qidx]').forEach(b => b.addEventListener('click', () => { state.quizAns[LESSONS[state.lessonIdx].id] = Number(b.dataset.qidx); render(); }));
       document.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); speakEn(b.dataset.speak); }));
       document.querySelectorAll('[data-bone-view]').forEach(b => b.addEventListener('click', () => { state.boneView = b.dataset.boneView; render(); }));
+      const subBtn = document.getElementById('toggleSubDetailBtn');
+      if (subBtn) subBtn.addEventListener('click', () => { state.subDetailOpen = !state.subDetailOpen; render(); });
+      document.querySelectorAll('[data-subidx]').forEach(b => b.addEventListener('click', () => { state.subIdx = Number(b.dataset.subidx); render(); }));
 
       const L = LESSONS[state.lessonIdx];
       let simRaf = 0;
