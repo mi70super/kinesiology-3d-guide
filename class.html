@@ -142,7 +142,7 @@
       const hash = (window.location.hash || '').replace('#', '').trim();
       const q = new URLSearchParams(window.location.search).get('region') || hash;
       const idx = LESSONS.findIndex(l => l.id === q);
-      return idx >= 0 ? idx : 6; // default to pelvis_hip (CH.7)
+      return idx >= 0 ? idx : 0; // default to neck (CH.1)
     }
 
     const state = {
