@@ -28,15 +28,15 @@
   <!-- Shared Global SVG Paint Server (Zero Duplicate IDs) -->
   <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     <defs>
-      <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#475569"/>
-        <stop offset="100%" stop-color="#1e293b"/>
+      <linearGradient id="bodyG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="242">
+        <stop offset="0%" stop-color="#64748b"/>
+        <stop offset="100%" stop-color="#334155"/>
       </linearGradient>
-      <linearGradient id="muscG" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id="muscG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="242">
         <stop offset="0%" stop-color="#38bdf8"/>
         <stop offset="100%" stop-color="#0284c7"/>
       </linearGradient>
-      <linearGradient id="warnG" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id="warnG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="242">
         <stop offset="0%" stop-color="#fbbf24"/>
         <stop offset="100%" stop-color="#f97316"/>
       </linearGradient>
@@ -501,15 +501,15 @@
 
       if (moveId === 'deadlift') {
         const l = s.lift / 100; // 0 bottom -> 1 lockout
-        const ax = 160, ay = 205;
+        const ax = 160, ay = 206;
         const barX = ax + 14 + s.barDist * 3.4; // bar drifts away from shins
-        const barY = 194 - l * 74;
+        const barY = 192 - l * 68;
         const kx = ax + (1 - l) * 18;
-        const ky = ay - 64;
-        const hx = kx - (1 - l) * 62;
-        const hy = ky - 18 - l * 46;
-        const sx = hx + (1 - l) * 58;
-        const sy = hy - (38 + l * 40);
+        const ky = ay - 52;
+        const hx = kx - (1 - l) * 56;
+        const hy = ky - (16 + l * 36);
+        const sx = hx + (1 - l) * 52;
+        const sy = hy - (32 + l * 24);
         const momentPx = Math.round(Math.abs(barX - hx));
         const warnBar = s.barDist >= 6 && l < 0.75;
         const statusText = warnBar
