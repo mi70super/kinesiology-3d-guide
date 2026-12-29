@@ -350,13 +350,22 @@
         ][idx] || '';
         custom = `<rect x="102" y="42" width="96" height="138" rx="20" fill="#334155" stroke="#94a3b8" stroke-width="2"/>${hl}`;
       } else if (regionId === 'knee_thigh') {
+        // Side-view Leg facing RIGHT: clearly shows Butt (left/back), Kneecap (right/front), and Foot pointing RIGHT!
+        const legBase = `<!-- Side-view Leg facing RIGHT (Back=Left, Front=Right) -->
+          <text x="58" y="26" text-anchor="middle" fill="#94a3b8" font-size="10">← 後側（臀／腿後）</text>
+          <text x="242" y="26" text-anchor="middle" fill="#94a3b8" font-size="10">前側（膝蓋／腳尖）→</text>
+          <!-- Sculpted Pelvis/Butt + Thigh + Shin + Foot pointing RIGHT -->
+          <path d="M118,34 C106,50 112,86 126,112 L124,174 L120,188 L184,188 C192,188 192,176 180,174 L152,170 L158,116 C168,94 174,60 162,34 Z" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.4"/>
+          <!-- Kneecap bump clearly on FRONT (right side) -->
+          <ellipse cx="164" cy="112" rx="7" ry="11" fill="url(#boneG)" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="206" y="116" fill="#cbd5e1" font-size="9.5">← 膝蓋骨</text>`;
         const hl = [
-          `<ellipse cx="150" cy="68" rx="22" ry="42" fill="#38bdf8" opacity="0.88"/><path d="M210,164 L210,104" stroke="#fbbf24" stroke-width="3.5" marker-end="url(#arrY)"/>`,
-          `<ellipse cx="138" cy="68" rx="18" ry="42" fill="#38bdf8" opacity="0.88"/><path d="M90,148 Q72,118 96,86" stroke="#fbbf24" stroke-width="3.5" fill="none" marker-end="url(#arrY)"/>`,
-          `<path d="M174,34 L174,132" stroke="#38bdf8" stroke-width="12" stroke-linecap="round"/>`,
-          `<path d="M134,116 L166,136" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/><circle cx="150" cy="126" r="18" fill="none" stroke="#fbbf24" stroke-dasharray="3 2"/>`
+          `<path d="M148,42 C164,58 166,86 160,104 L144,104 C146,84 146,60 140,42 Z" fill="url(#muscG)" opacity="0.95"/><path d="M172,164 Q202,152 212,126" stroke="#fbbf24" stroke-width="3" fill="none" marker-end="url(#arrY)"/><text x="228" y="146" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">踢直</text>`,
+          `<path d="M122,42 C110,64 114,92 126,112 L140,106 C132,84 132,62 136,42 Z" fill="url(#muscG)" opacity="0.95"/><path d="M112,162 Q82,138 96,100" stroke="#fbbf24" stroke-width="3" fill="none" marker-end="url(#arrY)"/><text x="64" y="138" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">勾小腿彎膝</text>`,
+          `<path d="M134,38 L142,126" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/><text x="72" y="88" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">外側長帶</text>`,
+          `<path d="M122,110 L146,126" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/><circle cx="132" cy="118" r="15" fill="none" stroke="#fbbf24" stroke-dasharray="3 2"/><text x="68" y="122" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">膝窩正後方</text>`
         ][idx] || '';
-        custom = `<line x1="150" y1="22" x2="150" y2="112" stroke="#cbd5e1" stroke-width="24" stroke-linecap="round"/><line x1="150" y1="128" x2="150" y2="208" stroke="#cbd5e1" stroke-width="20" stroke-linecap="round"/><circle cx="150" cy="118" r="12" fill="#94a3b8"/>${hl}`;
+        custom = legBase + hl;
       } else if (regionId === 'ankle_calf') {
         const hl = [
           `<ellipse cx="132" cy="74" rx="18" ry="36" fill="#38bdf8" opacity="0.9"/><path d="M90,142 L90,94" stroke="#fbbf24" stroke-width="3.5" marker-end="url(#arrY)"/>`,
@@ -636,18 +645,39 @@
           <rect x="${134-val*0.1}" y="42" width="${68+val*0.2}" height="108" rx="18" fill="${statusColor}" opacity="0.18" stroke="${statusColor}" stroke-width="2.5"/>
           <text x="332" y="96" text-anchor="end" fill="${statusColor}" font-size="10.5" font-weight="700">氣缸穩定 ${val}%</text>`;
       } else if (t === 'hip') {
+        // DUAL-VIEW: Left = Side Flexion (抬腿/深蹲) | Right = Front Seated Rotation (小腿左右擺＝內外旋!)
         const rad = (val * Math.PI) / 180;
-        const hx = 150, hy = 94, len = 78;
+        const hx = 68, hy = 98, len = 64;
         const kx = hx + Math.sin(rad) * len, ky = hy + Math.cos(rad) * len;
-        const rotShift = hipRot * 0.45;
+        const rotRad = (hipRot * Math.PI) / 180;
+        // Front view right leg seated: knee at (256, 86); External Rotation (+rot) swings foot INWARD (left), Internal Rotation (-rot) swings foot OUTWARD (right)!
+        const rx = 256, ry = 86, shinLen = 72;
+        const fx = rx - Math.sin(rotRad) * shinLen;
+        const fy = ry + Math.cos(rotRad) * shinLen;
         const pinch = val >= 105 && hipRot <= -15;
-        statusColor = pinch ? '#f87171' : (Math.abs(hipRot) >= 28 ? '#fbbf24' : '#38bdf8');
-        statusText = pinch ? '高屈曲＋內旋：前側空間變窄，較易鼠蹊夾卡（常見於深蹲過窄）' : (hipRot < -15 ? '髖內旋中：拉長後囊與外旋肌（左右卡常卡在這！）' : (hipRot > 15 ? '髖外旋中：類似盤腿，拉長內收肌群' : '中立滑動區：球頭順暢滾動與後滑'));
-        inner = `<line x1="150" y1="20" x2="150" y2="94" stroke="#64748b" stroke-width="14" stroke-linecap="round"/>
-          <ellipse cx="150" cy="94" rx="26" ry="20" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
-          <line x1="150" y1="94" x2="${kx.toFixed(1)}" y2="${(ky-rotShift*0.2).toFixed(1)}" stroke="${statusColor}" stroke-width="14" stroke-linecap="round"/>
-          <line x1="${kx.toFixed(1)}" y1="${(ky-rotShift*0.2).toFixed(1)}" x2="${(kx-20+rotShift).toFixed(1)}" y2="${Math.min(180, ky+52).toFixed(1)}" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
-          <circle cx="150" cy="94" r="${pinch?15:10}" fill="${statusColor}" opacity="0.5"/>`;
+        statusColor = pinch ? '#f87171' : (Math.abs(hipRot) >= 25 ? '#fbbf24' : '#38bdf8');
+        statusText = pinch ? '高屈曲＋內旋：前側空間變窄，較易鼠蹊夾卡（常見於深蹲過窄）' : (hipRot < -15 ? '髖內旋中（小腿往外撇）：拉長後側關節囊與外旋肌，左右卡常卡這段！' : (hipRot > 15 ? '髖外旋中（小腿往內盤）：類似盤腿姿勢，拉長大腿內收肌群' : '中立滑動區：股骨頭在髖臼內順暢滾動與後滑'));
+        inner = `<!-- Left Panel: Side View Flexion -->
+          <text x="84" y="18" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">側面｜屈曲 ${val}°</text>
+          <circle cx="68" cy="36" r="10" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="68" y1="48" x2="68" y2="98" stroke="#64748b" stroke-width="14" stroke-linecap="round"/>
+          <ellipse cx="68" cy="98" rx="18" ry="14" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="68" y1="98" x2="${kx.toFixed(1)}" y2="${ky.toFixed(1)}" stroke="${statusColor}" stroke-width="12" stroke-linecap="round"/>
+          <line x1="${kx.toFixed(1)}" y1="${ky.toFixed(1)}" x2="${(kx-12).toFixed(1)}" y2="${Math.min(180, ky+48).toFixed(1)}" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="68" cy="98" r="${pinch?14:8}" fill="${statusColor}" opacity="0.55"/>
+          <!-- Divider -->
+          <line x1="170" y1="14" x2="170" y2="178" stroke="#334155" stroke-dasharray="4 3"/>
+          <!-- Right Panel: Front Seated View (Crystal-Clear Internal vs External Rotation!) -->
+          <text x="256" y="18" text-anchor="middle" fill="${statusColor}" font-size="10" font-weight="700">正面坐姿｜${hipRot > 0 ? '外旋 +' + hipRot + '°（盤腿）' : (hipRot < 0 ? '內旋 ' + hipRot + '°（外撇）' : '中立 0°')}</text>
+          <rect x="210" y="72" width="92" height="22" rx="6" fill="#334155" stroke="#64748b" stroke-width="1"/>
+          <line x1="256" y1="86" x2="256" y2="164" stroke="#475569" stroke-dasharray="3 3"/>
+          <!-- Thigh end (knee) facing viewer -->
+          <circle cx="256" cy="86" r="14" fill="url(#bodyG)" stroke="#94a3b8" stroke-width="1.5"/>
+          <!-- Swinging Shin + Foot -->
+          <line x1="256" y1="86" x2="${fx.toFixed(1)}" y2="${fy.toFixed(1)}" stroke="${statusColor}" stroke-width="12" stroke-linecap="round"/>
+          <ellipse cx="${fx.toFixed(1)}" cy="${(fy+4).toFixed(1)}" rx="10" ry="6" fill="#e2e8f0"/>
+          <text x="196" y="178" text-anchor="middle" fill="#7dd3fc" font-size="9">← 外旋（腳往內）</text>
+          <text x="314" y="178" text-anchor="middle" fill="#fbbf24" font-size="9">內旋（腳往外）→</text>`;
       } else if (t === 'knee') {
         const inward = val * 1.6;
         statusColor = val >= 15 ? '#f87171' : (val >= 10 ? '#fbbf24' : '#34d399');
