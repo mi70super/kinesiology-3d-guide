@@ -2888,9 +2888,9 @@
 
       const drawOne = (p, alpha) => {
         const isSel = state.selectedPartKey === p.key;
-        // Distinct emerald-green highlight — never clashes with red/blue muscles or yellow nerves!
-        const col = isSel ? [0.14, 0.90, 0.56] : p.color;
-        const em = isSel ? [0.06, 0.26, 0.15] : p.emissive;
+        // Distinct electric-violet highlight — zero clash with 🔴 Origin, 🟢 Insertion, red/blue muscles, or yellow nerves!
+        const col = isSel ? [0.70, 0.42, 1.00] : p.color;
+        const em = isSel ? [0.24, 0.12, 0.40] : p.emissive;
         const striation = (p.layer === 'superficial' || p.layer === 'deep') ? 1.0 : 0.0;
         const shininess = p.layer === 'bone' ? 48.0 : (p.layer === 'nerve' ? 56.0 : 26.0);
         gl.bindBuffer(gl.ARRAY_BUFFER, p.buf.vb); gl.enableVertexAttribArray(locs.aPos); gl.vertexAttribPointer(locs.aPos, 3, gl.FLOAT, false, 0, 0);
@@ -3631,7 +3631,7 @@
                   <canvas id="webglCanvas" class="w-full h-full block canvas-grab"></canvas>
                   <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 pointer-events-none">
                     <span class="px-2 py-0.5 rounded bg-black/75 text-white text-xs font-semibold">${({foot:'🦶 左足底與五趾特寫｜內側＝大拇趾・第一蹠骨 ｜ 外側＝小趾・第五蹠骨', ankle:'🦶 左小腿與腳踝特寫｜內側＝大拇趾・脛骨 ｜ 外側＝小趾・腓骨', knee:'🦵 左膝關節微彎 30°｜前＝髕骨・VMO ｜ 內＝半月板・十字韌帶', hand:'✋ 左手掌微彎功能位｜大拇指側＝大魚際・舟狀骨 ｜ 小指側＝尺神經', arm:'💪 左手肘微彎 60°｜前＝二頭肌 ｜ 外＝網球肘 ｜ 內＝尺神經麻筋', upper:'💪 左側肩頸上背特寫｜內側＝脊椎 ｜ 外側＝肩關節', core:'🦴 腰椎與骨盆雙側特寫｜前＝腹壁 ｜ 後＝豎脊肌・坐骨神經'})[mod.dissectionKey] || ''}</span>
-                    <span class="px-2 py-0.5 rounded bg-black/65 text-emerald-300 text-xs font-bold">🟢 亮綠＝選中</span>
+                    <span class="px-2 py-0.5 rounded bg-black/65 text-purple-300 text-xs font-bold">🟣 亮紫＝選中（🔴起點／🟢止點）</span>
                     <span class="px-2 py-0.5 rounded bg-black/65 text-yellow-300 text-xs">⚡ 黃線＝神經</span>
                     <span class="px-2 py-0.5 rounded bg-black/65 text-white text-xs">⚪ 白帶＝韌帶/軟骨/筋膜</span>
                     <span class="px-2 py-0.5 rounded bg-black/65 text-slate-300 text-xs">📐 教學示意模型</span>
@@ -3676,7 +3676,7 @@
                     <button id="toggleSelPartBtn" class="px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] shrink-0">
                       ${state.hiddenParts.includes(selPart.key) ? '👁️ 放回這塊' : '✂️ 移掉這塊'}
                     </button>
-                  ` : `<span class="text-[var(--muted-foreground)]">💡 不知道哪塊是哪塊？直接點下方「構造名稱標籤」，上方 3D 模型就會亮綠光＋透視外層肌肉指給你看！</span>`}
+                  ` : `<span class="text-[var(--muted-foreground)]">💡 不知道哪塊是哪塊？直接點下方「構造名稱標籤」，上方 3D 模型就會亮紫光＋透視外層肌肉指給你看！</span>`}
                 </div>
 
                 <!-- Clickable 3D Structure Chips (Tap Name -> Highlight in 3D!) -->
@@ -4271,7 +4271,7 @@
       const box = document.getElementById('partInfoBox');
       if (!box) return;
       if (!part) {
-        box.innerHTML = `<span class="text-[var(--muted-foreground)]">💡 不知道哪塊是哪塊？直接點下方「構造名稱標籤」，上方 3D 模型就會亮綠光＋透視外層肌肉指給你看！</span>`;
+        box.innerHTML = `<span class="text-[var(--muted-foreground)]">💡 不知道哪塊是哪塊？直接點下方「構造名稱標籤」，上方 3D 模型就會亮紫光＋透視外層肌肉指給你看！</span>`;
         syncPartChipStyles();
         return;
       }
