@@ -102,7 +102,7 @@
       </aside>
     </div>
     <footer class="pt-2 pb-4 text-center text-[11px] text-[var(--muted-foreground)]/70">
-      © 2026 MI70 · 僅供個人學習，請勿商用
+      © 2026 MI70 · Beta 教學示意版 · 僅供個人學習，無法取代個別醫療評估
     </footer>
   </div>
 
@@ -179,7 +179,7 @@
         const active = i === curIdx;
         return `<button type="button" data-vidx="${i}" class="w-full text-left px-3 py-2.5 rounded-xl border transition-colors ${active ? 'bg-[var(--primary)]/15 border-[var(--primary)] ring-1 ring-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'}">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-[var(--foreground)] truncate">CH.${v.num} ${v.title}</span>
+            <span class="font-bold text-[var(--foreground)] leading-snug">CH.${v.num} ${v.title}</span>
             <span class="text-[11px] font-mono shrink-0 ${active ? 'font-bold text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}">${active ? '▶ ' : ''}${v.dur}</span>
           </div>
         </button>`;
@@ -244,7 +244,13 @@
       if (autoPlay) stepTrack(1, true);
     });
     aud.addEventListener('play', () => {
-      if (!vid.paused) vid.pause();
+      if (!vid.paused) {
+        const t = vid.currentTime;
+        vid.pause();
+        if (t > 0.5 && Math.abs(aud.currentTime - t) > 1.5) {
+          try { aud.currentTime = t; } catch (e) {}
+        }
+      }
       aud.playbackRate = curRate;
       updateMediaSession();
       if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
@@ -254,11 +260,18 @@
     });
     // Lazily sync video element when user taps play on video after audio-only switching
     vid.addEventListener('play', () => {
+      const audTime = aud.currentTime;
       if (!aud.paused) aud.pause();
       if (loadedVideoIdx !== curIdx) {
         loadVideoElement(curIdx);
+        vid.addEventListener('loadedmetadata', () => {
+          if (audTime > 0.5) { try { vid.currentTime = audTime; } catch (e) {} }
+        }, { once: true });
         vid.play().catch(() => {});
         return;
+      }
+      if (audTime > 0.5 && Math.abs(vid.currentTime - audTime) > 1.5) {
+        try { vid.currentTime = audTime; } catch (e) {}
       }
       vid.playbackRate = curRate;
       updateMediaSession();

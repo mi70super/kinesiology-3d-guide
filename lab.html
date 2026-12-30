@@ -76,7 +76,7 @@
     <main id="labMain" class="space-y-4"></main>
 
     <footer class="pt-2 pb-4 text-center text-[11px] text-[var(--muted-foreground)]/70">
-      © 2026 MI70 · 僅供個人學習，請勿商用
+      © 2026 MI70 · Beta 教學示意版 · 僅供個人學習，無法取代個別醫療評估
     </footer>
   </div>
 
@@ -367,7 +367,7 @@
         chain: '足底吸震 → 小腿阿基里斯腱儲能（SSC）→ 膝微屈緩衝 → 臀中肌穩骨盆 → 髖伸推進',
         summary: '跑步本質上是一連串「單腳落地彈跳」。每一次著地都會承受約 2–3 倍體重的地面反作用力，靠足弓、跟腱彈性與臀部單腳穩定接住再彈出去。',
         sliders: [
-          { key: 'gait', label: '步態週期', min: 0, max: 100, val: 35, unit: '%', hint: '0% 著地 → 35% 支撐吸震 → 65% 蹬離 → 90% 擺盪' },
+          { key: 'gait', label: '動畫進度（單腳步態示意）', min: 0, max: 100, val: 20, unit: '%', hint: '典型跑步單腳支撐期 < 50%：0–18% 著地 → 18–40% 支撐蹬離 → 40–92% 騰空擺盪 → 100% 銜接下次著地' },
           { key: 'pelvis', label: '骨盆單腳穩定', min: 0, max: 100, val: 85, unit: '%', hint: '拉低觀察「對側骨盆掉落」如何帶動膝內扣' }
         ],
         phases: [
@@ -461,8 +461,8 @@
         const kneeMoment = Math.round(Math.abs(kx - ax));
         const warnLean = torsoLeanDeg >= 48;
         const statusText = warnLean
-          ? `軀幹前傾 ${torsoLeanDeg}°（踝受限或長股骨 → 重心逼迫前傾，髖主導／腰負荷上升）`
-          : `軀幹前傾 ${torsoLeanDeg}°（重心線穩落足中，膝與髖負荷分配均衡）`;
+          ? `示意軀幹前傾 ${torsoLeanDeg}°（踝受限或長股骨會使前傾增加；示意角度無法直接估算個人腰椎負荷）`
+          : `示意軀幹前傾 ${torsoLeanDeg}°（重心線落於足中；示意角度僅供力學趨勢參考，無法直接估算個人負荷）`;
 
         return {
           svg: `
@@ -628,25 +628,28 @@
         };
       }
 
-      // Running Gait
-      const g = s.gait / 100; // 0 contact -> 0.35 mid-stance -> 0.65 toe-off -> 1 swing
+      // Running Gait (realistic running stance < 42% of full single-leg stride cycle!)
+      const g = s.gait / 100; // 0-0.18 contact, 0.18-0.30 mid-stance, 0.30-0.42 toe-off, 0.42-0.92 swing, 0.92-1.00 pre-contact
       const pelvStab = s.pelvis / 100;
       const dropDeg = Math.round((1 - pelvStab) * 14);
       const warnDrop = dropDeg >= 7;
-      // Compute side-view stance leg positions
-      const isSwing = g >= 0.72;
-      const hx = 128, hy = isSwing ? 104 : (112 + Math.sin((g / 0.72) * Math.PI) * 10);
-      // Stance (0..0.72): thigh sweeps from forward (+0.45 rad) to behind (-0.52 rad); Swing (0.72..1): thigh swings forward again!
-      const thighAng = !isSwing ? (0.45 - (g / 0.72) * 0.97) : (-0.52 + ((g - 0.72) / 0.28) * 1.02);
-      const kneeBend = !isSwing ? (0.22 + Math.sin((g / 0.72) * Math.PI) * 0.32) : (0.95 - ((g - 0.72) / 0.28) * 0.55);
+      const isSwing = g >= 0.42 && g < 0.96;
+      const hx = 128, hy = isSwing ? 104 : (112 + Math.sin((Math.min(g, 0.42) / 0.42) * Math.PI) * 10);
+      // Stance (0..0.42): thigh sweeps from forward (+0.42 rad) to behind (-0.48 rad); Swing (0.42..1.0): smoothly returns to +0.42 rad for next contact!
+      const thighAng = g < 0.42 ? (0.42 - (g / 0.42) * 0.90) : (-0.48 + ((g - 0.42) / 0.58) * 0.90);
+      const kneeBend = g < 0.42 ? (0.22 + Math.sin((g / 0.42) * Math.PI) * 0.32) : (0.22 + Math.sin(((g - 0.42) / 0.58) * Math.PI) * 0.95);
       const kx = hx + Math.sin(thighAng) * 48;
       const ky = hy + Math.cos(thighAng) * 48;
       const ax = kx + Math.sin(thighAng - kneeBend) * 48;
       const ay = isSwing ? (ky + Math.cos(thighAng - kneeBend) * 48 - 10) : Math.min(204, ky + Math.cos(thighAng - kneeBend) * 48);
-      const phaseName = g < 0.2 ? '著地吸震' : (g < 0.55 ? '中期支撐（跟腱 SSC 儲能）' : (g < 0.8 ? '推蹬離地（大拇趾絞盤）' : '騰空擺盪'));
-      const statusText = warnDrop
-        ? `${phaseName}｜單腳骨盆側傾約 ${dropDeg}° → 膝蓋承受較多內扣力矩！建議強化臀中肌單腳穩定。`
-        : `${phaseName}｜骨盆保持水平穩定，足弓與阿基里斯腱有效儲能回彈！`;
+      const phaseName = g < 0.18 ? '1. 著地吸震' : (g < 0.30 ? '2. 中期支撐（跟腱 SSC 儲能）' : (g < 0.42 ? '3. 推蹬離地（大拇趾絞盤）' : (g < 0.92 ? '4. 騰空擺盪（腿向前折疊擺動）' : '5. 落地準備（銜接同腳下次著地）')));
+      const statusText = isSwing
+        ? `${phaseName}｜此階段單腳離地騰空，髖屈肌與膕繩肌協同將腿往前擺動，準備銜接下一次著地。`
+        : (g >= 0.96
+          ? `${phaseName}｜小腿與足部就位，準備進入下一個步態週期的著地吸震。`
+          : (warnDrop
+            ? `${phaseName}｜單腳骨盆側傾約 ${dropDeg}° → 膝關節側向負荷上升，可搭配單腳骨盆穩定訓練。`
+            : `${phaseName}｜單腳支撐期（典型跑步 < 50% 週期）：骨盆保持水平穩定，足弓與跟腱協同緩衝回彈。`));
 
       return {
         svg: `
@@ -657,7 +660,7 @@
           <!-- Stance Leg -->
           <polyline points="${hx},${hy} ${kx},${ky} ${ax},${ay}" fill="none" stroke="url(#muscG)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
           <line x1="${ax - 6}" y1="${ay + 2}" x2="${ax + 16}" y2="${ay + 2}" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
-          ${g < 0.72 ? `<line x1="${ax}" y1="206" x2="${ax - 6}" y2="162" stroke="#34d399" stroke-width="2.4" marker-end="url(#arrG)"/><text x="${ax + 10}" y="182" fill="#34d399" font-size="8.5" font-weight="700">地面反作用力</text>` : ''}
+          ${g < 0.42 ? `<line x1="${ax}" y1="206" x2="${ax - 6}" y2="162" stroke="#34d399" stroke-width="2.4" marker-end="url(#arrG)"/><text x="${ax + 10}" y="182" fill="#34d399" font-size="8.5" font-weight="700">地面反作用力</text>` : ''}
           <!-- Mini Front-View Pelvis Stability Indicator on Right -->
           <rect x="224" y="42" width="84" height="148" rx="10" fill="#0f172a" stroke="#1f2937"/>
           <text x="266" y="58" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="700">正面骨盆穩定</text>
