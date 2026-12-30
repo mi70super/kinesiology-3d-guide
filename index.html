@@ -1724,8 +1724,8 @@
             "x": 53,
             "y": 79,
             "role": "weak",
-            "label": "阿基里斯腱與深層屈肌（脛後肌位於小腿內深層）",
-            "tip": "繞過內踝拉提內側足弓的隱形鋼索。"
+            "label": "阿基里斯腱 Achilles Tendon（跟腱）",
+            "tip": "匯合腓腸肌與比目魚肌連至跟骨後方的粗壯肌腱；若要看內側深層的脛後肌，請切至上方 360° 模型隱藏表層小腿肌！"
           },
           {
             "x": 49,
@@ -2742,7 +2742,7 @@
         addPart('piriformis_m', '梨狀肌（深層髖外旋肌）', 'Piriformis', 'deep', C_TIGHT, E_TIGHT, '藏在臀大肌深處、橫跨薦骨到大轉子，正下方就是坐骨神經！', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.08,-0.28,-0.12], [s*0.22,-0.34,-0.10], [s*0.37,-0.38,-0.02], 0.032, 0.052, 10, 10, 'muscle'));
         });
-        addPart('glute_med', '臀中肌（穩定骨盆與膝蓋）', 'Gluteus Medius', 'deep', C_WEAK, E_WEAK, '位在骨盆外側（褲子後口袋外上角），止於大轉子外側面及後上面；側抬腿、貝殼式與單腳站立皆可訓練髖外旋與部分臀肌，實際參與程度依姿勢而異。', mb => {
+        addPart('glute_med', '臀中肌（穩定骨盆與膝蓋）', 'Gluteus Medius', 'deep', C_WEAK, E_WEAK, '位在骨盆外側（褲子後口袋外上角），止於大轉子外側面及後上面；側抬腿（髖外展）、貝殼式（髖外旋）與單腳站立（骨盆水平控制）皆可訓練部分臀肌，實際參與程度依姿勢而異。', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.36,-0.06,-0.04], [s*0.44,-0.22,-0.04], [s*0.42,-0.40,0.02], 0.045, 0.095, 12, 12, 'muscle'));
         });
         addPart('glute_min', '臀小肌（深層骨盆穩定與髖內旋肌）', 'Gluteus Minimus', 'deep', C_WEAK, E_WEAK, '藏在臀中肌正下方最深層，主要止於股骨大轉子前側面，與臀中肌共同維持單腳骨盆水平並協助髖內旋。', mb => {
@@ -3521,8 +3521,8 @@
           state.autoRotate = false;
           if (v === 'front') { cam3D.targetYaw = 0; cam3D.targetPitch = 0.08; }
           else if (v === 'back') { cam3D.targetYaw = Math.PI; cam3D.targetPitch = 0.08; }
-          else if (v === 'medial') { cam3D.targetYaw = Math.PI / 2; cam3D.targetPitch = 0.08; }
-          else if (v === 'lateral') { cam3D.targetYaw = -Math.PI / 2; cam3D.targetPitch = 0.08; }
+          else if (v === 'left') { cam3D.targetYaw = -Math.PI / 2; cam3D.targetPitch = 0.08; }
+          else if (v === 'right') { cam3D.targetYaw = Math.PI / 2; cam3D.targetPitch = 0.08; }
           else { cam3D.targetYaw = -0.55; cam3D.targetPitch = 0.14; cam3D.targetZoom = 1.15; }
         }));
       }
@@ -3701,11 +3701,11 @@
                     </div>
                   </div>
                   <div class="absolute top-2 right-2 flex items-center gap-1 text-[10px]">
-                    <button type="button" data-cam-view="front" class="px-1.5 py-0.5 rounded bg-black/65 hover:bg-[var(--primary)] text-white border border-white/15">前</button>
-                    <button type="button" data-cam-view="back" class="px-1.5 py-0.5 rounded bg-black/65 hover:bg-[var(--primary)] text-white border border-white/15">後</button>
-                    <button type="button" data-cam-view="medial" class="px-1.5 py-0.5 rounded bg-black/65 hover:bg-[var(--primary)] text-white border border-white/15">內</button>
-                    <button type="button" data-cam-view="lateral" class="px-1.5 py-0.5 rounded bg-black/65 hover:bg-[var(--primary)] text-white border border-white/15">外</button>
-                    <button type="button" data-cam-view="reset" class="px-1.5 py-0.5 rounded bg-black/65 hover:bg-[var(--primary)] text-sky-300 border border-white/15">↺</button>
+                    <button type="button" data-cam-view="front" class="px-1.5 py-0.5 rounded bg-black/65 hover:bg-[var(--primary)] text-white border border-white/15">正面</button>
+                    <button type="button" data-cam-view="back" class="px-1.5 py-0.5 rounded bg-black/65 hover:bg-[var(--primary)] text-white border border-white/15">背面</button>
+                    <button type="button" data-cam-view="left" class="px-1.5 py-0.5 rounded bg-black/65 hover:bg-[var(--primary)] text-white border border-white/15">左側</button>
+                    <button type="button" data-cam-view="right" class="px-1.5 py-0.5 rounded bg-black/65 hover:bg-[var(--primary)] text-white border border-white/15">右側</button>
+                    <button type="button" data-cam-view="reset" class="px-1.5 py-0.5 rounded bg-black/65 hover:bg-[var(--primary)] text-sky-300 border border-white/15" title="重設視角">↺</button>
                   </div>
                   <div class="absolute bottom-2.5 left-2.5 right-12 pointer-events-none">
                     <span class="inline-block px-2 py-0.5 rounded bg-black/65 text-white/90 text-[11px] leading-tight">
@@ -4339,6 +4339,14 @@
       return `<button type="button" data-jump-region="${targetMod.id}" data-jump-part="${part.key}" class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--primary)]/15 border border-[var(--primary)]/50 text-sky-300 hover:bg-[var(--primary)] hover:text-white text-[11px] font-bold transition-colors">🔗 此構造主講在「${targetMod.num}. ${targetMod.name}」→ 點此切換該章節</button>`;
     }
 
+    function isPartHiddenByPeel(part) {
+      if (!part) return false;
+      const pl = state.peelLevel || 0;
+      return (part.layer === 'superficial' && pl >= 25) || (part.layer === 'deep' && pl >= 50) || (part.layer === 'fascia' && pl >= 75) || (part.layer === 'nerve' && pl >= 95);
+    }
+    function getRevealPeelLevel(layer) {
+      return layer === 'superficial' ? 0 : (layer === 'deep' ? 20 : (layer === 'fascia' ? 45 : (layer === 'nerve' ? 70 : 0)));
+    }
     function updatePartInfoLive(part) {
       const box = document.getElementById('partInfoBox');
       if (!box) return;
@@ -4348,20 +4356,35 @@
         return;
       }
       const isHidden = state.hiddenParts.includes(part.key);
+      const hiddenByPeel = isPartHiddenByPeel(part);
+      const peelBadge = hiddenByPeel
+        ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">${(state.peelLevel||0) >= 98 ? '目前僅顯示骨骼（此肌層已隱藏）' : '此層已由透視拉桿隱藏'}</span>`
+        : '';
       box.innerHTML = `
         <div class="space-y-0.5 min-w-0 flex-1">
           <div class="flex items-center gap-2 flex-wrap">
             <strong class="text-sm text-[var(--foreground)]">${part.zh}</strong>
             <span class="font-mono text-[var(--primary)]">${part.en}</span>
             ${speakBtnsHTML(part.en)}
-            ${isHidden ? '<span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-semibold">✂️ 已隱藏</span>' : ''}
+            ${isHidden ? '<span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-semibold">✂️ 已隱藏</span>' : peelBadge}
           </div>
           <p class="text-[var(--muted-foreground)]">${part.desc}</p>${getMuscleOIHTML(part)}${getCrossRegionLinkHTML(part)}
         </div>
-        <button id="toggleSelPartBtn" class="px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] shrink-0">
-          ${isHidden ? '👁️ 放回這塊' : '✂️ 移掉這塊'}
-        </button>
+        ${hiddenByPeel && !isHidden
+          ? `<button id="revealPeelLayerBtn" class="px-2.5 py-1.5 rounded-lg font-semibold border border-amber-500/50 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 shrink-0">👁️ 顯示此肌層</button>`
+          : `<button id="toggleSelPartBtn" class="px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] shrink-0">${isHidden ? '👁️ 放回這塊' : '✂️ 移掉這塊'}</button>`}
       `;
+      const rb = document.getElementById('revealPeelLayerBtn');
+      if (rb) {
+        rb.addEventListener('click', () => {
+          state.peelLevel = getRevealPeelLevel(part.layer);
+          const sl = document.getElementById('peelSlider');
+          if (sl) sl.value = state.peelLevel;
+          const lbl = document.getElementById('peelLvlLabel');
+          if (lbl) lbl.textContent = (state.peelLevel)<5?'完整（全部顯示）':((state.peelLevel)<25?'表層肌淡出中':((state.peelLevel)<50?'深層肌淡出中':((state.peelLevel)<75?'筋膜肌腱淡出中':((state.peelLevel)<98?'神經淡出中':'純骨骼結構'))));
+          saveState(); updatePartInfoLive(part);
+        });
+      }
       const tb = document.getElementById('toggleSelPartBtn');
       if (tb) tb.addEventListener('click', () => {
         state.hiddenParts = isHidden ? state.hiddenParts.filter(k => k !== part.key) : [...state.hiddenParts, part.key];
@@ -4514,12 +4537,20 @@
         });
         peelSl.addEventListener('change', () => saveState());
       }
+      const syncSelectedAfterPeel = () => {
+        if (!state.selectedPartKey) return;
+        const mod = MODULES.find(m => m.id === state.regionId) || MODULES[0];
+        const part = getModelParts(mod.dissectionKey).find(p => p.key === state.selectedPartKey);
+        if (part) updatePartInfoLive(part);
+      };
+      if (peelSl) peelSl.addEventListener('input', syncSelectedAfterPeel);
       document.querySelectorAll('[data-peel-preset]').forEach(btn => btn.addEventListener('click', () => {
         state.peelLevel = Number(btn.dataset.peelPreset);
         if (peelSl) peelSl.value = state.peelLevel;
         const lbl = document.getElementById('peelLvlLabel');
         if (lbl) lbl.textContent = getPeelText(state.peelLevel);
         saveState();
+        syncSelectedAfterPeel();
       }));
       const undoBtn = document.getElementById('undoPeelBtn');
       if (undoBtn) undoBtn.addEventListener('click', () => {
