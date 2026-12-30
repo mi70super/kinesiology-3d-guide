@@ -161,6 +161,7 @@
       state.simVal = L.sim.val;
       state.hipRot = 0;
       state.muscleIdx = 0;
+      state.subIdx = 0;
       state.selfTest = null;
     }
     syncSimDefault();
@@ -188,6 +189,426 @@
     // BESPOKE DARK-STUDIO MEDICAL SVG GENERATOR FOR ALL 10 REGIONS
     // =========================================================================
     const ARROW_DEF = '';
+
+
+
+    // =========================================================================
+    // CONCRETE ANATOMICAL ORIGIN-PATH-INSERTION SUB-MUSCLE CATALOG (ALL 41 TABS)
+    // =========================================================================
+    const SUB_MUSCLES = {"deep_flex": [{"name": "頸長肌", "en": "Longus Colli", "tag": "貼在頸椎最前側", "origin": "C3–T3 椎體前外側與橫突", "insertion": "C1 前結節與 C2–C6 椎體前側", "action": "把過凸的頸椎前側拉平、穩定頸椎曲度。", "detail": "就像頸椎的「深層腹橫肌」！做微收下巴（點頭動作）時主要就是它在發力，對抗低頭烏龜頸。", "tpl": "neck_side", "path": "M158,142 Q161,108 156,74", "o": [158, 142], "i": [156, 74], "pull": "M172,118 L172,94"}, {"name": "頭長肌", "en": "Longus Capitis", "tag": "直連顱底・主控點頭", "origin": "C3–C6 頸椎橫突前結節", "insertion": "枕骨底部（顱底前下方）", "action": "輕微點頭收下巴（上頸椎屈曲），不讓表層胸鎖乳突肌代償。", "detail": "練收下巴時如果喉結兩側爆青筋，代表表層代打了；動作縮小到「點頭 1 公分」才能精準啟動頭長肌。", "tpl": "neck_side", "path": "M159,122 Q160,92 152,64", "o": [159, 122], "i": [152, 64], "pull": "M174,98 L166,76"}], "upper_trap": [{"name": "上斜方肌", "en": "Upper Trapezius", "tag": "連到鎖骨外側與肩峰", "origin": "枕骨外隆凸、項韌帶與 C7 棘突", "insertion": "鎖骨外 1/3 後緣與肩峰", "action": "聳肩、協助肩胛骨上旋（舉手過頭必備！），單側收縮讓頭側彎。", "detail": "它不是壞人！很多人覺得上斜方緊繃其實是「被拉長過勞」，除了放鬆更要練中下斜方幫它分擔。", "tpl": "neck_back", "path": "M170,48 Q208,92 252,130", "o": [170, 48], "i": [252, 130], "pull": "M234,112 L212,92"}, {"name": "提肩胛肌", "en": "Levator Scapulae", "tag": "落枕最常見痛點", "origin": "C1–C4 頸椎橫突", "insertion": "肩胛骨「內側上角」", "action": "上提肩胛骨、讓肩胛骨「下旋」（剛好跟上斜方肌相反）。", "detail": "肩頸交界處（肩胛骨內上角）按起來有一顆超痠硬塊，9 成就是提肩胛肌的止點！", "tpl": "neck_back", "path": "M176,78 Q194,100 208,124", "o": [176, 78], "i": [208, 124], "pull": "M202,114 L188,94"}], "scm": [{"name": "胸骨頭", "en": "Sternal Head of SCM", "tag": "斜切脖子最明顯那條", "origin": "胸骨柄前側（鎖骨正中間凹槽）", "insertion": "耳後「乳突」與枕骨外側", "action": "單側收縮讓頭「轉向對側」＋側彎向同側；雙側收縮會把頭往前推。", "detail": "照鏡子把頭往左轉，右邊脖子浮出來那條 V 字線就是胸骨頭！低頭滑手機常讓它縮短緊繃。", "tpl": "neck_side", "path": "M198,138 Q174,100 146,60", "o": [198, 138], "i": [146, 60], "pull": "M168,90 L186,118"}, {"name": "鎖骨頭", "en": "Clavicular Head of SCM", "tag": "接鎖骨內 1/3", "origin": "鎖骨內側 1/3 上緣", "insertion": "耳後「乳突」", "action": "輔助吸氣（胸式呼吸過度時常過勞）與頸椎前屈。", "detail": "壓力大常聳肩喘氣的人，鎖骨頭會特別硬，練腹式 360° 呼吸能明顯幫它減壓。", "tpl": "neck_side", "path": "M178,144 Q162,104 146,60", "o": [178, 144], "i": [146, 60], "pull": "M158,96 L170,124"}], "suboccip": [{"name": "頭後大小直肌", "en": "Rectus Capitis Posterior", "tag": "後腦勺正下方微仰頭", "origin": "C1 後結節＆C2 棘突", "insertion": "枕骨下項線（後腦骨下緣）", "action": "極精細的抬頭（上頸椎伸展），讓烏龜頸時眼睛還能看前面。", "detail": "這群小肌肉本體感覺受器非常密集；只要長期烏龜頸仰頭看螢幕，它們就被迫一直縮短卡死。", "tpl": "neck_back", "path": "M170,82 L160,60 M170,82 L180,60", "o": [170, 82], "i": [180, 60], "pull": "M192,66 L192,80"}, {"name": "頭上下斜肌", "en": "Obliquus Capitis", "tag": "控制 C1-C2 轉頭", "origin": "C2 棘突 / C1 橫突", "insertion": "C1 橫突 / 枕骨外側下緣", "action": "負責脖子轉動前 50% 的關鍵旋轉微調（C1 繞著 C2 轉）。", "detail": "用兩顆花生球輕托在後腦骨凹槽微點頭，就是針對這群深層微調肌溫和減壓（絕不硬壓）。", "tpl": "neck_back", "path": "M170,84 L196,74 L188,58", "o": [170, 84], "i": [188, 58], "pull": "M204,76 L194,64"}], "mid_trap": [{"name": "中斜方肌", "en": "Middle Trapezius", "tag": "水平把肩胛往中間夾", "origin": "C7–T3 胸椎棘突", "insertion": "肩峰內緣與肩胛棘上緣", "action": "純粹的肩胛骨後收（夾背），對抗圓肩駝背。", "detail": "做水平划船、臉拉（Face Pull）時，就是由中斜方把肩胛骨穩穩拉回胸廓後方。", "tpl": "thoracic_back", "path": "M170,54 L232,54", "o": [170, 54], "i": [232, 54], "pull": "M220,44 L190,44"}, {"name": "下斜方肌", "en": "Lower Trapezius", "tag": "斜下拉穩肩胛＋舉手幫手", "origin": "T4–T12 胸椎棘突", "insertion": "肩胛棘內側基部", "action": "下壓肩胛骨並協助「肩胛上旋」，讓舉手過頭不聳肩！", "detail": "Y 字平舉（Prone Y）最能練到這條！它是過頭舉、引體向上防止肩夾擠的核心功臣。", "tpl": "thoracic_back", "path": "M170,126 L202,62", "o": [170, 126], "i": [202, 62], "pull": "M206,78 L186,112"}, {"name": "菱形肌（大小）", "en": "Rhomboid Major & Minor", "tag": "墊在斜方肌深層", "origin": "C7–T5 棘突", "insertion": "肩胛骨「整個內側緣」", "action": "後收＋上提＋「下旋」肩胛骨（膏肓處深層痠痛常客）。", "detail": "因為方向是從脊椎「斜向下」接到肩胛骨內緣，它負責拉緊膏肓並在中下背划船時穩定肩胛。", "tpl": "thoracic_back", "path": "M170,52 L196,86", "o": [170, 52], "i": [196, 86], "pull": "M192,78 L178,60"}], "erector": [{"name": "最長肌＆棘肌", "en": "Longissimus & Spinalis", "tag": "緊貼脊椎兩側", "origin": "薦骨、腰椎與下胸椎橫突／棘突", "insertion": "上胸椎橫突、肋骨與枕骨", "action": "伸展胸椎（挺胸打開駝背）並維持負重時脊椎剛性。", "detail": "硬舉與前蹲舉時要撐住上背不圓掉，就是靠胸椎段豎脊肌強力的等長耐力！", "tpl": "thoracic_back", "path": "M180,164 L182,42", "o": [180, 164], "i": [182, 42], "pull": "M192,76 L192,108"}, {"name": "髂肋肌", "en": "Iliocostalis", "tag": "最外側連到肋骨角", "origin": "髂嵴（骨盆後上緣）與下肋骨", "insertion": "上中肋骨角與下頸椎橫突", "action": "伸展胸腰椎＋單側側彎軀幹。", "detail": "在背部豎脊肌三兄弟裡最靠外側，摸起來像兩條粗柱子一路從骨盆往上撐住肋骨。", "tpl": "thoracic_back", "path": "M196,164 Q202,106 196,54", "o": [196, 164], "i": [196, 54], "pull": "M208,92 L208,124"}], "pec_minor": [{"name": "胸大肌（鎖骨＆胸骨部）", "en": "Pectoralis Major", "tag": "扇形匯聚到肱骨前側", "origin": "鎖骨內半、胸骨與第 1–6 肋軟骨", "insertion": "肱骨「大結節嵴」（結節間溝外側）", "action": "水平內收（臥推夾胸）、肩內轉與屈肩。", "detail": "從前胸大片扇形集中接到上手臂前外側；過度臥推少拉背容易讓肩膀被往前內轉拉住。", "tpl": "chest_front", "path": "M176,84 Q214,80 250,86", "o": [176, 84], "i": [250, 86], "pull": "M236,74 L204,74"}, {"name": "胸小肌", "en": "Pectoralis Minor", "tag": "接肩胛骨「喙突」・不連手臂！", "origin": "第 3–5 肋骨前側", "insertion": "肩胛骨前側「喙突」（Coracoid Process）", "action": "把肩胛骨往前傾、下壓拉扯（低頭含胸的元兇之一）。", "detail": "超關鍵細節：它根本沒連到手臂骨！它是從肋骨往上勾住肩胛骨的「喙突」，太緊會害肩胛卡住翻不上去。", "tpl": "chest_front", "path": "M212,118 L222,58", "o": [212, 118], "i": [222, 58], "pull": "M208,74 L202,98"}], "lat": [{"name": "胸腰筋膜→肱骨前內側", "en": "Latissimus Dorsi Path", "tag": "從下背一路繞到手臂前側！", "origin": "T7–L5 棘突、胸腰筋膜與髂嵴後方", "insertion": "穿過腋下「轉一圈」止於肱骨結節間溝（前內側）", "action": "引體向上主力（肩伸展＋內收），並會把手臂「內轉」！", "detail": "超容易誤會的細節：闊背肌長在背後，卻繞到「手臂骨前內側」固定！所以闊背太緊會卡住雙手舉過頭，害腰椎反弓。", "tpl": "thoracic_back", "path": "M172,158 Q224,126 250,78", "o": [172, 158], "i": [250, 78], "pull": "M236,92 L212,116"}, {"name": "大圓肌（小闊背）", "en": "Teres Major", "tag": "闊背肌的貼身小幫手", "origin": "肩胛骨「下角背面」", "insertion": "肱骨小結節嵴（緊鄰闊背肌止點）", "action": "跟闊背肌完全同功能：肩伸展、內收、內轉。", "detail": "因為起點在肩胛下角、止點跟闊背黏一起，引體向上與划船時腋下後側超有感就是它！", "tpl": "thoracic_back", "path": "M220,100 L250,78", "o": [220, 100], "i": [250, 78], "pull": "M242,92 L228,100"}], "rot_cuff": [{"name": "棘上肌", "en": "Supraspinatus", "tag": "穿過肩峰下隧道・外展啟動", "origin": "肩胛骨「棘上窩」（肩胛棘上方）", "insertion": "穿過肩峰正下方 → 肱骨大結節「最頂端」", "action": "啟動手臂外展前 15°–30°，並把肱骨頭拉進關節窩防上衝。", "detail": "肌腱剛好走在肩峰骨頭正下方，肩夾擠疼痛弧（60°–120°）最常被摩擦到的就是這條！", "tpl": "shoulder_back", "path": "M124,54 Q176,48 220,62", "o": [124, 54], "i": [220, 62], "pull": "M196,44 L164,46"}, {"name": "棘下肌", "en": "Infraspinatus", "tag": "肩膀最強「外旋」主力", "origin": "肩胛骨「棘下窩」（背面大片區域）", "insertion": "肱骨大結節「中段後面」", "action": "肩關節外旋（招財貓往外打開）＋拉穩肱骨頭向後不前滑。", "detail": "常臥推、久坐圓肩的人外旋普遍偏弱，強化棘下肌能大幅改善舉重過頭穩定度！", "tpl": "shoulder_back", "path": "M126,112 Q178,94 226,74", "o": [126, 112], "i": [226, 74], "pull": "M202,94 L168,106"}, {"name": "小圓肌", "en": "Teres Minor", "tag": "外旋小幫手", "origin": "肩胛骨「外側緣」中上段", "insertion": "肱骨大結節「最下後面」", "action": "協助棘下肌做肩外旋＋水平外展，保護後側關節囊。", "detail": "貼在棘下肌正下方，跟棘下肌一起對抗胸大肌與闊背肌超強的內轉拉力。", "tpl": "shoulder_back", "path": "M154,126 L226,84", "o": [154, 126], "i": [226, 84], "pull": "M204,106 L176,120"}, {"name": "肩胛下肌", "en": "Subscapularis", "tag": "唯一藏在「前側」・強內旋", "origin": "肩胛骨「前側」整個肩胛下窩（貼著肋骨）", "insertion": "肱骨「小結節」（唯一接小結節！）", "action": "肩關節強內旋，並像前側安全帶一樣擋住肱骨頭不往前跑。", "detail": "旋轉肌袖四條裡唯一長在肩胛骨「前面」、止於「小結節」的肌肉，體積其實最大！", "tpl": "shoulder_front", "path": "M148,102 Q186,88 224,78", "o": [148, 102], "i": [224, 78], "pull": "M204,94 L172,102"}], "deltoid": [{"name": "前三角肌", "en": "Anterior Deltoid", "tag": "起自鎖骨外側", "origin": "鎖骨「外側 1/3」前緣", "insertion": "肱骨外側「三角肌粗隆」", "action": "肩屈曲（前平舉、推舉主力）與輔助內轉。", "detail": "臥推、肩推幾乎都會練到它，通常是三束裡最發達但也最容易代償過勞的一束。", "tpl": "shoulder_front", "path": "M196,44 Q224,84 228,132", "o": [196, 44], "i": [228, 132], "pull": "M212,110 L204,80"}, {"name": "中三角肌", "en": "Lateral Deltoid", "tag": "起自肩峰・側平舉主力", "origin": "肩胛骨「肩峰」外側緣", "insertion": "肱骨外側「三角肌粗隆」", "action": "手臂側平舉（肩外展 15°–90° 最強主力）。", "detail": "多羽狀肌纖維排列，橫切面積大、力氣足，但需要棘上肌先啟動並壓穩肱骨頭才不夾擠。", "tpl": "shoulder_back", "path": "M214,54 Q236,92 224,134", "o": [214, 54], "i": [224, 134], "pull": "M242,112 L238,80"}, {"name": "後三角肌", "en": "Posterior Deltoid", "tag": "起自肩胛棘・防圓肩關鍵", "origin": "肩胛骨「肩胛棘」下唇", "insertion": "肱骨外側「三角肌粗隆」", "action": "水平外展（反向飛鳥）、肩伸展與協助外旋。", "detail": "從肩胛骨背面斜切接到手臂外側，練強它能拉回圓肩並平衡前三角的拉力。", "tpl": "shoulder_back", "path": "M142,72 Q196,102 222,134", "o": [142, 72], "i": [222, 134], "pull": "M200,120 L168,96"}], "serratus": [{"name": "前鋸肌（肋骨→肩胛內緣）", "en": "Serratus Anterior", "tag": "穿過肩胛底面貼住肋骨！", "origin": "第 1–9 肋骨外側（像鋸齒狀）", "insertion": "從肩胛骨「底面」穿過去，固定在肩胛骨「內側緣前方」", "action": "肩胛前突（出拳推遠）＋「強力肩胛上旋」，把肩胛骨牢牢吸在胸廓上！", "detail": "它藏在肩胛骨與肋骨中間，一旦無力肩胛下角就會翹起來（翼狀肩），舉手就容易卡肩峰！", "tpl": "shoulder_front", "path": "M88,128 Q122,116 144,126", "o": [88, 128], "i": [144, 126], "pull": "M132,140 L102,140"}, {"name": "前鋸肌下部纖維", "en": "Lower Serratus Fibers", "tag": "過頭舉「上旋力偶」核心", "origin": "第 5–9 肋骨外側", "insertion": "肩胛骨「下角前側面」", "action": "專門把肩胛骨下角「往腋下外側拉轉」，完成過頭最後 60° 上旋。", "detail": "伏地挺身頂端多推 2 公分（Push-up Plus）或牆天使手往上滑，就是在啟動下部纖維！", "tpl": "shoulder_front", "path": "M92,148 Q120,148 144,154", "o": [92, 148], "i": [144, 154], "pull": "M134,166 L104,162"}], "biceps_lh": [{"name": "肱二頭肌「長頭」肌腱", "en": "Long Head of Biceps", "tag": "穿過關節囊＋結節間溝", "origin": "肩胛骨「盂上結節」（關節窩最上方）", "insertion": "轉 90° 走進肱骨「結節間溝」往下止於前臂「橈骨粗隆」", "action": "屈肘、前臂旋後，並像壓條一樣幫忙把肱骨頭壓穩在肩窩裡。", "detail": "肩膀正前方摸起來有一條細細會痛的溝（結節間溝），就是長頭肌腱彎折通過的軌道！", "tpl": "shoulder_front", "path": "M212,62 Q228,60 228,80 L228,176", "o": [212, 62], "i": [228, 176], "pull": "M244,136 L244,104"}, {"name": "肱二頭肌「短頭」", "en": "Short Head of Biceps", "tag": "起自喙突（跟胸小肌同點）", "origin": "肩胛骨前側「喙突尖端」", "insertion": "與長頭匯合止於前臂「橈骨粗隆」", "action": "屈肘、前臂旋後，以及輔助肩屈曲與內收。", "detail": "起點在喙突（偏內側），不像長頭會穿進肩關節內，所以較少發生肌腱夾擠發炎。", "tpl": "shoulder_front", "path": "M192,60 Q212,112 224,176", "o": [192, 60], "i": [224, 176], "pull": "M204,132 L198,100"}], "biceps": [{"name": "肱二頭肌（長／短頭）", "en": "Biceps Brachii", "tag": "止於「橈骨」・主控轉掌心朝上", "origin": "肩胛骨盂上結節（長頭）＆喙突（短頭）", "insertion": "前臂外側「橈骨粗隆」與二頭肌腱膜", "action": "最強「前臂旋後」（掌心轉朝上）＋屈肘＋輔助屈肩。", "detail": "因為它接在「會轉動的橈骨」上，所以掌心朝上（旋後）做彎舉時二頭肌出力最滿！", "tpl": "elbow_front", "path": "M164,34 Q158,74 154,116", "o": [164, 34], "i": [154, 116], "pull": "M142,88 L146,58"}, {"name": "肱肌", "en": "Brachialis", "tag": "止於「尺骨」・純屈肘引擎", "origin": "肱骨前下半段", "insertion": "前臂內側「尺骨粗隆」（不隨手腕轉動）", "action": "不管掌心朝上、朝下或對握，它都是最純粹的屈肘主力！", "detail": "墊在二頭肌正下方；因為接在「不會自轉的尺骨」上，正握彎舉時特別能獨立練到它。", "tpl": "elbow_front", "path": "M164,66 L170,114", "o": [164, 66], "i": [170, 114], "pull": "M180,94 L178,74"}, {"name": "肱橈肌", "en": "Brachioradialis", "tag": "錘式彎舉最有感", "origin": "肱骨外上髁上方稜線", "insertion": "橈骨最下端「莖突」（靠近大拇指腕部）", "action": "手腕中立位（拇指朝上錘式握法）時屈肘效率最強！", "detail": "形成前臂外側最厚那塊肌肉，拉單槓、舉重高拉與錘式彎舉都超仰賴它。", "tpl": "elbow_front", "path": "M152,88 Q144,126 146,162", "o": [152, 88], "i": [146, 162], "pull": "M134,136 L140,108"}], "triceps": [{"name": "三頭肌「長頭」", "en": "Long Head of Triceps", "tag": "唯一跨過「肩關節」", "origin": "肩胛骨「盂下結節」（肩窩正下方）", "insertion": "尺骨「鷹嘴突」（手肘正後方尖骨）", "action": "伸直手肘＋伸肩（把手臂往後拉）；舉手過頭才能完全拉長它！", "detail": "因為起點在肩胛骨，過頭三頭臂屈伸（手臂舉高）最能拉長並刺激長頭。", "tpl": "elbow_back", "path": "M148,46 Q156,74 159,103", "o": [148, 46], "i": [159, 103], "pull": "M144,82 L144,58"}, {"name": "外側頭＆內側頭", "en": "Lateral & Medial Heads", "tag": "單關節純伸肘推力", "origin": "肱骨後側上外段（外側頭）＆下深層（內側頭）", "insertion": "共同肌腱止於尺骨「鷹嘴突」", "action": "不跨肩膀，純粹負責伸直手肘（臥推、伏地挺身、撐體鎖定）。", "detail": "外側頭就是手臂背面最明顯的「馬蹄形」外側線條；內側頭墊在最深層隨時都在出力。", "tpl": "elbow_back", "path": "M172,56 Q172,82 161,103", "o": [172, 56], "i": [161, 103], "pull": "M182,84 L182,64"}], "ext_wrist": [{"name": "橈側伸腕短肌 (ECRB)", "en": "Extensor Carpi Radialis Brevis", "tag": "「網球肘」頭號苦主！", "origin": "肱骨「外上髁」共同伸肌總腱", "insertion": "手背「第 3 掌骨底」（中指根部）", "action": "伸直手腕並穩住握拳姿勢（用力抓握時它其實一直等長收縮！）。", "detail": "這就是網球肘最常過勞發炎的那條！反覆緊握滑鼠、硬舉正握或反拍甩腕都會一直拉扯外上髁止點。", "tpl": "elbow_back", "path": "M178,102 Q178,136 168,174", "o": [178, 102], "i": [168, 174], "pull": "M192,148 L192,120"}, {"name": "伸指總肌＆尺側伸腕肌", "en": "Extensor Digitorum & ECU", "tag": "張開手指＋穩定手腕小指側", "origin": "肱骨「外上髁」", "insertion": "第 2–5 手指背側伸肌腱帽＆第 5 掌骨底", "action": "把手指張開並把拳頭往小指側微翹（穩定手腕尺側）。", "detail": "配合離心垂腕（慢放 3 秒）漸進訓練，是重建前臂伸肌肌腱耐受度的黃金動作。", "tpl": "elbow_back", "path": "M176,104 Q166,138 158,176", "o": [176, 104], "i": [158, 176], "pull": "M144,148 L150,122"}], "flex_wrist": [{"name": "旋前圓肌", "en": "Pronator Teres", "tag": "從內上髁斜拉到橈骨", "origin": "肱骨「內上髁」與尺骨冠突", "insertion": "橈骨中段外側面", "action": "把前臂轉成掌心朝下（旋前），高球肘內側緊繃常伴隨它過勞。", "detail": "正中神經剛好從它的兩頭中間穿過，過度緊繃有時會引起前臂掌側痠脹。", "tpl": "elbow_front", "path": "M178,102 L152,134", "o": [178, 102], "i": [152, 134], "pull": "M154,116 L170,104"}, {"name": "橈側＆尺側屈腕肌", "en": "FCR & FCU", "tag": "「高球肘」主要負荷群", "origin": "肱骨「內上髁」共同屈肌總腱", "insertion": "第 2–3 掌骨底（FCR）＆豆狀骨／第 5 掌骨（FCU）", "action": "用力屈腕、抓握單槓／啞鈴與保護手肘內側副韌帶（UCL）。", "detail": "拉單槓、攀岩或反覆甩腕時若量跳太快，內上髁這個共同起點就容易出現壓痛。", "tpl": "elbow_front", "path": "M178,104 Q176,138 172,174", "o": [178, 104], "i": [172, 174], "pull": "M190,148 L190,120"}], "thenar": [{"name": "拇短展肌＆拇對掌肌", "en": "APB & Opponens Pollicis", "tag": "大拇指對掌抓握靈魂", "origin": "屈肌支持帶、舟狀骨與大多角骨", "insertion": "大拇指第一掌骨外側與近節指骨底", "action": "把大拇指拉離掌心並轉去跟其他四指「對捏」（拿水瓶、握槓鎖扣）。", "detail": "這塊就是手掌最厚實的「大魚際」；腕隧道症候群嚴重壓迫正中神經時，這裡會出現無力或萎縮。", "tpl": "hand_palm", "path": "M142,140 Q120,124 106,102", "o": [142, 140], "i": [106, 102], "pull": "M112,126 L132,138"}, {"name": "拇短屈肌＆拇收肌", "en": "FPB & Adductor Pollicis", "tag": "強力捏力引擎", "origin": "頭狀骨、第 2–3 掌骨（拇收肌）", "insertion": "大拇指近節指骨基部內側", "action": "把大拇指緊緊夾向食指（捏槓片、勾握鎖拇指超關鍵）。", "detail": "虎口摸起來厚厚軟軟那塊就是拇收肌！長時間滑手機或打字按空白鍵也常讓虎口發緊。", "tpl": "hand_palm", "path": "M156,112 L110,104", "o": [156, 112], "i": [110, 104], "pull": "M124,96 L146,98"}], "hypothenar": [{"name": "小指外展肌＆短屈肌", "en": "Abductor & Flexor Digiti Minimi", "tag": "小指球・握槓防滑鎖", "origin": "豆狀骨與鉤狀骨鉤（手腕小指側）", "insertion": "小指近節指骨底內側", "action": "張開並彎曲小指，緊握槓鈴／啞鈴時鎖住手掌外側緣。", "detail": "尺神經在腕部蓋恩氏管剛好經過豆狀骨與鉤狀骨旁，騎單車長時間壓這裡容易手麻！", "tpl": "hand_palm", "path": "M184,136 Q194,114 196,92", "o": [184, 136], "i": [196, 92], "pull": "M206,110 L200,130"}, {"name": "小指對掌肌", "en": "Opponens Digiti Minimi", "tag": "把掌心捲成杯狀", "origin": "鉤狀骨鉤與屈肌支持帶", "insertion": "第 5 掌骨整個尺側緣", "action": "把第 5 掌骨往前捲向大拇指，讓手掌包緊球體或槓鈴。", "detail": "跟大魚際一起合作形成「橫向掌弓」，讓手掌貼合器材而不是死板板硬壓。", "tpl": "hand_palm", "path": "M182,138 L192,102", "o": [182, 138], "i": [192, 102], "pull": "M176,114 L164,114"}], "intrinsics": [{"name": "背側＆掌側骨間肌", "en": "Dorsal & Palmar Interossei", "tag": "張開(DAB) / 併攏(PAD)手指", "origin": "相鄰掌骨的側面之間", "insertion": "近節指骨基部與伸肌腱帽", "action": "背側骨間肌「張開手指（橡皮筋外撐）」、掌側骨間肌「併攏手指」。", "detail": "口訣超好背：DAB（Dorsal ABduct 背側張開）、PAD（Palmar ADduct 掌側併攏）！", "tpl": "hand_palm", "path": "M150,118 L142,84 M164,118 L174,84", "o": [150, 118], "i": [142, 84], "pull": "M130,68 L114,68"}, {"name": "蚓狀肌", "en": "Lumbricals", "tag": "奇特起點：起在「肌腱」上！", "origin": "手指深屈肌肌腱（不是骨頭！）", "insertion": "繞到手指背面伸肌腱帽", "action": "同時「彎曲掌指關節＋伸直指尖」（就是肌腱滑動操的「鴨嘴」姿勢！）。", "detail": "沒有起在骨頭上，而是直接長在屈肌肌腱上，負責寫字、彈琴與精細抓握控制。", "tpl": "hand_palm", "path": "M158,120 L154,78", "o": [158, 120], "i": [154, 78], "pull": "M148,96 L154,114"}], "thumb_ext": [{"name": "拇外展長肌 (APL)", "en": "Abductor Pollicis Longus", "tag": "「媽媽手」兩條苦主之一", "origin": "橈骨＆尺骨背面中段", "insertion": "通過手腕大拇指側隧道 → 第一掌骨基部", "action": "把大拇指往外拉開並輔助腕部橈偏。", "detail": "反覆抱小孩、單手滑大螢幕手機時，肌腱在手腕大拇指側狹窄隧道反覆摩擦就會引發媽媽手。", "tpl": "hand_palm", "path": "M148,178 Q138,148 122,118", "o": [148, 178], "i": [122, 118], "pull": "M122,142 L132,164"}, {"name": "拇伸短肌 (EPB)", "en": "Extensor Pollicis Brevis", "tag": "穿過同一個隧道・伸直拇指", "origin": "橈骨遠端背面與骨間膜", "insertion": "大拇指「近節指骨」背面", "action": "伸直大拇指第一關節（比讚的手勢）。", "detail": "跟 APL 擠在同一個「第一背側室」隧道內，Finkelstein 握拇指下壓測試拉的就是這兩條！", "tpl": "hand_palm", "path": "M142,174 Q134,144 106,96", "o": [142, 174], "i": [106, 96], "pull": "M110,126 L124,150"}], "diaphragm": [{"name": "肋骨部＆胸骨部（穹頂）", "en": "Costal & Sternal Diaphragm", "tag": "吸氣往下壓建立腹內壓", "origin": "下 6 肋骨內面與胸骨劍突後方", "insertion": "中央「中心腱」（像降落傘頂）", "action": "吸氣時穹頂往下拉平，把肺拉開同時向下加壓撐滿「核心氣缸」。", "detail": "這就是為什麼大重量深蹲／硬舉前要「往肚子側腰 360° 吸氣」而不是聳肩喘氣！", "tpl": "core_side", "path": "M218,74 Q174,46 136,74", "o": [218, 74], "i": [174, 58], "pull": "M174,62 L174,88"}, {"name": "腰椎腳（左右腳）", "en": "Lumbar Crura of Diaphragm", "tag": "直接勾住 L1–L3 腰椎！", "origin": "L1–L3 腰椎椎體前側面", "insertion": "向上匯入橫膈膜中心腱", "action": "橫膈膜其實直接長在腰椎上，呼吸深度會直接影響腰椎穩定與張力！", "detail": "很多人沒想到呼吸跟腰痛有關——因為橫膈膜腳就黏在腰椎前面，跟腰大肌緊鄰！", "tpl": "core_side", "path": "M138,100 Q152,78 174,58", "o": [138, 100], "i": [174, 58], "pull": "M154,74 L144,92"}], "tva": [{"name": "腹橫肌", "en": "Transverse Abdominis (TvA)", "tag": "最深層・橫向 360° 天然腰帶", "origin": "後方胸腰筋膜、髂嵴、下 6 肋內面", "insertion": "水平環繞腹部 → 正前方「腹白線」", "action": "像收緊寬版重訓腰帶一樣向內撐緊腹壓，穩定每節腰椎。", "detail": "纖維是「橫著繞一圈」的，所以它不是做仰臥起坐捲腹，而是死蟲式吐氣時肚子四面繃緊！", "tpl": "core_front", "path": "M118,110 Q170,104 222,110", "o": [118, 110], "i": [170, 107], "pull": "M134,98 L160,98"}, {"name": "腹外斜肌＆腹內斜肌", "en": "External & Internal Obliques", "tag": "X 字交叉・抗旋轉＆防肋骨外翻", "origin": "外斜：下 8 肋外側｜內斜：髂嵴與胸腰筋膜", "insertion": "外斜：往「插口袋方向」到骨盆/腹白線｜內斜：反方向往上到下肋", "action": "抗旋轉（農夫走路、棒式不晃）、穩定肋骨不下翻，與旋轉軀幹。", "detail": "兩層斜肌呈 X 交叉包裹側面，就像斜紋加強筋，負責把上下半身的力量順暢傳遞。", "tpl": "core_front", "path": "M116,86 L168,144 M224,136 L172,88", "o": [116, 86], "i": [168, 144], "pull": "M134,116 L154,132"}, {"name": "腹直肌", "en": "Rectus Abdominis", "tag": "最表層六塊肌・連胸骨到恥骨", "origin": "恥骨聯合與恥骨嵴", "insertion": "胸骨劍突與第 5–7 肋軟骨", "action": "抗腰椎過度反弓（過頭舉拉住肋骨！）、骨盆後傾與脊椎前屈。", "detail": "實戰上它最重要的功能其實是「防止腰椎過伸反弓」，而不只是拿來做仰臥起坐。", "tpl": "core_front", "path": "M156,168 L156,74 M184,168 L184,74", "o": [156, 168], "i": [156, 74], "pull": "M142,102 L142,134"}], "pelvic_floor": [{"name": "提肛肌群（吊床主力）", "en": "Levator Ani", "tag": "從恥骨一路掛到尾骨的吊床", "origin": "前方「恥骨」後方與兩側閉孔筋膜", "insertion": "後方「尾骨」與會陰中心腱", "action": "從最底部承托內臟，吸氣時微降延展、吐氣出力時微微上提承接腹內壓！", "detail": "如果橫膈膜是活塞頂蓋、腹橫肌是四周桶壁，提肛肌群就是整個核心氣缸的「彈性底蓋」。", "tpl": "core_side", "path": "M206,160 Q168,176 122,164", "o": [206, 160], "i": [122, 164], "pull": "M168,174 L168,150"}, {"name": "尾骨肌", "en": "Coccygeus", "tag": "後側補強支撐", "origin": "骨盆兩側「坐骨棘」", "insertion": "薦骨下緣與尾骨側面", "action": "協助封閉骨盆出口後方並穩定薦尾關節。", "detail": "大重量深蹲／硬舉或跳躍時，骨盆底肌必須「能收也能放」，長期憋氣過緊反而容易漏尿或骨盆底痠。", "tpl": "core_side", "path": "M158,156 L124,158", "o": [158, 156], "i": [124, 158], "pull": "M144,146 L144,132"}], "multifidus": [{"name": "深層多裂肌（跨 2 節）", "en": "Deep Multifidus", "tag": "緊鎖相鄰腰椎防滑移", "origin": "薦骨背面與腰椎關節突（乳突）", "insertion": "往「內上方」跨 2 節止於棘突", "action": "像小拉繩一節一節扣緊腰椎，控制微幅剪力與旋轉不亂晃。", "detail": "背痛後深層多裂肌常出現抑制變弱；鳥狗式（不晃水杯）最能溫和重建它的精細穩定！", "tpl": "core_side", "path": "M122,130 L110,98 M122,110 L110,78", "o": [122, 130], "i": [110, 98], "pull": "M102,110 L108,124"}, {"name": "淺層多裂肌（跨 3–4 節）", "en": "Superficial Multifidus", "tag": "維持腰椎自然微前凸", "origin": "薦骨背面與髂後上棘", "insertion": "向上跨越 3–4 節止於上方腰椎棘突", "action": "協助維持腰椎中立生理曲線，抗負重彎腰時的屈曲力矩。", "detail": "與前側腹橫肌前後夾擊，幫腰椎建立最扎實的節段穩定度。", "tpl": "core_side", "path": "M120,136 Q106,98 112,56", "o": [120, 136], "i": [112, 56], "pull": "M98,84 L102,112"}], "front": [{"name": "腰大肌", "en": "Psoas Major", "tag": "從「腰椎側面」穿過骨盆到股骨！", "origin": "T12–L5 腰椎椎體側面與橫突", "insertion": "穿過骨盆前緣 → 股骨「小轉子」（大腿內後側！）", "action": "抬大腿（屈髖）並同時拉穩腰椎；過緊或代償時會把腰椎往前拉！", "detail": "超關鍵解剖：它一頭黏在「腰椎」、另一頭繞到大腿骨內側「小轉子」，所以久坐髖屈緊常連帶下背悶！", "tpl": "hip_front", "path": "M158,42 Q144,90 114,136", "o": [158, 42], "i": [114, 136], "pull": "M124,116 L142,82"}, {"name": "髂肌", "en": "Iliacus", "tag": "起自骨盆內側「髂窩」", "origin": "骨盆內部大片「髂窩」（不連腰椎）", "insertion": "與腰大肌合體 → 共同止於股骨「小轉子」", "action": "純粹屈髖（抬腿）與站姿時協助控制骨盆前傾。", "detail": "弓箭步伸展前側時「先微夾臀骨盆後傾」，就能把骨盆固定住、精準拉開髂肌與腰大肌！", "tpl": "hip_front", "path": "M116,80 Q124,110 114,136", "o": [116, 80], "i": [114, 136], "pull": "M108,118 L112,94"}], "back": [{"name": "臀大肌「上部纖維」", "en": "Upper Gluteus Maximus", "tag": "竟然接到「髂脛束 ITB」！", "origin": "髂骨後上緣與胸腰筋膜", "insertion": "大腿外側「髂脛束（ITB）」（一路傳到膝外側！）", "action": "伸髖＋髖外展＋髖外旋，協助拉緊並穩定大腿外側張力。", "detail": "原來臀大肌有約 75% 的表層纖維是接進髂脛束的！所以練強臀大肌也能幫忙穩住膝蓋外側。", "tpl": "hip_back", "path": "M196,60 Q228,88 244,148", "o": [196, 60], "i": [244, 148], "pull": "M232,126 L212,92"}, {"name": "臀大肌「下部纖維」", "en": "Lower Gluteus Maximus", "tag": "深蹲硬舉最強伸髖引擎", "origin": "薦骨外緣、尾骨與薦結節韌帶", "insertion": "股骨後側「臀肌粗隆」（Gluteal Tuberosity）", "action": "全身最大力氣的純伸髖引擎（衝刺、爬樓梯、硬舉鎖定、深蹲站起）。", "detail": "直接拉動大腿骨向後伸展，髖鉸鏈（RDL）與臀推能讓這段纖維徹底吃滿負荷！", "tpl": "hip_back", "path": "M178,86 Q210,114 234,154", "o": [178, 86], "i": [234, 154], "pull": "M218,136 L194,108"}], "side": [{"name": "臀中肌", "en": "Gluteus Medius", "tag": "後口袋外上角・單腳站防骨盆掉", "origin": "髂骨外側翼面（髂嵴下方）", "insertion": "股骨「大轉子」外側面", "action": "單腳落地時拉平骨盆不向對側塌陷（防跑步／深蹲膝內扣關鍵！），前束內旋、後束外旋。", "detail": "位置就在褲子後口袋的「外上角」！側躺貝殼式與單腳站平衡能精準喚醒它。", "tpl": "hip_back", "path": "M214,54 Q236,80 242,110", "o": [214, 54], "i": [242, 110], "pull": "M248,96 L236,70"}, {"name": "臀小肌", "en": "Gluteus Minimus", "tag": "墊在臀中肌正下方・穩住股骨頭", "origin": "髂骨外側較深層低位", "insertion": "股骨「大轉子前側面」與關節囊", "action": "輔助外展＋屈髖內旋，並像「髖關節的旋轉肌袖」把股骨頭吸進髖臼！", "detail": "如果屁股側面深處痠脹一路往下傳，常跟臀小肌激痛點有關（容易被誤認成坐骨神經痛）。", "tpl": "hip_front", "path": "M110,82 Q102,102 96,122", "o": [110, 82], "i": [96, 122], "pull": "M88,108 L96,88"}], "inner": [{"name": "內收長肌＆短肌", "en": "Adductor Longus & Brevis", "tag": "大腿內側最易拉傷區", "origin": "前方「恥骨」前下面", "insertion": "股骨後內側「粗線」中段", "action": "夾緊大腿（內收）並輔助屈髖（踢球、變向加速超常出力）。", "detail": "鼠蹊部內側摸起來最明顯一條緊繃肌腱就是內收長肌，做側弓步（Cossack）很有感！", "tpl": "hip_front", "path": "M162,116 L108,162", "o": [162, 116], "i": [108, 162], "pull": "M122,146 L148,124"}, {"name": "內收大肌", "en": "Adductor Magnus", "tag": "深蹲底部隱藏「第四條伸髖大肌」！", "origin": "恥骨下支＆後方「坐骨粗隆」（跟腿後肌同起點！）", "insertion": "股骨整個後內側粗線直到膝上「內收肌結節」", "action": "除了內收，在深蹲最底部（髖屈 >90°）它是極強的「伸髖主力」！", "detail": "很多健力選手深蹲蹲完大腿內側超痠，就是因為內收大肌在底部幫臀大肌一起扛起重量！", "tpl": "hip_front", "path": "M158,120 L106,182", "o": [158, 120], "i": [106, 182], "pull": "M124,166 L146,138"}, {"name": "股薄肌", "en": "Gracilis", "tag": "唯一跨過膝蓋・匯入「鵝足」", "origin": "恥骨聯合旁下緣", "insertion": "一路往下跨過膝內側 → 脛骨前內側「鵝足」", "action": "跨髖＆膝雙關節：內收大腿＋協助屈膝與小腿內轉。", "detail": "跟「半腱肌、縫匠肌」並稱鵝足三兄弟，一起繞到膝蓋前內側下方固定。", "tpl": "hip_front", "path": "M166,120 Q138,154 114,184", "o": [166, 120], "i": [114, 184], "pull": "M132,172 L152,146"}], "deep_rot": [{"name": "梨狀肌", "en": "Piriformis", "tag": "正下方貼著「坐骨神經」！", "origin": "薦骨「前側面」（S2–S4）", "insertion": "穿出坐骨大孔 → 股骨「大轉子頂端」", "action": "站姿伸髖時做「外旋」；但髖彎曲超過 90° 時反而會變成「內旋」！", "detail": "避雷核心：粗大的坐骨神經就從它正下方穿過，放鬆臀部千萬別拿硬球往屁股正中央死命壓！", "tpl": "hip_back", "path": "M178,78 Q210,92 242,108", "o": [178, 78], "i": [242, 108], "pull": "M222,92 L196,82", "extraSvg": "<path d=\"M196,90 Q204,132 216,184\" fill=\"none\" stroke=\"#facc15\" stroke-width=\"3\" stroke-dasharray=\"4 2\"/><text x=\"192\" y=\"166\" text-anchor=\"end\" fill=\"#facc15\" font-size=\"8.2\" font-weight=\"700\">⚡坐骨神經</text>"}, {"name": "閉孔內肌＆股方肌（深層外旋群）", "en": "Obturator Internus & Quadratus Femoris", "tag": "像拉繩穩住股骨頭不亂滑", "origin": "坐骨孔緣與坐骨粗隆外側", "insertion": "股骨大轉子內側窩與轉子間嵴", "action": "跟梨狀肌組成「深層六外旋肌」，負責控制深蹲與走路時股骨頭穩穩居中。", "detail": "髖關節左右轉覺得卡卡的，90/90 雨刷式就是在同時溫和活動這群深層旋轉肌與關節囊！", "tpl": "hip_back", "path": "M196,106 L240,114 M198,118 L238,128", "o": [196, 106], "i": [240, 114], "pull": "M228,124 L206,120"}], "quads": [{"name": "股直肌", "en": "Rectus Femoris", "tag": "唯一跨「髖＋膝」雙關節！", "origin": "骨盆前側「髂前下棘 (AIIS)」（唯一長在骨盆！）", "insertion": "包覆髕骨 → 經髕腱止於「脛骨粗隆」", "action": "同時「屈髖（抬大腿）＋伸膝（踢小腿）」，跨兩個關節！", "detail": "因為起點在骨盆，要真正拉長股直肌不能只彎膝蓋，還要把「骨盆後傾＋大腿往後伸」才拉得到！", "tpl": "knee_front", "path": "M176,34 L163,116 L164,144", "o": [176, 34], "i": [164, 144], "pull": "M174,88 L174,58"}, {"name": "股內側斜肌 (VMO 淚滴肌)", "en": "Vastus Medialis Oblique", "tag": "膝內上方・防髕骨外偏！", "origin": "股骨內側粗線（不跨髖）", "insertion": "斜向拉住「髕骨內上緣」→ 匯入脛骨粗隆", "action": "伸直膝蓋最後 15° 鎖定，並把膝蓋骨穩穩拉在中央滑槽不往外偏！", "detail": "蹲久或上下樓梯膝前微痠，搭配控制性單腳下階梯（Step-down）強化整個股四頭與 VMO 很有幫助。", "tpl": "knee_front", "path": "M168,72 Q178,96 172,114 L164,144", "o": [168, 72], "i": [164, 144], "pull": "M182,102 L174,82"}, {"name": "股外側肌＆股中間肌", "en": "Vastus Lateralis & Intermedius", "tag": "大腿前外側最大伸膝主力", "origin": "股骨大轉子下方＆股骨前外側面", "insertion": "髕骨外上緣 → 經髕腱止於「脛骨粗隆」", "action": "純粹強力的伸膝引擎（深蹲站起、跳躍落地煞車的主要承重肌肉）。", "detail": "股外側肌緊貼在髂脛束（ITB）正下方，滾筒放鬆大腿外側時其實主要是在壓它！", "tpl": "knee_front", "path": "M154,52 Q144,86 154,114 L164,144", "o": [154, 52], "i": [164, 144], "pull": "M142,96 L146,68"}], "hams": [{"name": "半腱肌", "en": "Semitendinosus", "tag": "繞到膝蓋「前內側」鵝足！", "origin": "骨盆後下方「坐骨粗隆」", "insertion": "從大腿後側繞過膝內側 → 止於脛骨「前內側鵝足 (Pes Anserinus)」", "action": "伸髖、屈膝，並讓小腿「內轉」（跟縫匠肌、股薄肌匯聚在膝內下方）。", "detail": "這就是你老師講的「大腿後側連到膝蓋前側」！看右圖側面：它從後面一路繞到膝蓋骨（前側）的內下方固定。", "tpl": "knee_back_dual", "path": "M72,44 C64,78 60,104 68,128 C72,136 78,140 82,140", "o": [72, 44], "i": [82, 140], "pull": "M54,96 L58,68", "extraSvg": "<path d=\"M234,32 C226,64 228,96 242,118 C252,130 264,132 268,128\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><circle cx=\"268\" cy=\"128\" r=\"5\" fill=\"#34d399\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"296\" y=\"144\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"8.2\" font-weight=\"700\">繞到前內側鵝足!</text>"}, {"name": "半膜肌", "en": "Semimembranosus", "tag": "停在膝蓋「後內側」", "origin": "坐骨粗隆（偏深層）", "insertion": "脛骨內髁「後內側」（不繞到前面）", "action": "伸髖、屈膝、小腿內轉，並拉緊膝蓋後內側關節囊防止夾到半月板。", "detail": "墊在半腱肌正下方，肌腹較寬扁，右圖側面可清楚看到它直接停在脛骨後方。", "tpl": "knee_back_dual", "path": "M74,44 C70,76 70,102 74,122", "o": [74, 44], "i": [74, 122], "pull": "M60,92 L62,68", "extraSvg": "<path d=\"M234,32 C230,66 232,94 242,108\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><circle cx=\"242\" cy=\"108\" r=\"5\" fill=\"#34d399\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"208\" y=\"126\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"8.2\" font-weight=\"700\">停在脛骨後內側</text>"}, {"name": "股二頭肌（長／短頭）", "en": "Biceps Femoris", "tag": "唯一往外側接「腓骨頭」", "origin": "長頭：坐骨粗隆｜短頭：股骨後側粗線", "insertion": "小腿外側「腓骨頭」(Fibular Head)", "action": "伸髖（長頭）、屈膝，並讓小腿「外轉」（與內側兩條拮抗平衡）。", "detail": "跑步衝刺拉傷最常發生的就是股二頭肌長頭！短頭沒跨髖，只負責屈膝。", "tpl": "knee_back_dual", "path": "M76,44 C94,76 102,102 98,124", "o": [76, 44], "i": [98, 124], "pull": "M110,96 L102,68", "extraSvg": "<rect x=\"230\" y=\"106\" width=\"10\" height=\"58\" rx=\"4\" fill=\"#475569\" stroke=\"#94a3b8\" stroke-width=\"1\"/><path d=\"M232,32 C226,64 226,90 234,110\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><circle cx=\"234\" cy=\"110\" r=\"5\" fill=\"#34d399\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"206\" y=\"130\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"8.2\" font-weight=\"700\">接後外側腓骨頭</text>"}], "itb_tfl": [{"name": "闊筋膜張肌 (TFL)", "en": "Tensor Fasciae Latae", "tag": "口袋前外側的小肌肉", "origin": "骨盆前外側「髂前上棘 (ASIS)」後方", "insertion": "在髖外側往下匯入「髂脛束 (ITB)」", "action": "屈髖＋髖內旋＋外展，並拉緊髂脛束在單腳站時協助穩定骨盆。", "detail": "很多人臀中肌偏弱時會改靠前面這塊 TFL 代打，結果連帶把整條外側髂脛束拉得緊繃！", "tpl": "knee_front", "path": "M130,36 Q134,64 138,88", "o": [130, 36], "i": [138, 88], "pull": "M122,72 L120,48"}, {"name": "髂脛束 (ITB 筋膜帶)", "en": "Iliotibial Band", "tag": "超強韌結締組織・止於脛骨外側", "origin": "由臀大肌上部＋TFL 共同匯入形成", "insertion": "沿大腿外側直下 → 跨過膝外側止於「脛骨外髁 (Gerdy 結節)」", "action": "它不是肌肉而是超厚彈性筋膜帶（滾筒滾不軟它！），負責單腳著地時橫向穩住膝蓋。", "detail": "跑者膝外側痛常發生在膝屈約 20°–30° 時 ITB 壓迫下方脂肪墊，解法是練臀中肌＋控跑量而非硬滾！", "tpl": "knee_front", "path": "M138,88 L142,140", "o": [138, 88], "i": [142, 140], "pull": "M128,128 L128,104"}], "popliteus": [{"name": "膕肌（膝蓋解鎖鑰匙）", "en": "Popliteus", "tag": "斜穿膝窩深處・負責「解鎖膝蓋」", "origin": "股骨「外上髁」外側", "insertion": "往內下方斜穿膝關節後方 → 止於「脛骨後上內側」", "action": "伸直鎖死的膝蓋要開始彎曲前，由膕肌微轉開（解鎖）膝關節！", "detail": "雖然超小一條藏在膝窩最深處，卻是保護半月板不被夾到、讓深蹲順暢啟動的關鍵鑰匙。", "tpl": "knee_back_dual", "path": "M92,106 L72,126", "o": [92, 106], "i": [72, 126], "pull": "M76,112 L88,102", "extraSvg": "<path d=\"M250,86 L242,110\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><circle cx=\"250\" cy=\"86\" r=\"4.5\" fill=\"#f87171\" stroke=\"#fff\" stroke-width=\"1\"/><circle cx=\"242\" cy=\"110\" r=\"4.5\" fill=\"#34d399\" stroke=\"#fff\" stroke-width=\"1\"/><text x=\"208\" y=\"102\" text-anchor=\"middle\" fill=\"#7dd3fc\" font-size=\"8.2\" font-weight=\"700\">膝窩深處斜穿解鎖</text>"}], "gastroc": [{"name": "腓腸肌「內側頭」", "en": "Medial Head of Gastrocnemius", "tag": "跨過膝蓋！直膝才拉得到", "origin": "股骨下端「內上髁後方」（膝關節上方！）", "insertion": "向下匯入「阿基里斯腱」→ 止於「跟骨後方」", "action": "踮腳尖推進（爆發力衝刺、跳躍）＋協助彎曲膝蓋。", "detail": "重點看黃色膝關節線：它起點在膝蓋上方，所以「伸直膝蓋」才拉得長；一彎膝蓋它就鬆掉了！", "tpl": "calf_back", "path": "M154,44 Q150,96 168,166", "o": [154, 44], "i": [168, 166], "pull": "M142,126 L142,92"}, {"name": "腓腸肌「外側頭」", "en": "Lateral Head of Gastrocnemius", "tag": "小腿肚外側輪廓・跨膝", "origin": "股骨下端「外上髁後方」", "insertion": "與內側頭匯合入「阿基里斯腱」→ 止於「跟骨後方」", "action": "與內側頭合作產生強力蹠屈推蹬，直膝提踵最能刺激。", "detail": "快縮肌纖維比例較高，爆發力強但也較容易在衝刺或突然跳躍時拉傷。", "tpl": "calf_back", "path": "M184,44 Q188,96 170,166", "o": [184, 44], "i": [170, 166], "pull": "M198,126 L198,92"}], "soleus": [{"name": "比目魚肌（單關節深層）", "en": "Soleus", "tag": "「不跨膝蓋」！彎膝才練/拉得到", "origin": "脛骨後側比目魚肌線＆腓骨上段後方（膝蓋下方！）", "insertion": "匯入「阿基里斯腱」→ 止於「跟骨後方」", "action": "長距離跑步耐力王者（承受最高可達 6–8 倍體重負荷）＋控制深蹲時小腿前移（踝背屈）！", "detail": "超實用推導：因為起點在「膝蓋下方」，做坐姿／屈膝提踵跟屈膝伸展，才能把腓腸肌關掉、精準練到比目魚肌！", "tpl": "calf_back", "path": "M162,74 Q168,118 169,166", "o": [162, 74], "i": [169, 166], "pull": "M150,136 L150,106"}, {"name": "阿基里斯腱（跟腱彈簧）", "en": "Achilles Tendon", "tag": "人體最粗壯的彈性肌腱", "origin": "由腓腸肌＋比目魚肌共同向下匯合", "insertion": "緊密附著在「跟骨後隆凸」", "action": "跑步每一步像超強彈簧拉長儲能再彈出（伸展-縮短循環 SSC）。", "detail": "肌腱喜歡「慢速漸進負重」（慢起 2 秒、慢放 3 秒提踵），討厭突然暴衝跳跑量！", "tpl": "calf_back", "path": "M169,116 L169,168", "o": [169, 116], "i": [169, 168], "pull": "M184,154 L184,132"}], "tib_ant": [{"name": "脛前肌", "en": "Tibialis Anterior", "tag": "勾腳尖＋落地煞車吸震", "origin": "脛骨外側面（小腿前外側骨頭旁）", "insertion": "斜跨過腳踝前方 → 止於「內側楔骨＆第 1 蹠骨底」", "action": "勾腳尖（踝背屈）避免走路絆倒＋跑步行走落地時離心煞車不拍腳板＋拉提內側足弓！", "detail": "久沒跑步突然快走或跑坡，小腿正前方痠到發燙就是脛前肌煞車過勞！", "tpl": "ankle_side", "path": "M136,46 Q146,104 196,154", "o": [136, 46], "i": [196, 154], "pull": "M176,122 L154,96"}], "peroneals": [{"name": "腓骨長肌", "en": "Peroneus (Fibularis) Longus", "tag": "繞過外踝＋穿過足底接「大拇指側」！", "origin": "腓骨頭＆腓骨外側上 2/3", "insertion": "繞過「外踝後方」→ 斜穿整個「腳底」止於「第 1 蹠骨底（大拇指側！）」", "action": "「抗內翻扭傷（防翻船！）」＋向下壓穩大拇指球（讓足三角踩實地板）。", "detail": "超酷的馬鐙結構：它從小腿外側一路繞過腳底板勾住大拇指根部，跟內側脛前肌像馬鐙一樣吊住足弓！", "tpl": "ankle_side", "path": "M124,42 L120,122 Q132,162 204,166", "o": [124, 42], "i": [204, 166], "pull": "M162,150 L138,142"}, {"name": "腓骨短肌", "en": "Peroneus (Fibularis) Brevis", "tag": "直接勾住第 5 蹠骨底", "origin": "腓骨外側下 2/3", "insertion": "繞過外踝後方 → 直接止於「第 5 蹠骨粗隆」（腳掌外側中段凸骨）", "action": "純粹強力的「足部外翻」，是腳踝一往內翻瞬間立刻拉回來的第一道防線！", "detail": "嚴重內翻扭傷時，有時會因為腓骨短肌瞬間用力回拉而把第 5 蹠骨底扯痛，扭傷後務必確認該處有無壓痛。", "tpl": "ankle_side", "path": "M124,74 L122,124 Q142,152 178,158", "o": [124, 74], "i": [178, 158], "pull": "M154,136 L136,126"}], "abd_hal": [{"name": "拇展肌（大拇指外拉器）", "en": "Abductor Hallucis", "tag": "直接對抗「拇趾外翻」的核心肌！", "origin": "跟骨內側結節與屈肌支持帶", "insertion": "沿內側足弓一路向前 → 止於「大拇指近節趾骨內側」", "action": "把大拇指向內側（遠離二趾）拉直展開＋主動撐高內側足弓！", "detail": "穿尖頭鞋會讓拇展肌長期被拉長罷工；換寬楦鞋＋練「單獨把大拇指往內打開」就是幫它開機！", "tpl": "foot_top", "path": "M150,164 Q130,118 128,62", "o": [150, 164], "i": [128, 62], "pull": "M118,86 L124,116"}], "abd_dm": [{"name": "小趾展肌（小趾撐開器）", "en": "Abductor Digiti Minimi", "tag": "直接對抗「小趾內翻」！", "origin": "跟骨外側結節與足底腱膜", "insertion": "沿足底最外側緣 → 止於「小趾近節趾骨外側」", "action": "把被擠歪的小趾往外側拉開、撐寬前掌橫弓，讓單腳站立外側不翻船！", "detail": "足部外側緣其實也有一整條長肌肉在幫小趾撐腰，五趾張開練習＋手指穿趾縫超有幫助。", "tpl": "foot_top", "path": "M182,164 Q206,124 204,74", "o": [182, 164], "i": [204, 74], "pull": "M214,96 L210,126"}], "short_foot": [{"name": "屈趾短肌 (FDB)", "en": "Flexor Digitorum Brevis", "tag": "足底最表層的「主動弓弦」", "origin": "跟骨內側結節與足底腱膜", "insertion": "分成 4 條肌腱止於第 2–5 腳趾中節趾骨", "action": "收縮時拉近腳跟與前掌，主動把足弓拱起來幫足底筋膜分擔拉扯壓力！", "detail": "練「縮足運動（Short Foot）」時腳趾要平貼不蜷曲，才能精準啟動足底固有肌群而非抓地代償。", "tpl": "foot_top", "path": "M166,160 L154,66 M166,160 L170,68 M166,160 L185,72", "o": [166, 160], "i": [170, 68], "pull": "M166,102 L166,132"}, {"name": "拇收肌（橫頭＆斜頭）", "en": "Adductor Hallucis", "tag": "維持前掌「橫向足弓」", "origin": "斜頭：第 2–4 蹠骨底｜橫頭：第 3–5 蹠趾關節囊", "insertion": "大拇指近節趾骨外側（籽骨）", "action": "像橫向拉鍊撐起前掌橫弓；但若長期穿窄鞋過緊會把大拇指往二趾方向拉歪！", "detail": "所以拇趾外翻的人要「放鬆過緊的拇收肌（外拉歪）」＋「強化弱掉的拇展肌（拉回正）」！", "tpl": "foot_top", "path": "M186,84 L142,68 M168,116 L142,68", "o": [186, 84], "i": [142, 68], "pull": "M154,62 L176,70"}], "tib_post": [{"name": "脛後肌（足弓最強吊索）", "en": "Tibialis Posterior", "tag": "藏在小腿最深層・繞「內踝後方」吊起足弓！", "origin": "脛骨＆腓骨後面＋骨間膜（小腿最深層）", "insertion": "繞過「內踝正後方」滑輪 → 像爪子一樣抓住「舟狀骨」與多塊足底骨", "action": "由上往下把「內側足弓」牢牢吊起來防扁平塌陷，並控制落地吸震速度！", "detail": "內踝正後方痠痛（常見跑者內側脛骨壓力症候群／足弓塌陷），強化夾球提踵就是在練這條足弓總司令！", "tpl": "ankle_side", "path": "M122,42 L116,124 Q138,154 166,154", "o": [122, 42], "i": [166, 154], "pull": "M148,142 L126,126"}]};
+
+    function renderBoneBackdrop(tpl) {
+      const B = 'fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"';
+      const B2 = 'fill="#0f172a" stroke="#64748b" stroke-width="1.2"';
+      const L = 'fill="#94a3b8" font-size="8.2" font-weight="700"';
+      const T = {
+        // 1. Neck Side View (Facing Right: Back=Left, Front/Chin=Right)
+        neck_side: `
+          <text x="170" y="15" text-anchor="middle" ${L}>頸部側面｜← 後腦(枕骨)　　臉／胸骨(前) →</text>
+          <!-- Skull + Jaw -->
+          <path d="M126,64 C112,56 112,30 134,24 C162,18 190,26 196,46 L198,64 L182,76 L158,74 L148,66 Z" ${B}/>
+          <circle cx="146" cy="60" r="4" fill="#334155" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="108" y="64" text-anchor="end" ${L}>枕骨/乳突</text>
+          <!-- C1-C7 Vertebrae Stack -->
+          <g ${B}>
+            <rect x="136" y="70" width="18" height="9" rx="3"/><rect x="137" y="81" width="18" height="9" rx="3"/>
+            <rect x="139" y="92" width="18" height="9" rx="3"/><rect x="140" y="103" width="18" height="9" rx="3"/>
+            <rect x="140" y="114" width="18" height="9" rx="3"/><rect x="138" y="125" width="18" height="9" rx="3"/>
+            <rect x="136" y="136" width="20" height="10" rx="3"/>
+          </g>
+          <text x="128" y="108" text-anchor="end" ${L}>C1–C7 頸椎</text>
+          <!-- Sternum + Clavicle + Rib top -->
+          <path d="M196,136 L210,136 L208,180 L194,180 Z" ${B}/>
+          <path d="M198,140 C178,142 158,148 144,154" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+          <text x="216" y="156" ${L}>胸骨＆鎖骨</text>
+          <!-- Scapula edge behind -->
+          <path d="M116,144 L132,148 L122,182 L106,174 Z" ${B2}/>
+          <text x="102" y="176" text-anchor="end" ${L}>肩胛骨</text>
+        `,
+        // 2. Neck & Upper Back Posterior View
+        neck_back: `
+          <text x="170" y="15" text-anchor="middle" ${L}>頸背正後方｜頭顱底 → 頸椎 → 兩側肩胛骨</text>
+          <!-- Skull Occiput -->
+          <path d="M132,26 C148,18 192,18 208,26 C214,44 204,64 170,66 C136,64 126,44 132,26 Z" ${B}/>
+          <text x="218" y="48" ${L}>枕骨下緣</text>
+          <!-- C1-T4 Spine -->
+          <g ${B}>
+            <rect x="162" y="68" width="16" height="8" rx="3"/><rect x="162" y="78" width="16" height="8" rx="3"/>
+            <rect x="162" y="88" width="16" height="8" rx="3"/><rect x="162" y="98" width="16" height="8" rx="3"/>
+            <rect x="162" y="108" width="16" height="9" rx="3"/><rect x="161" y="119" width="18" height="9" rx="3"/>
+            <rect x="160" y="130" width="20" height="10" rx="3"/><rect x="160" y="142" width="20" height="11" rx="3"/>
+            <rect x="160" y="155" width="20" height="11" rx="3"/><rect x="160" y="168" width="20" height="11" rx="3"/>
+          </g>
+          <text x="170" y="191" text-anchor="middle" ${L}>C1–T4 棘突中線</text>
+          <!-- Left & Right Scapulae -->
+          <path d="M134,122 L84,128 L108,180 L132,174 Z" ${B}/>
+          <path d="M206,122 L256,128 L232,180 L208,174 Z" ${B}/>
+          <line x1="88" y1="138" x2="132" y2="140" stroke="#cbd5e1" stroke-width="2.5"/>
+          <line x1="252" y1="138" x2="208" y2="140" stroke="#cbd5e1" stroke-width="2.5"/>
+          <text x="64" y="154" text-anchor="end" ${L}>左肩胛</text>
+          <text x="276" y="154" ${L}>右肩胛(肩峰)</text>
+        `,
+        // 3. Thoracic & Back Posterior View (T1-L5 + Scapulae + Humerus)
+        thoracic_back: `
+          <text x="170" y="15" text-anchor="middle" ${L}>胸背正後方｜脊椎中線 × 肩胛骨 × 骨盆上緣</text>
+          <!-- Ribcage outline -->
+          <path d="M114,38 C134,28 206,28 226,38 C238,68 236,112 220,136 L120,136 C104,112 102,68 114,38 Z" ${B2}/>
+          <!-- Spine column -->
+          <rect x="162" y="26" width="16" height="148" rx="6" ${B}/>
+          <g stroke="#64748b" stroke-width="1">
+            <line x1="163" y1="42" x2="177" y2="42"/><line x1="163" y1="58" x2="177" y2="58"/>
+            <line x1="163" y1="74" x2="177" y2="74"/><line x1="163" y1="90" x2="177" y2="90"/>
+            <line x1="163" y1="106" x2="177" y2="106"/><line x1="163" y1="122" x2="177" y2="122"/>
+            <line x1="163" y1="138" x2="177" y2="138"/><line x1="163" y1="154" x2="177" y2="154"/>
+          </g>
+          <text x="170" y="188" text-anchor="middle" ${L}>C7 → T12 → 腰薦骨</text>
+          <!-- Pelvis top -->
+          <path d="M126,162 C146,154 194,154 214,162 L218,182 L122,182 Z" ${B}/>
+          <!-- Scapulae -->
+          <path d="M144,44 L104,50 L122,104 L144,96 Z" ${B}/>
+          <path d="M196,44 L236,50 L218,104 L196,96 Z" ${B}/>
+          <line x1="196" y1="60" x2="234" y2="54" stroke="#cbd5e1" stroke-width="2.5"/>
+          <!-- Right Humerus -->
+          <circle cx="250" cy="60" r="10" ${B}/>
+          <rect x="244" y="68" width="12" height="58" rx="5" ${B}/>
+          <text x="266" y="64" ${L}>肱骨上端</text>
+          <text x="242" y="102" ${L}>肩胛下角</text>
+        `,
+        // 4. Chest Anterior View (Sternum + Clavicle + Ribs + Coracoid + Humerus)
+        chest_front: `
+          <text x="170" y="15" text-anchor="middle" ${L}>前胸正面｜胸骨・鎖骨・第 3–5 肋骨 → 肱骨／喙突</text>
+          <!-- Ribcage -->
+          <path d="M112,48 C132,38 208,38 228,48 C240,80 236,134 218,166 C198,154 184,142 170,136 C156,142 142,154 122,166 C104,134 100,80 112,48 Z" ${B2}/>
+          <!-- Ribs hint -->
+          <g stroke="#475569" stroke-width="1.4" fill="none">
+            <path d="M178,66 Q208,68 226,76"/><path d="M178,84 Q210,86 228,96"/>
+            <path d="M178,102 Q208,106 224,116"/><path d="M178,120 Q204,124 218,134"/>
+          </g>
+          <!-- Sternum -->
+          <path d="M161,44 L179,44 L176,128 L170,138 L164,128 Z" ${B}/>
+          <text x="154" y="92" text-anchor="end" ${L}>胸骨</text>
+          <!-- Clavicles -->
+          <path d="M176,46 C200,40 226,40 246,48" fill="none" stroke="#cbd5e1" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M164,46 C140,40 114,40 94,48" fill="none" stroke="#cbd5e1" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Right Coracoid Process -->
+          <circle cx="222" cy="58" r="5" fill="#334155" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="222" y="34" text-anchor="middle" fill="#fbbf24" font-size="8.2" font-weight="700">喙突</text>
+          <!-- Right Humerus -->
+          <circle cx="254" cy="64" r="11" ${B}/>
+          <rect x="247" y="72" width="14" height="86" rx="6" ${B}/>
+          <text x="268" y="108" ${L}>肱骨大結節</text>
+          <text x="244" y="142" ${L}>第3–5肋</text>
+        `,
+        // 5. Right Shoulder Posterior View (Detailed Scapula + Spine + Humerus)
+        shoulder_back: `
+          <text x="170" y="15" text-anchor="middle" ${L}>右肩正後方｜← 脊椎(內側)　　肱骨頭(外側) →</text>
+          <!-- Spine hint -->
+          <rect x="48" y="32" width="16" height="146" rx="5" ${B2}/>
+          <text x="56" y="189" text-anchor="middle" ${L}>胸椎</text>
+          <!-- Right Scapula (Detailed Triangle + Spine + Acromion) -->
+          <path d="M98,42 L194,48 L184,84 L120,164 L96,154 Z" ${B}/>
+          <!-- Scapular Spine dividing Supra & Infraspinous fossae -->
+          <path d="M98,74 L198,52 L214,48 L216,58 L194,64 L98,84 Z" fill="#334155" stroke="#cbd5e1" stroke-width="1.3"/>
+          <text x="148" y="65" text-anchor="middle" ${L}>棘上窩</text>
+          <text x="136" y="114" text-anchor="middle" ${L}>棘下窩</text>
+          <text x="218" y="42" ${L}>肩峰</text>
+          <!-- Right Humerus -->
+          <circle cx="222" cy="76" r="15" ${B}/>
+          <rect x="213" y="88" width="18" height="92" rx="7" ${B}/>
+          <text x="244" y="76" ${L}>肱骨大結節</text>
+          <text x="242" y="138" ${L}>三角肌粗隆</text>
+        `,
+        // 6. Right Shoulder Anterior View (Clavicle + Scapula Front + Ribcage + Humerus)
+        shoulder_front: `
+          <text x="170" y="15" text-anchor="middle" ${L}>右肩正前方｜肋骨＆肩胛前窩 → 肱骨小結節／結節間溝</text>
+          <!-- Ribcage lateral wall -->
+          <path d="M56,42 C84,38 118,44 134,56 L132,172 L56,172 Z" ${B2}/>
+          <g stroke="#475569" stroke-width="1.4" fill="none">
+            <path d="M60,72 Q96,74 128,82"/><path d="M60,96 Q96,98 128,106"/>
+            <path d="M60,120 Q96,122 128,130"/><path d="M60,144 Q96,146 128,154"/>
+          </g>
+          <text x="86" y="166" text-anchor="middle" ${L}>第 1–9 肋骨</text>
+          <!-- Scapula Anterior Surface (Subscapular fossa) -->
+          <path d="M124,52 L202,56 L192,102 L144,158 L122,148 Z" ${B}/>
+          <text x="158" y="106" text-anchor="middle" ${L}>肩胛下窩</text>
+          <!-- Clavicle + Coracoid -->
+          <path d="M84,42 C128,34 176,34 218,48" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="192" cy="60" r="5" fill="#334155" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="192" y="34" text-anchor="middle" fill="#fbbf24" font-size="8.2" font-weight="700">喙突</text>
+          <!-- Right Humerus -->
+          <circle cx="228" cy="74" r="15" ${B}/>
+          <rect x="219" y="86" width="18" height="94" rx="7" ${B}/>
+          <line x1="228" y1="64" x2="228" y2="96" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="248" y="76" ${L}>小結節/溝</text>
+          <text x="248" y="138" ${L}>肱骨幹</text>
+        `,
+        // 7. Right Arm & Elbow Front View (Anatomical Position: Lateral/Thumb=Left, Medial/Pinky=Right)
+        elbow_front: `
+          <text x="170" y="15" text-anchor="middle" ${L}>右手臂正面（掌心朝前）｜← 外側(拇指/橈骨)　內側(小指/尺骨) →</text>
+          <!-- Scapula glenoid top -->
+          <path d="M168,24 L208,28 L196,52 L166,46 Z" ${B2}/>
+          <!-- Humerus with Lateral & Medial Epicondyles -->
+          <circle cx="164" cy="36" r="10" ${B}/>
+          <path d="M156,42 L172,42 L174,94 L182,102 L146,102 L154,94 Z" ${B}/>
+          <text x="138" y="102" text-anchor="end" ${L}>外上髁(網球肘)</text>
+          <text x="188" y="102" ${L}>內上髁(高球肘)</text>
+          <!-- Radius (Lateral / Left) & Ulna (Medial / Right) -->
+          <path d="M150,106 L159,106 L154,166 L142,166 Z" ${B}/>
+          <path d="M168,106 L178,106 L174,166 L166,166 Z" ${B}/>
+          <text x="138" y="142" text-anchor="end" ${L}>橈骨(外)</text>
+          <text x="184" y="142" ${L}>尺骨(內)</text>
+          <!-- Hand / Palm -->
+          <rect x="140" y="168" width="38" height="20" rx="6" ${B2}/>
+          <text x="159" y="182" text-anchor="middle" ${L}>掌骨</text>
+        `,
+        // 8. Right Arm & Elbow Back View (Triceps -> Olecranon + Wrist Extensors)
+        elbow_back: `
+          <text x="170" y="15" text-anchor="middle" ${L}>右手臂背面｜肩胛＆肱骨後側 → 手肘尖端(鷹嘴) → 手背</text>
+          <!-- Scapula edge -->
+          <path d="M114,24 L156,28 L146,56 L112,50 Z" ${B2}/>
+          <!-- Humerus Posterior -->
+          <circle cx="164" cy="36" r="10" ${B}/>
+          <path d="M156,42 L172,42 L175,96 L183,104 L145,104 L153,96 Z" ${B}/>
+          <text x="188" y="104" ${L}>外上髁</text>
+          <!-- Ulna (Olecranon bump at back of elbow!) + Radius -->
+          <path d="M152,100 L166,100 L163,166 L154,166 Z" ${B}/>
+          <circle cx="159" cy="103" r="6" fill="#334155" stroke="#fbbf24" stroke-width="1.4"/>
+          <text x="144" y="106" text-anchor="end" fill="#fbbf24" font-size="8.2" font-weight="700">尺骨鷹嘴</text>
+          <path d="M170,106 L179,106 L182,166 L172,166 Z" ${B}/>
+          <rect x="150" y="168" width="36" height="20" rx="6" ${B2}/>
+          <text x="168" y="182" text-anchor="middle" ${L}>手背掌骨</text>
+        `,
+        // 9. Right Hand Palmar View (Thumb on Left, Pinky on Right)
+        hand_palm: `
+          <text x="170" y="15" text-anchor="middle" ${L}>右手掌面（掌心看自己）｜← 大拇指(外)　小指(內) →</text>
+          <!-- Distal Radius & Ulna -->
+          <rect x="136" y="152" width="24" height="36" rx="5" ${B2}/>
+          <rect x="168" y="154" width="20" height="34" rx="5" ${B2}/>
+          <text x="128" y="174" text-anchor="end" ${L}>橈骨</text>
+          <text x="196" y="174" ${L}>尺骨</text>
+          <!-- Carpal Tunnel / Wrist Bones -->
+          <rect x="136" y="132" width="52" height="18" rx="6" ${B}/>
+          <line x1="134" y1="141" x2="190" y2="141" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="198" y="144" ${L}>腕骨＆支持帶</text>
+          <!-- 5 Metacarpals + Phalanges -->
+          <g stroke="#94a3b8" stroke-linecap="round">
+            <!-- Thumb (Left) -->
+            <line x1="138" y1="134" x2="108" y2="104" stroke-width="9"/>
+            <line x1="108" y1="104" x2="92" y2="78" stroke-width="7"/>
+            <!-- Index, Middle, Ring, Pinky -->
+            <line x1="144" y1="130" x2="140" y2="82" stroke-width="7"/><line x1="140" y1="82" x2="136" y2="38" stroke-width="5.5"/>
+            <line x1="158" y1="130" x2="158" y2="78" stroke-width="7"/><line x1="158" y1="78" x2="158" y2="30" stroke-width="5.5"/>
+            <line x1="172" y1="130" x2="176" y2="82" stroke-width="7"/><line x1="176" y1="82" x2="179" y2="36" stroke-width="5.5"/>
+            <line x1="184" y1="132" x2="194" y2="92" stroke-width="6.5"/><line x1="194" y1="92" x2="202" y2="54" stroke-width="5"/>
+          </g>
+          <text x="86" y="70" text-anchor="end" ${L}>大拇指</text>
+          <text x="210" y="58" ${L}>小指</text>
+        `,
+        // 10. Lumbar & Core Front/Cylinder View (Lower Ribs + L1-L5 + Pelvis)
+        core_front: `
+          <text x="170" y="15" text-anchor="middle" ${L}>核心正面視角｜下肋骨(頂蓋) × 腰椎 × 骨盆(底座)</text>
+          <!-- Lower Ribcage -->
+          <path d="M98,28 C124,20 216,20 242,28 C246,56 238,84 222,94 C202,84 186,70 170,66 C154,70 138,84 118,94 C102,84 94,56 98,28 Z" ${B}/>
+          <text x="250" y="56" ${L}>下 6 肋骨</text>
+          <!-- Lumbar Spine L1-L5 -->
+          <g ${B}>
+            <rect x="158" y="68" width="24" height="11" rx="3"/><rect x="158" y="81" width="24" height="11" rx="3"/>
+            <rect x="158" y="94" width="24" height="11" rx="3"/><rect x="158" y="107" width="24" height="11" rx="3"/>
+            <rect x="158" y="120" width="24" height="11" rx="3"/>
+          </g>
+          <!-- Linea Alba center line -->
+          <line x1="170" y1="64" x2="170" y2="172" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7"/>
+          <text x="170" y="190" text-anchor="middle" ${L}>中央腹白線 ＆ 恥骨聯合</text>
+          <!-- Pelvis Basin -->
+          <path d="M104,132 C122,126 144,132 158,136 L182,136 C196,132 218,126 236,132 C240,156 226,174 202,178 L170,174 L138,178 C114,174 100,156 104,132 Z" ${B}/>
+          <text x="246" y="148" ${L}>髂嵴(骨盆緣)</text>
+        `,
+        // 11. Lumbar & Pelvis Side/Deep View (Diaphragm + Spine + Pelvic Floor)
+        core_side: `
+          <text x="170" y="15" text-anchor="middle" ${L}>核心側面剖視｜← 脊椎(後)　　胸骨／恥骨(前) →</text>
+          <!-- Lumbar Spine + Sacrum/Coccyx on Left -->
+          <g ${B}>
+            <rect x="114" y="42" width="20" height="14" rx="3"/><rect x="116" y="58" width="20" height="14" rx="3"/>
+            <rect x="118" y="74" width="20" height="14" rx="3"/><rect x="118" y="90" width="20" height="14" rx="3"/>
+            <rect x="114" y="106" width="22" height="14" rx="3"/>
+            <path d="M112,122 L134,122 L126,162 L114,166 Z"/>
+          </g>
+          <text x="106" y="88" text-anchor="end" ${L}>L1–L5 腰椎</text>
+          <text x="106" y="160" text-anchor="end" ${L}>薦骨/尾骨</text>
+          <!-- Front Ribcage / Sternum & Pubis on Right -->
+          <path d="M214,34 L226,34 L224,78 L210,78 Z" ${B}/>
+          <text x="234" y="58" ${L}>下肋/劍突</text>
+          <rect x="206" y="146" width="16" height="24" rx="5" ${B}/>
+          <text x="230" y="162" ${L}>恥骨(前)</text>
+        `,
+        // 12. Pelvis & Hip Anterior View (Right & Left Pelvis + Femur with Trochanters)
+        hip_front: `
+          <text x="170" y="15" text-anchor="middle" ${L}>骨盆與髖正面（右髖特寫）｜腰椎・髂骨・恥骨 → 股骨大小轉子</text>
+          <!-- Lower Lumbar L1-L5 -->
+          <g ${B2}>
+            <rect x="158" y="22" width="24" height="9" rx="3"/><rect x="158" y="33" width="24" height="9" rx="3"/>
+            <rect x="158" y="44" width="24" height="9" rx="3"/><rect x="158" y="55" width="24" height="9" rx="3"/>
+          </g>
+          <text x="190" y="42" ${L}>T12–L5 腰椎</text>
+          <!-- Pelvis (Iliac Wings + Pubic Symphysis) -->
+          <path d="M104,68 C122,58 148,64 158,74 L182,74 C192,64 218,58 236,68 C242,96 226,120 200,124 L170,118 L140,124 C114,120 98,96 104,68 Z" ${B}/>
+          <text x="96" y="76" text-anchor="end" ${L}>髂窩/ASIS</text>
+          <text x="170" y="132" text-anchor="middle" ${L}>恥骨</text>
+          <!-- Right Femur (Viewer's Left: Head, Neck, Greater & Lesser Trochanter, Shaft) -->
+          <circle cx="122" cy="112" r="10" ${B}/>
+          <path d="M114,114 L96,122 L92,184 L110,184 L112,138 L122,126 Z" ${B}/>
+          <circle cx="96" cy="122" r="4.5" fill="#334155" stroke="#fbbf24" stroke-width="1.3"/>
+          <circle cx="114" cy="136" r="4" fill="#334155" stroke="#34d399" stroke-width="1.3"/>
+          <text x="86" y="124" text-anchor="end" ${L}>大轉子</text>
+          <text x="122" y="146" ${L}>小轉子</text>
+          <!-- Left Femur Ghost -->
+          <circle cx="218" cy="112" r="10" ${B2}/>
+          <path d="M226,114 L244,122 L248,184 L230,184 L228,138 L218,126 Z" ${B2}/>
+        `,
+        // 13. Pelvis & Hip Posterior View (Sacrum + Ilium + Ischial Tuberosity + Greater Trochanter)
+        hip_back: `
+          <text x="170" y="15" text-anchor="middle" ${L}>骨盆與髖背面｜薦骨・髂骨後緣 → 股骨大轉子／臀肌粗隆</text>
+          <!-- Pelvis Back + Sacrum -->
+          <path d="M104,46 C126,34 150,40 160,52 L180,52 C190,40 214,34 236,46 C242,84 228,112 204,118 L184,104 L156,104 L136,118 C112,112 98,84 104,46 Z" ${B}/>
+          <path d="M154,50 L186,50 L178,96 L170,104 L162,96 Z" fill="#334155" stroke="#cbd5e1" stroke-width="1.3"/>
+          <text x="170" y="76" text-anchor="middle" ${L}>薦骨</text>
+          <text x="170" y="126" text-anchor="middle" ${L}>坐骨粗隆</text>
+          <!-- Right Femur (Viewer's Right in Posterior View!) -->
+          <circle cx="214" cy="100" r="10" ${B}/>
+          <path d="M222,102 L242,110 L246,184 L228,184 L226,128 L214,114 Z" ${B}/>
+          <circle cx="242" cy="110" r="5" fill="#334155" stroke="#fbbf24" stroke-width="1.3"/>
+          <text x="252" y="112" ${L}>大轉子</text>
+          <text x="252" y="156" ${L}>臀肌粗隆/ITB</text>
+          <!-- Left Femur Ghost -->
+          <circle cx="126" cy="100" r="10" ${B2}/>
+          <path d="M118,102 L98,110 L94,184 L112,184 L114,128 L126,114 Z" ${B2}/>
+        `,
+        // 14. Right Knee & Thigh Front View (Pelvis AIIS + Femur + Patella + Tibial Tuberosity + Fibula)
+        knee_front: `
+          <text x="170" y="15" text-anchor="middle" ${L}>右腿正面｜← 外側(腓骨)　　內側(鵝足/VMO) →</text>
+          <!-- Pelvis edge -->
+          <path d="M114,24 C140,20 184,22 204,34 L194,54 L126,50 Z" ${B2}/>
+          <text x="210" y="38" ${L}>骨盆(AIIS)</text>
+          <!-- Femur -->
+          <rect x="152" y="42" width="22" height="72" rx="8" ${B}/>
+          <!-- Patella (Kneecap) -->
+          <ellipse cx="163" cy="116" rx="11" ry="13" fill="#cbd5e1" stroke="#fff" stroke-width="1.3"/>
+          <text x="190" y="118" ${L}>髕骨(膝蓋骨)</text>
+          <!-- Tibia + Tibial Tuberosity -->
+          <rect x="153" y="132" width="22" height="54" rx="6" ${B}/>
+          <circle cx="164" cy="144" r="4.5" fill="#334155" stroke="#34d399" stroke-width="1.4"/>
+          <text x="184" y="148" ${L}>脛骨粗隆</text>
+          <!-- Fibula (Lateral = Left on right-leg front view) -->
+          <rect x="138" y="136" width="9" height="48" rx="4" ${B2}/>
+          <text x="132" y="160" text-anchor="end" ${L}>腓骨(外)</text>
+        `,
+        // 15. Right Knee Dual View (Posterior + Side/Medial View for Hamstrings & Popliteus)
+        knee_back_dual: `
+          <text x="85" y="15" text-anchor="middle" ${L}>右腿背面｜← 內側　外側 →</text>
+          <path d="M46,24 C65,20 105,20 122,26 L114,48 L56,48 Z" ${B2}/>
+          <rect x="78" y="46" width="16" height="68" rx="6" ${B}/>
+          <rect x="70" y="118" width="15" height="60" rx="5" ${B}/>
+          <rect x="92" y="122" width="9" height="54" rx="4" ${B2}/>
+          <text x="64" y="156" text-anchor="end" ${L}>脛骨(內)</text>
+          <text x="106" y="156" ${L}>腓骨(外)</text>
+          <line x1="170" y1="12" x2="170" y2="184" stroke="#334155" stroke-dasharray="3 3"/>
+          <text x="256" y="15" text-anchor="middle" ${L}>膝蓋側面｜← 後側　前側(膝蓋骨) →</text>
+          <rect x="242" y="30" width="22" height="62" rx="8" ${B}/>
+          <rect x="242" y="98" width="22" height="74" rx="7" ${B}/>
+          <ellipse cx="272" cy="90" rx="6" ry="12" fill="#cbd5e1" stroke="#fff" stroke-width="1"/>
+          <text x="304" y="93" text-anchor="middle" ${L}>膝蓋骨(前)</text>
+        `,
+        // 16. Right Calf & Ankle Back View (Femur Condyles + Tibia/Fibula + Calcaneus)
+        calf_back: `
+          <text x="170" y="15" text-anchor="middle" ${L}>右小腿正後方｜股骨下端(跨膝) × 脛腓骨 × 跟骨阿基里斯腱</text>
+          <!-- Distal Femur Condyles (above knee line) -->
+          <path d="M150,24 L190,24 L194,46 C186,52 178,52 170,46 C162,52 154,52 146,46 Z" ${B}/>
+          <line x1="112" y1="54" x2="228" y2="54" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text x="234" y="57" fill="#fbbf24" font-size="8.2" font-weight="700">膝關節線</text>
+          <!-- Tibia (Medial/Left) & Fibula (Lateral/Right) -->
+          <rect x="148" y="58" width="24" height="92" rx="6" ${B}/>
+          <rect x="178" y="64" width="12" height="88" rx="4" ${B2}/>
+          <text x="140" y="102" text-anchor="end" ${L}>脛骨(內)</text>
+          <text x="198" y="102" ${L}>腓骨(外)</text>
+          <!-- Calcaneus (Heel bone) -->
+          <rect x="154" y="154" width="30" height="28" rx="9" ${B}/>
+          <text x="192" y="172" ${L}>跟骨(腳跟)</text>
+        `,
+        // 17. Foot & Lower Leg Medial/Lateral Side View (Tibia/Fibula -> Arch / Metatarsals)
+        ankle_side: `
+          <text x="170" y="15" text-anchor="middle" ${L}>小腿與腳踝側面｜小腿骨 → 繞過腳踝 → 足弓／蹠骨</text>
+          <!-- Tibia & Fibula -->
+          <rect x="118" y="26" width="22" height="94" rx="6" ${B}/>
+          <circle cx="129" cy="118" r="7" fill="#334155" stroke="#fbbf24" stroke-width="1.3"/>
+          <text x="110" y="120" text-anchor="end" fill="#fbbf24" font-size="8.2" font-weight="700">內/外踝</text>
+          <!-- Heel (Calcaneus) + Arch + Midfoot (Navicular) + Forefoot (Metatarsals + Toes) -->
+          <path d="M104,132 L144,126 L186,144 L236,158 C244,162 242,172 232,172 L182,172 C164,160 144,160 128,172 L106,172 C98,168 96,144 104,132 Z" ${B}/>
+          <text x="114" y="185" text-anchor="middle" ${L}>跟骨</text>
+          <text x="168" y="185" text-anchor="middle" ${L}>舟狀骨/足弓</text>
+          <text x="228" y="185" text-anchor="middle" ${L}>第1/5蹠骨</text>
+        `,
+        // 18. Right Foot Plantar/Top View (Calcaneus + 5 Metatarsals + 5 Toes)
+        foot_top: `
+          <text x="170" y="15" text-anchor="middle" ${L}>右腳足底／俯視｜← 內側(大拇指)　　外側(小趾) →</text>
+          <!-- Foot Outline -->
+          <path d="M140,178 C126,146 124,108 130,78 C154,66 192,70 212,88 C218,120 208,152 192,178 Z" ${B2}/>
+          <!-- Calcaneus -->
+          <ellipse cx="166" cy="162" rx="18" ry="14" ${B}/>
+          <text x="166" y="165" text-anchor="middle" ${L}>跟骨</text>
+          <!-- Navicular / Midfoot -->
+          <rect x="136" y="120" width="58" height="22" rx="6" ${B}/>
+          <text x="165" y="134" text-anchor="middle" ${L}>舟狀/跗骨</text>
+          <!-- 5 Metatarsals + 5 Toes -->
+          <g stroke="#94a3b8" stroke-linecap="round">
+            <line x1="142" y1="120" x2="136" y2="74" stroke-width="8"/>
+            <line x1="154" y1="118" x2="154" y2="70" stroke-width="5.5"/>
+            <line x1="166" y1="118" x2="170" y2="74" stroke-width="5"/>
+            <line x1="178" y1="120" x2="184" y2="80" stroke-width="4.5"/>
+            <line x1="190" y1="122" x2="198" y2="88" stroke-width="5"/>
+          </g>
+          <ellipse cx="134" cy="52" rx="10" ry="14" ${B}/>
+          <ellipse cx="154" cy="48" rx="5.5" ry="12" ${B}/>
+          <ellipse cx="170" cy="52" rx="5" ry="11" ${B}/>
+          <ellipse cx="185" cy="58" rx="4.8" ry="9.5" ${B}/>
+          <ellipse cx="200" cy="68" rx="5.2" ry="8.5" ${B}/>
+          <text x="116" y="54" text-anchor="end" ${L}>大拇指</text>
+          <text x="212" y="70" ${L}>小趾</text>
+        `
+      };
+      return T[tpl] || T.hip_front;
+    }
+
+    function renderSubMuscleSVG(item, allItems, activeIdx) {
+      const backdrop = renderBoneBackdrop(item.tpl);
+      // Ghost sibling paths (same template) for clear anatomical comparison
+      const siblings = allItems.map((it, idx) => {
+        if (idx === activeIdx || it.tpl !== item.tpl) return '';
+        return `<path d="${it.path}" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" opacity="0.45"/>`;
+      }).join('');
+      const extra = item.extraSvg || '';
+      const dash = item.dashed ? 'stroke-dasharray="6 4"' : '';
+      const ox = item.o[0], oy = item.o[1];
+      const ix = item.i[0], iy = item.i[1];
+      const arrow = item.pull ? `<path d="${item.pull}" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrY)"/>` : '';
+      return `<div class="rounded-xl bg-[#080f1d] border border-sky-500/25 overflow-hidden">
+        <svg viewBox="0 0 340 195" class="w-full h-48 block">
+          ${backdrop}
+          ${siblings}
+          <path d="${item.path}" fill="none" stroke="#38bdf8" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>
+          <path d="${item.path}" fill="none" stroke="#38bdf8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" ${dash}/>
+          ${extra}
+          ${arrow}
+          <circle cx="${ox}" cy="${oy}" r="5.5" fill="#f87171" stroke="#fff" stroke-width="1.4"/>
+          <circle cx="${ix}" cy="${iy}" r="5.5" fill="#34d399" stroke="#fff" stroke-width="1.4"/>
+        </svg>
+        <div class="flex flex-wrap items-center justify-center gap-3 px-2 py-1.5 bg-black/40 border-t border-white/10 text-[10px] font-semibold">
+          <span class="text-rose-300">🔴 紅點＝起點</span>
+          <span class="text-emerald-300">🟢 綠點＝止點</span>
+          <span class="text-amber-300">➔ 黃箭頭＝收縮拉力方向</span>
+        </div>
+      </div>`;
+    }
+
 
     function svgBoneDiagram(id) {
       const m = {
@@ -1639,87 +2060,14 @@
           </div>
         </div>`;
       } else if (s === 2) {
-        // SLIDE 3: MUSCLE GROUPS (DISTINCT DIRECTIONAL SVG PER TAB + PROGRESSIVE SUB-MUSCLE DETAIL!)
+        // SLIDE 3: MUSCLE GROUPS (DISTINCT DIRECTIONAL SVG + PROGRESSIVE ORIGIN/INSERTION BREAKDOWN FOR ALL 41 TABS!)
         const mg = L.muscles[state.muscleIdx] || L.muscles[0];
         const mCols = L.muscles.length === 5 ? 'sm:grid-cols-5' : 'sm:grid-cols-4';
-        const subData = mg.k === 'hams' ? [
-          {
-            name: '半腱肌', en: 'Semitendinosus', tag: '繞到膝蓋前內側（鵝足）',
-            origin: '坐骨粗隆（骨盆後下方）',
-            insertion: '繞過膝內側 → 脛骨「前內側」鵝足（Pes Anserinus）',
-            detail: '你老師說「大腿後側連到膝蓋前側」指的就是這條！它跟縫匠肌、股薄肌匯聚在膝蓋內下方偏前側，負責伸髖、屈膝＋小腿「內轉」。'
-          },
-          {
-            name: '半膜肌', en: 'Semimembranosus', tag: '停在膝蓋後內側',
-            origin: '坐骨粗隆（偏深層）',
-            insertion: '脛骨內髁「後內側」（沒有繞到前面）',
-            detail: '墊在半腱肌正下方，肌腹較寬扁，負責伸髖、屈膝＋小腿「內轉」，同時協助穩定膝關節後內側關節囊。'
-          },
-          {
-            name: '股二頭肌', en: 'Biceps Femoris', tag: '接到膝蓋後外側（腓骨頭）',
-            origin: '長頭：坐骨粗隆｜短頭：股骨後側粗線',
-            insertion: '小腿外側「腓骨頭」（Fibular Head）',
-            detail: '唯一往「外側」走的膕繩肌！負責伸髖（長頭）、屈膝，並讓小腿「外轉」（剛好跟內側兩條拮抗平衡）。'
-          }
-        ] : null;
-        const si = state.subIdx || 0;
-        const curSub = subData ? (subData[si] || subData[0]) : null;
-        const hamsDetailSvg = curSub ? `
-          <svg viewBox="0 0 340 190" class="w-full h-44 block rounded-xl bg-[#080f1d] border border-sky-500/25">
-            <!-- Left Panel: Posterior View (Right Leg: Medial on Left, Lateral on Right) -->
-            <text x="85" y="16" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">右腿背面｜← 內側　外側 →</text>
-            <!-- Pelvis / Ischial Tuberosity -->
-            <path d="M46,24 C65,20 105,20 122,26 L114,48 L56,48 Z" fill="url(#bodyG)" stroke="#64748b" stroke-width="1.2"/>
-            <!-- Femur, Tibia (Medial/Left), Fibula (Lateral/Right) -->
-            <line x1="86" y1="46" x2="86" y2="112" stroke="#475569" stroke-width="12" stroke-linecap="round"/>
-            <line x1="78" y1="118" x2="78" y2="174" stroke="#475569" stroke-width="11" stroke-linecap="round"/>
-            <line x1="98" y1="122" x2="98" y2="172" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
-            <text x="48" y="152" fill="#94a3b8" font-size="8">脛骨(內)</text>
-            <text x="110" y="152" fill="#94a3b8" font-size="8">腓骨(外)</text>
-            <!-- 3 Hamstring Paths -->
-            <!-- 0: Semitendinosus (wraps medial & forward) -->
-            <path d="M72,44 C64,78 60,104 68,128 C72,136 78,140 82,140" fill="none" stroke="${si===0?'#38bdf8':'#334155'}" stroke-width="${si===0?6:3}" stroke-linecap="round" opacity="${si===0?1:0.55}"/>
-            <!-- 1: Semimembranosus (stops postero-medial tibia) -->
-            <path d="M74,44 C70,76 70,102 74,122" fill="none" stroke="${si===1?'#38bdf8':'#334155'}" stroke-width="${si===1?6:3}" stroke-linecap="round" opacity="${si===1?1:0.55}"/>
-            <!-- 2: Biceps Femoris (lateral to fibular head) -->
-            <path d="M76,44 C94,76 102,102 98,124" fill="none" stroke="${si===2?'#38bdf8':'#334155'}" stroke-width="${si===2?6:3}" stroke-linecap="round" opacity="${si===2?1:0.55}"/>
-            <!-- Origin Red Dot (Ischial Tuberosity) -->
-            <circle cx="74" cy="44" r="5" fill="#f87171" stroke="#fff" stroke-width="1.2"/>
-            <!-- Insertion Green Dot -->
-            <circle cx="${si===0?80:(si===1?74:98)}" cy="${si===0?140:(si===1?122:124)}" r="5" fill="#34d399" stroke="#fff" stroke-width="1.2"/>
-            <text x="16" y="47" fill="#fca5a5" font-size="8" font-weight="700">🔴 起點</text>
-            <text x="16" y="136" fill="#6ee7b7" font-size="8" font-weight="700">🟢 止點</text>
-
-            <!-- Divider -->
-            <line x1="170" y1="12" x2="170" y2="178" stroke="#334155" stroke-dasharray="3 3"/>
-
-            <!-- Right Panel: Side/Medial View Showing Front vs Back of Knee! -->
-            <text x="255" y="16" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">膝蓋側面｜← 後側　前側(膝蓋骨) →</text>
-            <!-- Femur + Tibia Side Silhouette -->
-            <rect x="242" y="28" width="22" height="62" rx="8" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
-            <rect x="242" y="96" width="22" height="72" rx="7" fill="#334155" stroke="#64748b" stroke-width="1.2"/>
-            <!-- Patella (Kneecap on FRONT / Right side!) -->
-            <ellipse cx="272" cy="88" rx="6" ry="12" fill="#cbd5e1" stroke="#fff" stroke-width="1"/>
-            <text x="304" y="91" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="700">膝蓋骨(前)</text>
-            ${si === 0 ? `
-              <!-- Semitendinosus wrapping from BACK around medial side to FRONT-MEDIAL tibia (Pes Anserinus)! -->
-              <path d="M234,30 C226,64 228,96 242,118 C252,130 264,132 268,128" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-              <circle cx="268" cy="128" r="5.5" fill="#34d399" stroke="#fff" stroke-width="1.2"/>
-              <text x="298" y="144" text-anchor="middle" fill="#34d399" font-size="8.5" font-weight="700">繞到前內側「鵝足」!</text>
-            ` : (si === 1 ? `
-              <!-- Semimembranosus stopping on POSTERIOR medial tibia -->
-              <path d="M234,30 C230,66 232,94 242,108" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-              <circle cx="242" cy="108" r="5.5" fill="#34d399" stroke="#fff" stroke-width="1.2"/>
-              <text x="210" y="126" text-anchor="middle" fill="#34d399" font-size="8.5" font-weight="700">停在脛骨後內側</text>
-            ` : `
-              <!-- Biceps Femoris stopping on POSTERO-LATERAL fibular head -->
-              <rect x="230" y="106" width="10" height="58" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
-              <path d="M232,30 C226,64 226,90 234,110" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-              <circle cx="234" cy="110" r="5.5" fill="#34d399" stroke="#fff" stroke-width="1.2"/>
-              <text x="206" y="130" text-anchor="middle" fill="#34d399" font-size="8.5" font-weight="700">接後外側腓骨頭</text>
-            `)}
-          </svg>
-        ` : '';
+        const subData = SUB_MUSCLES[mg.k] || null;
+        const si = (subData && state.subIdx < subData.length) ? (state.subIdx || 0) : 0;
+        const curSub = subData ? subData[si] : null;
+        const subNamesPreview = subData ? subData.map(x => x.name.split('（')[0]).join('／') : '';
+        const subGridCols = subData ? (subData.length >= 4 ? 'grid-cols-2 sm:grid-cols-4' : (subData.length === 3 ? 'grid-cols-3' : (subData.length === 2 ? 'grid-cols-2' : 'grid-cols-1'))) : 'grid-cols-2';
 
         html = `<div class="slide-enter space-y-4">
           <div><div class="text-xs font-bold text-[var(--primary)]">Part 1｜認識結構（2/3）</div><h2 class="text-xl sm:text-2xl font-bold mt-0.5">${L.name}核心肌群分工（切換分頁看專屬方向圖）</h2></div>
@@ -1739,23 +2087,26 @@
               </div>
               <div class="p-3 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 leading-relaxed"><strong>一句話記住：</strong>${mg.tip}</div>
               ${subData ? `
-                <button type="button" id="toggleSubDetailBtn" class="w-full py-2 px-3 rounded-xl border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 font-bold text-xs transition-colors flex items-center justify-between">
-                  <span>🔬 ${state.subDetailOpen ? '收起細部拆解（起止點＆3 條分拆）' : '展開細部拆解：看半腱／半膜／股二頭肌起止點！'}</span>
-                  <span>${state.subDetailOpen ? '▲' : '▼'}</span>
+                <button type="button" id="toggleSubDetailBtn" class="w-full py-2.5 px-3 rounded-xl border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 font-bold text-xs transition-colors flex items-center justify-between gap-2 text-left">
+                  <span>🔬 ${state.subDetailOpen ? '收起細部拆解（起點 🔴 → 走線 → 止點 🟢）' : `展開細部拆解：看「${subNamesPreview}」起止點走線！`}</span>
+                  <span class="shrink-0">${state.subDetailOpen ? '▲' : '▼'}</span>
                 </button>
                 ${state.subDetailOpen ? `
                   <div class="p-3.5 rounded-xl bg-[var(--card)] border border-sky-500/35 space-y-3">
-                    <div class="grid grid-cols-3 gap-1.5">
-                      ${subData.map((sd, idx) => `<button type="button" data-subidx="${idx}" class="py-1.5 px-2 rounded-lg border font-bold text-[11px] transition-colors ${si===idx ? 'bg-[var(--primary)] border-[var(--primary)] text-white' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]'}">${sd.name}</button>`).join('')}
-                    </div>
-                    ${hamsDetailSvg}
+                    ${subData.length > 1 ? `
+                      <div class="grid ${subGridCols} gap-1.5">
+                        ${subData.map((sd, idx) => `<button type="button" data-subidx="${idx}" class="py-1.5 px-2 rounded-lg border font-bold text-[11px] transition-colors ${si===idx ? 'bg-[var(--primary)] border-[var(--primary)] text-white' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]'}">${sd.name}</button>`).join('')}
+                      </div>
+                    ` : ''}
+                    ${renderSubMuscleSVG(curSub, subData, si)}
                     <div class="space-y-1.5 text-xs">
                       <div class="flex flex-wrap items-center justify-between gap-1">
                         <span class="font-bold text-sm text-[var(--foreground)]">${curSub.name} ${spk(curSub.en)}</span>
                         <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">${curSub.tag}</span>
                       </div>
-                      <div><span class="text-rose-300 font-bold">🔴 起點：</span>${curSub.origin}</div>
-                      <div><span class="text-emerald-300 font-bold">🟢 止點：</span>${curSub.insertion}</div>
+                      <div><span class="text-rose-300 font-bold">🔴 起點（Origin）：</span>${curSub.origin}</div>
+                      <div><span class="text-emerald-300 font-bold">🟢 止點（Insertion）：</span>${curSub.insertion}</div>
+                      <div><span class="text-sky-300 font-bold">⚡ 拉近產生動作：</span>${curSub.action}</div>
                       <div class="text-[var(--muted-foreground)] leading-relaxed pt-1 border-t border-[var(--border)]">${curSub.detail}</div>
                     </div>
                   </div>
@@ -1890,7 +2241,7 @@
         render();
       }));
       document.querySelectorAll('[data-goto], [data-jump-slide]').forEach(b => b.addEventListener('click', () => { state.slide = Number(b.dataset.goto ?? b.dataset.jumpSlide); render(); }));
-      document.querySelectorAll('[data-midx]').forEach(b => b.addEventListener('click', () => { state.muscleIdx = Number(b.dataset.midx); render(); }));
+      document.querySelectorAll('[data-midx]').forEach(b => b.addEventListener('click', () => { state.muscleIdx = Number(b.dataset.midx); state.subIdx = 0; render(); }));
       document.querySelectorAll('[data-selftest]').forEach(b => b.addEventListener('click', () => { state.selfTest = b.dataset.selftest; render(); }));
       document.querySelectorAll('[data-qidx]').forEach(b => b.addEventListener('click', () => { state.quizAns[LESSONS[state.lessonIdx].id] = Number(b.dataset.qidx); render(); }));
       document.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); speakEn(b.dataset.speak); }));
