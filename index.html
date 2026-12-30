@@ -1133,7 +1133,7 @@
             "y": 26,
             "role": "tight",
             "label": "腰段豎脊肌 Erector Spinae",
-            "tip": "核心休眠時過度代償緊繃，切勿直接用滾筒硬滾腰椎！"
+            "tip": "核心穩定不足時容易代償緊繃，切勿直接用滾筒硬滾腰椎！"
           },
           {
             "x": 52,
@@ -1172,7 +1172,7 @@
               "zh": "多裂肌（腰椎深層微調肌）",
               "en": "Multifidus",
               "role": "weak",
-              "desc": "一節一節緊貼脊椎後方，腰痛過一次常會自動休眠，需靠死蟲／鳥狗式喚醒。"
+              "desc": "一節一節緊貼脊椎後方，腰痛後常出現活化與時序控制下降，可用死蟲／鳥狗式溫和重建。"
             },
             {
               "zh": "腰方肌與腰段豎脊肌",
@@ -1321,7 +1321,7 @@
             "y": 74,
             "role": "weak",
             "label": "臀大肌 Gluteus Maximus",
-            "tip": "全身最強伸髖引擎，久坐常休眠。"
+            "tip": "全身最強伸髖引擎，久坐族群常見肌力與募集耐力不足。"
           },
           {
             "x": 46,
@@ -1384,8 +1384,8 @@
           ],
           "fascia": [
             {
-              "zh": "髖關節囊與闊筋膜張肌（TFL）",
-              "en": "Hip Capsule & Tensor Fasciae Latae",
+              "zh": "髖關節囊與髂股韌帶（Y 字韌帶）",
+              "en": "Hip Capsule & Iliofemoral Ligament",
               "desc": "位在大腿前外側口袋處，臀中肌沒力時 TFL 會過度代償緊繃。"
             }
           ],
@@ -1752,7 +1752,7 @@
               "zh": "腓腸肌（表層小腿肚）",
               "en": "Gastrocnemius",
               "role": "tight",
-              "desc": "跨過膝蓋與腳踝的爆發力雙頭肌，跳躍衝刺主角；3D 剝開它就能看到比目魚肌！"
+              "desc": "跨過膝蓋與腳踝的爆發力雙頭肌，跳躍衝刺主角；3D 隱藏它就能看到比目魚肌！"
             },
             {
               "zh": "比目魚肌（深層耐力小腿）",
@@ -1770,7 +1770,7 @@
               "zh": "脛後肌＆腓骨長肌（左右護衛）",
               "en": "Tibialis Posterior & Peroneus Longus",
               "role": "weak",
-              "desc": "一內一外像雙繩夾住腳踝；扭傷過後腓骨肌常休眠，導致習慣性翻船！"
+              "desc": "一內一外像雙繩夾住腳踝；扭傷過後腓骨肌反應速度常變慢，容易增加再次內翻扭傷風險！"
             }
           ],
           "fascia": [
@@ -2328,7 +2328,7 @@
         addPart('soleus', '比目魚肌（深層小腿肚）', 'Soleus', 'deep', C_TIGHT, E_TIGHT, '藏在腓腸肌深層，久站慢跑耐力主力，需「微屈膝」才伸展與訓練得到！', mb => {
           mb.addTube([0.02, 0.64, -0.13], [0.02, 0.28, -0.21], [0.02, -0.06, -0.19], 0.055, 0.145, 14, 14, 'muscle');
         });
-        addPart('tib_post', '脛後肌（撐起內側足弓）', 'Tibialis Posterior', 'deep', C_WEAK, E_WEAK, '藏在脛骨最深後方、繞過內踝拉提足弓，功能扁平足必練「夾球提踵」！', mb => {
+        addPart('tib_post', '脛後肌（撐起內側足弓）', 'Tibialis Posterior', 'deep', C_WEAK, E_WEAK, '藏在脛骨最深後方、繞過內踝拉提足弓，足弓支撐訓練建議搭配「夾球提踵」！', mb => {
           mb.addTube([-0.04, 0.56, -0.09], [-0.08, 0.14, -0.10], [-0.08, -0.34, 0.06], 0.035, 0.072, 12, 12, 'muscle');
         });
         addPart('foot_int', '足底內在肌（天然拱橋）', 'Intrinsic Foot Muscles', 'deep', C_WEAK, E_WEAK, '位於足底深層，靠「縮足運動 Short Foot」主動撐起天然避震足弓。', mb => {
@@ -2336,14 +2336,14 @@
         });
 
         // SUPERFICIAL MUSCLES (layer 0 - First to peel!)
-        addPart('gastroc', '腓腸肌（表層小腿肚）', 'Gastrocnemius', 'superficial', C_TIGHT, E_TIGHT, '表層雙頭小腿肌，跨過膝與踝；點擊此處即可剝除，看見底下的比目魚肌！', mb => {
+        addPart('gastroc', '腓腸肌（表層小腿肚）', 'Gastrocnemius', 'superficial', C_TIGHT, E_TIGHT, '表層雙頭小腿肌，跨過膝與踝；點一下隱藏即可看到底下的比目魚肌！', mb => {
           mb.addTube([-0.06, 0.82, -0.16], [-0.07, 0.52, -0.27], [0.0, 0.14, -0.21], 0.055, 0.125, 14, 14, 'muscle');
           mb.addTube([0.09, 0.82, -0.16], [0.10, 0.52, -0.27], [0.04, 0.14, -0.21], 0.055, 0.122, 14, 14, 'muscle');
         });
         addPart('tib_ant', '脛前肌（小腿前外側勾腳肌）', 'Tibialis Anterior', 'superficial', C_MUSC, E_NONE, '負責把腳背往上勾（背屈），走路腳跟落地時幫你慢放腳掌不拍地。', mb => {
           mb.addTube([0.04, 0.72, 0.08], [0.05, 0.34, 0.14], [-0.04, -0.22, 0.13], 0.035, 0.092, 14, 12, 'muscle');
         });
-        addPart('peroneus', '腓骨長肌（小腿外側防翻船）', 'Peroneus Longus', 'superficial', C_WEAK, E_WEAK, '沿小腿外側往下繞過外踝，舊扭傷後常因 AMI 休眠，需彈力帶外翻喚醒。', mb => {
+        addPart('peroneus', '腓骨長肌（小腿外側防翻船）', 'Peroneus Longus', 'superficial', C_WEAK, E_WEAK, '沿小腿外側往下繞過外踝，舊扭傷後舊扭傷後可能出現神經活化抑制（AMI），建議用彈力帶外翻重建控制。', mb => {
           mb.addTube([0.17, 0.68, -0.02], [0.21, 0.30, -0.02], [0.15, -0.28, -0.04], 0.032, 0.078, 14, 12, 'muscle');
         });
       } else if (key === 'upper') {
@@ -2363,7 +2363,7 @@
           }
           mb.addTube([0,0.72,-0.02],[0,0.22,-0.05],[0,-0.32,-0.09],0.052,0.068,14,12,'bone');
         });
-        addPart('occiput_b', '枕骨底（後腦勺下緣）', 'Occipital Base', 'bone', C_BONE, E_BONE, '頭顱最底端的弧形骨座，與 C1 寰椎相接並為枕下肌與上斜方肌起點。', mb => {
+        addPart('occiput_b', '枕骨底（後腦勺下緣）', 'Occipital Base', 'bone', C_BONE, E_BONE, '頭顱最底端的弧形骨座，與 C1 寰椎相接，為枕下肌止點與上斜方肌起點（附著骨座）。', mb => {
           mb.addEll([0.0, 0.80, -0.04], 0.14, 0.065, 0.12);
         });
         addPart('ribcage_b', '肋骨與胸廓（T1–T6 胸廓）', 'Rib Cage & Sternum', 'bone', C_BONE, E_BONE, '保護心肺並作為肩胛骨滑行軌道與胸肌／前鋸肌附著基座。', mb => {
@@ -2392,7 +2392,7 @@
         addPart('occipital_n', '枕大神經（後腦放射痛線）', 'Greater Occipital Nerve', 'nerve', C_NERVE, E_NERVE, '從 C2 穿出枕下肌往後腦勺上方走，低頭族枕下肌緊繃易壓迫引發後腦抽痛！', mb => {
           mb.addTube([0.04, 0.62, -0.09], [0.06, 0.72, -0.13], [0.05, 0.86, -0.12], 0.015, 0.013, 10, 8, 'smooth');
         });
-        addPart('dorsal_scap_n', '背肩胛神經與肋間神經', 'Dorsal Scapular & Intercostal Nerves', 'nerve', C_NERVE, E_NERVE, '穿過中斜角肌往肩胛內緣走（支配菱形肌與提肩胛肌），膏肓發麻常與此線有關。', mb => {
+        addPart('dorsal_scap_n', '背肩胛神經（支配菱形與提肩胛肌）', 'Dorsal Scapular Nerve', 'nerve', C_NERVE, E_NERVE, '穿過中斜角肌往肩胛內緣走（支配菱形肌與提肩胛肌），膏肓發麻常與此線有關。', mb => {
           mb.addTube([0.06, 0.44, -0.04], [0.16, 0.20, -0.21], [0.19, -0.06, -0.23], 0.015, 0.013, 12, 8, 'smooth');
         });
         addPart('biceps_lh_t', '二頭肌長頭肌腱（肩前溝槽痛點）', 'Long Head of Biceps Tendon', 'fascia', [0.96, 0.62, 0.56], [0.18, 0.05, 0.05], '從肩關節盂上方轉 90° 走進肱骨前方結節間溝，肩前側單點壓痛常見主角！', mb => {
@@ -2428,7 +2428,7 @@
         addPart('scm_m', '胸鎖乳突肌（SCM 側頸轉頭肌）', 'Sternocleidomastoid (SCM)', 'superficial', C_TIGHT, E_TIGHT, '從胸骨與鎖骨內側斜拉至耳後乳突，低頭前引時容易縮短緊繃。', mb => {
           mb.addTube([0.06, 0.28, 0.22], [0.11, 0.50, 0.09], [0.10, 0.73, -0.04], 0.028, 0.048, 12, 12, 'muscle');
         });
-        addPart('upper_trap', '上斜方肌（點我剝開看深層！）', 'Upper Trapezius', 'superficial', C_TIGHT, E_TIGHT, '覆蓋後頸與肩頂，點一下剝除就能看見底下的提肩胛肌與臂神經叢！', mb => {
+        addPart('upper_trap', '上斜方肌（點一下可隱藏看深層）', 'Upper Trapezius', 'superficial', C_TIGHT, E_TIGHT, '覆蓋後頸與肩頂，點一下隱藏就能看見底下的提肩胛肌與臂神經叢！', mb => {
           mb.addTube([0.04, 0.68, -0.11], [0.26, 0.44, -0.14], [0.54, 0.28, -0.02], 0.045, 0.115, 14, 14, 'muscle');
         });
         addPart('lower_trap', '中／下斜方肌', 'Middle & Lower Trapezius', 'superficial', C_WEAK, E_WEAK, '抗圓肩與膏肓痛的關鍵穩定基座。', mb => {
@@ -2437,10 +2437,10 @@
         addPart('lat_m', '背闊肌（從下背繞到手臂前內側）', 'Latissimus Dorsi', 'superficial', C_TIGHT, E_TIGHT, '起於胸腰筋膜與下肋，斜上穿過腋下繞到肱骨前內側！過緊會限制舉手過頭。', mb => {
           mb.addTube([0.08, -0.44, -0.18], [0.36, -0.20, -0.14], [0.50, 0.04, 0.04], 0.050, 0.105, 14, 12, 'muscle');
         });
-        addPart('pec_major_m', '胸大肌（點我剝開看底下的胸小肌！）', 'Pectoralis Major', 'superficial', C_TIGHT, E_TIGHT, '覆蓋胸前的大片扇形推舉肌；點一下剝除就能看見藏在底下的胸小肌與臂神經叢！', mb => {
+        addPart('pec_major_m', '胸大肌（點一下可隱藏看胸小肌）', 'Pectoralis Major', 'superficial', C_TIGHT, E_TIGHT, '覆蓋胸前的大片扇形推舉肌；點一下隱藏就能看見藏在底下的胸小肌與臂神經叢！', mb => {
           mb.addTube([0.06, 0.16, 0.27], [0.30, 0.12, 0.26], [0.54, 0.06, 0.08], 0.062, 0.115, 14, 12, 'muscle');
         });
-        addPart('deltoid', '三角肌（肩膀表層）', 'Deltoid', 'superficial', C_MUSC, E_NONE, '包覆肩關節外層，點一下剝除可看到底下的旋轉肌群與肱骨頭！', mb => {
+        addPart('deltoid', '三角肌（肩膀表層）', 'Deltoid', 'superficial', C_MUSC, E_NONE, '包覆肩關節外層，點一下隱藏可看到底下的旋轉肌群與肱骨頭！', mb => {
           mb.addTube([0.52, 0.28, 0.02], [0.70, 0.08, 0.02], [0.64, -0.24, 0.03], 0.06, 0.135, 14, 14, 'muscle');
         });
       } else if (key === 'arm') {
@@ -2475,7 +2475,7 @@
           mb.addTube([-0.09, 0.05, -0.08], [0.01, -0.06, 0.10], [0.095, -0.14, 0.26], 0.032, 0.065, 12, 12, 'muscle');
         });
         // Superficial muscles
-        addPart('biceps_m', '肱二頭肌（上手臂前側隆起）', 'Biceps Brachii', 'superficial', C_MUSC, E_NONE, '彎曲手肘與掌心朝上（旋後）的雙頭肌；點我剝開看底下的肱肌！', mb => {
+        addPart('biceps_m', '肱二頭肌（上手臂前側隆起）', 'Biceps Brachii', 'superficial', C_MUSC, E_NONE, '彎曲手肘與掌心朝上（旋後）的雙頭肌；點一下隱藏即可看到底下的肱肌！', mb => {
           mb.addTube([0.02, 0.74, -0.20], [0.02, 0.40, -0.07], [0.06, 0.02, 0.04], 0.052, 0.125, 14, 14, 'muscle');
         });
         addPart('triceps_m', '肱三頭肌（上手臂後側伸肘）', 'Triceps Brachii', 'superficial', C_MUSC, E_NONE, '位於上手臂後方、連到鷹嘴突，負責把彎曲的手肘推直。', mb => {
@@ -2550,7 +2550,7 @@
           mb.addTube([0.14, -0.68, -0.02], [0.18, -0.32, 0.02], [0.30, 0.08, 0.20], 0.018, 0.026, 12, 8, 'muscle');
         });
         // Superficial muscles
-        addPart('thenar_m', '大魚際肌（大拇指肉球）', 'Thenar Eminence', 'superficial', C_TIGHT, E_TIGHT, '大拇指下方飽滿的肉球，負責對掌抓握；點我剝開看底下腕骨與神經！', mb => {
+        addPart('thenar_m', '大魚際肌（大拇指肉球）', 'Thenar Eminence', 'superficial', C_TIGHT, E_TIGHT, '大拇指下方飽滿的肉球，負責對掌抓握；點一下隱藏即可看到底下腕骨與神經！', mb => {
           mb.addTube([0.08, -0.26, 0.08], [0.22, -0.08, 0.16], [0.28, 0.08, 0.24], 0.055, 0.105, 14, 12, 'muscle');
         });
         addPart('hypothenar_m', '小魚際肌（小指側肉球）', 'Hypothenar Eminence', 'superficial', C_MUSC, E_NONE, '手掌小指側的緩衝肌肉墊，幫助小指對掌穩定抓握。', mb => {
@@ -2669,7 +2669,7 @@
           mb.addTube([0.04, -0.16, 0.04], [-0.04, -0.18, 0.20], [-0.13, -0.17, 0.36], 0.024, 0.040, 10, 10, 'muscle');
         });
         // Superficial muscles (Key stabilizers!)
-        addPart('abductor_hal', '拇趾外展肌（🔵 抗拇趾外翻關鍵！）', 'Abductor Hallucis', 'superficial', C_WEAK, E_WEAK, '沿內側足弓邊緣把大拇趾往內側拉直、同時撐起足弓！拇趾外翻必練「大拇趾外張＋縮足」。', mb => {
+        addPart('abductor_hal', '拇趾外展肌（🔵 抗拇趾外翻關鍵！）', 'Abductor Hallucis', 'superficial', C_WEAK, E_WEAK, '沿內側足弓邊緣把大拇趾往內側拉直、同時撐起足弓！建議搭配「大拇趾外張＋縮足」重建控制。', mb => {
           mb.addTube([-0.14, -0.17, -0.44], [-0.21, -0.15, 0.0], [-0.20, -0.16, 0.42], 0.036, 0.064, 14, 12, 'muscle');
         });
         addPart('abductor_dm', '小趾外展肌（🔵 抗小趾內翻關鍵！）', 'Abductor Digiti Minimi', 'superficial', C_WEAK, E_WEAK, '沿腳掌外側緣穩定第五蹠骨、把小腳趾往外拉開，對抗穿窄鞋造成的小趾內翻！', mb => {
@@ -2703,7 +2703,7 @@
           mb.addTube([0, 0.64, -0.09], [0, 0.24, -0.08], [0, -0.22, -0.11], 0.022, 0.020, 12, 8, 'smooth');
           [-1,1].forEach(s => mb.addTube([0, 0.16, -0.08], [s*0.09, 0.04, -0.08], [s*0.14, -0.12, -0.10], 0.015, 0.013, 8, 8, 'smooth'));
         });
-        addPart('hip_capsule_tfl', '髖關節囊與闊筋膜張肌（TFL）', 'Hip Capsule & TFL', 'fascia', [0.35, 0.78, 0.96], [0.06, 0.18, 0.25], '包覆股骨頭的強韌螺旋關節囊，外側連接闊筋膜張肌（TFL）與髂脛束。', mb => {
+        addPart('hip_capsule_tfl', '髖關節囊與髂股韌帶（Y字韌帶）', 'Hip Capsule & Iliofemoral Ligament', 'fascia', [0.35, 0.78, 0.96], [0.06, 0.18, 0.25], '包覆股骨頭的強韌螺旋關節囊與前側 Y 字韌帶，提供髖關節被動穩定。', mb => {
           [-1,1].forEach(s => {
             mb.addEll([s*0.33, -0.36, 0.04], 0.115, 0.112, 0.112);
             mb.addTube([s*0.34, -0.12, 0.10], [s*0.42, -0.38, 0.06], [s*0.41, -0.78, 0.04], 0.032, 0.042, 12, 8, 'smooth');
@@ -2712,7 +2712,7 @@
         addPart('tlf_fascia', '胸腰筋膜（力量轉運站）', 'Thoracolumbar Fascia', 'fascia', C_FASCIA, E_FASCIA, '下背大片菱形筋膜，串聯核心、背部與臀肌力量。', mb => {
           mb.addTube([0, 0.56, -0.14], [0, 0.14, -0.16], [0, -0.32, -0.16], 0.08, 0.16, 12, 12, 'smooth');
         });
-        addPart('iliopsoas', '髂腰肌（久坐縮短拉骨盆前傾）', 'Iliopsoas', 'deep', C_TIGHT, E_TIGHT, '從腰椎前側斜穿骨盆到大腿骨內側，久坐縮短造成骨盆前傾。', mb => {
+        addPart('iliopsoas', '髂腰肌（深層髖屈肌）', 'Iliopsoas', 'deep', C_TIGHT, E_TIGHT, '從腰椎前側斜穿骨盆到股骨小轉子，久坐常伴隨前髖緊繃感，可能影響骨盆控制。', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.10,0.44,0.04], [s*0.20,0.02,0.12], [s*0.28,-0.46,0.10], 0.04, 0.078, 12, 12, 'muscle'));
         });
         addPart('diaphragm_m', '橫膈膜（核心汽水罐頂蓋）', 'Diaphragm', 'deep', [0.35, 0.78, 0.92], [0.05, 0.16, 0.22], '位在胸腔與腹腔之間的傘狀呼吸主肌！吸氣下降、吐氣回升，和骨盆底肌上下連動。', mb => {
@@ -2721,7 +2721,7 @@
         addPart('pelvic_floor_m', '骨盆底肌（核心底部彈性吊床）', 'Pelvic Floor Muscles', 'deep', [0.35, 0.78, 0.92], [0.05, 0.16, 0.22], '鋪在骨盆最底端（恥骨↔尾椎↔左右坐骨）的菱形吊床！吸氣微放鬆下沉、吐氣輕微上提。', mb => {
           mb.addEll([0, -0.43, 0.03], 0.17, 0.042, 0.15);
         });
-        addPart('multifidus_m', '多裂肌（腰椎深層微調肌）', 'Multifidus', 'deep', C_WEAK, E_WEAK, '一節一節緊貼腰椎正後方深處，腰痛後常休眠，需靠死蟲／鳥狗式喚醒。', mb => {
+        addPart('multifidus_m', '多裂肌（腰椎深層微調肌）', 'Multifidus', 'deep', C_WEAK, E_WEAK, '一節一節緊貼腰椎正後方深處，腰痛後常見活化效率下降，可透過死蟲／鳥狗式漸進重建控制。', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.055,0.58,-0.10], [s*0.065,0.22,-0.11], [s*0.065,-0.24,-0.13], 0.028, 0.048, 12, 10, 'muscle'));
         });
         addPart('piriformis_m', '梨狀肌（深層髖外旋肌）', 'Piriformis', 'deep', C_TIGHT, E_TIGHT, '藏在臀大肌深處、橫跨薦骨到大轉子，正下方就是坐骨神經！', mb => {
@@ -2736,20 +2736,20 @@
         addPart('adductors_m', '大腿內收肌群（大腿內側夾腿肌）', 'Hip Adductors', 'deep', C_TIGHT, E_TIGHT, '起於骨盆恥骨往下連到大腿骨內側（與前側抬腿的髂腰肌不同條！），負責夾腿與穩定骨盆。', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.08,-0.40,0.12], [s*0.18,-0.62,0.06], [s*0.28,-0.84,0.02], 0.045, 0.072, 12, 10, 'muscle'));
         });
-        addPart('rectus_abs_m', '腹直肌（六塊肌・點我剝開看深層核心！）', 'Rectus Abdominis', 'superficial', C_MUSC, E_NONE, '位在肚子正前方的表層直條肌，點一下剝除就能看見底下的深層腹橫肌！', mb => {
+        addPart('rectus_abs_m', '腹直肌（六塊肌・點一下可隱藏看深層核心）', 'Rectus Abdominis', 'superficial', C_MUSC, E_NONE, '位在肚子正前方的表層直條肌，點一下隱藏就能看見底下的深層腹橫肌！', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.09,0.58,0.22], [s*0.09,0.16,0.25], [s*0.07,-0.34,0.20], 0.048, 0.068, 12, 10, 'muscle'));
         });
-        addPart('erector', '腰段豎脊肌（點我剝開看筋膜！）', 'Lumbar Erector Spinae', 'superficial', C_TIGHT, E_TIGHT, '下背表層直條肌，點一下剝除就能看見底下的胸腰筋膜與腰椎！', mb => {
+        addPart('erector', '腰段豎脊肌（點一下可隱藏看筋膜）', 'Lumbar Erector Spinae', 'superficial', C_TIGHT, E_TIGHT, '下背表層直條肌，點一下隱藏就能看見底下的胸腰筋膜與腰椎！', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.12,0.64,-0.17], [s*0.13,0.22,-0.20], [s*0.11,-0.22,-0.18], 0.045, 0.088, 14, 12, 'muscle'));
         });
-        addPart('glute_max', '臀大肌（點我剝開看坐骨神經！）', 'Gluteus Maximus', 'superficial', C_WEAK, E_WEAK, '全身最大伸髖引擎，點一下剝除就能看見底下的臀中肌與坐骨神經！', mb => {
+        addPart('glute_max', '臀大肌（點一下可隱藏看坐骨神經）', 'Gluteus Maximus', 'superficial', C_WEAK, E_WEAK, '全身最大伸髖引擎，點一下隱藏就能看見底下的臀中肌與坐骨神經！', mb => {
           [-1,1].forEach(s => mb.addTube([s*0.12,-0.14,-0.19], [s*0.28,-0.38,-0.26], [s*0.36,-0.64,-0.14], 0.065, 0.155, 14, 14, 'muscle'));
         });
       }
       return parts;
     }
 
-    const MUSCLE_OI = {"deep_neck_m": {"oTxt": "C3–T3 頸胸椎體前側面", "iTxt": "C1 前結節與枕骨底", "oPt": [0.03, 0.26, 0.04], "iPt": [0.025, 0.68, 0.055]}, "suboccip_m": {"oTxt": "C1–C2 上頸椎後方", "iTxt": "枕骨下緣（後腦骨底）", "oPt": [0.035, 0.6, -0.095], "iPt": [0.03, 0.75, -0.085]}, "scm_m": {"oTxt": "胸骨柄與鎖骨內側", "iTxt": "耳後顳骨乳突", "oPt": [0.06, 0.28, 0.22], "iPt": [0.1, 0.73, -0.04]}, "levator": {"oTxt": "C1–C4 頸椎橫突", "iTxt": "肩胛骨內側上角", "oPt": [0.08, 0.62, -0.04], "iPt": [0.22, 0.24, -0.2]}, "rotator_cuff": {"oTxt": "肩胛骨前後窩（棘上/棘下/肩胛下窩）", "iTxt": "肱骨大、小結節", "oPt": [0.24, 0.06, -0.25], "iPt": [0.58, 0.16, -0.06]}, "rhomboids_m": {"oTxt": "C7–T5 胸椎棘突", "iTxt": "肩胛骨內側緣", "oPt": [0.03, 0.2, -0.15], "iPt": [0.22, 0.02, -0.22]}, "serratus": {"oTxt": "第 1–9 肋骨外側", "iTxt": "肩胛骨內側緣前側面", "oPt": [0.34, -0.16, 0.22], "iPt": [0.22, -0.06, -0.2]}, "pec_min": {"oTxt": "第 3–5 肋骨前側", "iTxt": "肩胛骨喙突（不連手臂！）", "oPt": [0.22, -0.1, 0.24], "iPt": [0.44, 0.22, 0.08]}, "upper_trap": {"oTxt": "枕骨底、項韌帶與 C7", "iTxt": "鎖骨外 1/3 與肩峰", "oPt": [0.04, 0.68, -0.11], "iPt": [0.54, 0.28, -0.02]}, "lower_trap": {"oTxt": "T4–T12 胸椎棘突", "iTxt": "肩胛棘內側基部", "oPt": [0.04, -0.34, -0.18], "iPt": [0.34, 0.2, -0.26]}, "lat_m": {"oTxt": "T7–L5 胸腰筋膜與下肋", "iTxt": "繞過腋下止於肱骨結節間溝（前內側）", "oPt": [0.08, -0.44, -0.18], "iPt": [0.5, 0.04, 0.04]}, "pec_major_m": {"oTxt": "鎖骨內半、胸骨與第 1–6 肋", "iTxt": "肱骨大結節嵴（前外側）", "oPt": [0.06, 0.16, 0.27], "iPt": [0.54, 0.06, 0.08]}, "deltoid": {"oTxt": "鎖骨外側、肩峰與肩胛棘", "iTxt": "肱骨外側三角肌粗隆", "oPt": [0.52, 0.28, 0.02], "iPt": [0.64, -0.24, 0.03]}, "brachialis": {"oTxt": "肱骨前下半段", "iTxt": "尺骨粗隆（純屈肘不隨手腕轉）", "oPt": [0, 0.44, -0.16], "iPt": [-0.02, -0.02, 0.02]}, "pronator_m": {"oTxt": "肱骨內上髁與尺骨冠突", "iTxt": "橈骨中段外側", "oPt": [-0.09, 0.05, -0.08], "iPt": [0.095, -0.14, 0.26]}, "biceps_m": {"oTxt": "肩胛骨盂上結節（長頭）＆喙突（短頭）", "iTxt": "前臂橈骨粗隆（主控旋後轉掌心）", "oPt": [0.02, 0.74, -0.2], "iPt": [0.06, 0.02, 0.04]}, "triceps_m": {"oTxt": "肩胛骨盂下結節（長頭）＆肱骨後側", "iTxt": "尺骨鷹嘴突（手肘後方尖骨）", "oPt": [0, 0.74, -0.37], "iPt": [-0.02, 0.03, -0.24]}, "wrist_ext_m": {"oTxt": "肱骨外上髁（網球肘起點）", "iTxt": "第 2–5 掌骨背面", "oPt": [0.12, 0.12, -0.14], "iPt": [0.07, -0.24, 0.52]}, "wrist_flex_m": {"oTxt": "肱骨內上髁（高球肘起點）", "iTxt": "掌骨掌面與腕骨", "oPt": [-0.12, 0.04, -0.1], "iPt": [-0.03, -0.32, 0.5]}, "interossei_m": {"oTxt": "相鄰掌骨側面之間（共 4 縫）", "iTxt": "近節指骨基部與伸肌腱帽", "oPt": [0.06, -0.18, 0.03], "iPt": [0.06, 0.16, 0.07]}, "thumb_apl_epb": {"oTxt": "橈骨與尺骨遠端背面", "iTxt": "大拇指第一掌骨與近節指骨底", "oPt": [0.14, -0.68, -0.02], "iPt": [0.3, 0.08, 0.2]}, "thenar_m": {"oTxt": "屈肌支持帶、舟狀骨與大多角骨", "iTxt": "大拇指第一掌骨與近節指骨", "oPt": [0.08, -0.26, 0.08], "iPt": [0.28, 0.08, 0.24]}, "hypothenar_m": {"oTxt": "豆狀骨與鉤狀骨鉤", "iTxt": "小指掌骨與近節指骨內側", "oPt": [-0.14, -0.28, 0.06], "iPt": [-0.17, 0.15, 0.12]}, "iliopsoas": {"oTxt": "T12–L5 腰椎側面＆骨盆髂窩", "iTxt": "股骨小轉子（大腿內後側）", "oPt": [0.1, 0.44, 0.04], "iPt": [0.28, -0.46, 0.1]}, "diaphragm_m": {"oTxt": "下 6 肋骨內緣、劍突與 L1–L3", "iTxt": "中央中心腱（傘狀頂蓋）", "oPt": [0.28, 0.66, 0.06], "iPt": [0.0, 0.75, 0.04]}, "pelvic_floor_m": {"oTxt": "前方恥骨後方與兩側坐骨棘", "iTxt": "後方尾骨與會陰中心腱", "oPt": [0.0, -0.42, 0.16], "iPt": [0.0, -0.44, -0.1]}, "multifidus_m": {"oTxt": "薦骨背面與腰椎乳突", "iTxt": "上方跨 2–4 節腰椎棘突", "oPt": [0.065, -0.24, -0.13], "iPt": [0.055, 0.58, -0.1]}, "piriformis_m": {"oTxt": "薦骨前側面（S2–S4）", "iTxt": "股骨大轉子頂端（正下方貼坐骨神經）", "oPt": [0.08, -0.28, -0.12], "iPt": [0.37, -0.38, -0.02]}, "glute_med": {"oTxt": "髂骨外側翼面（後口袋外上角）", "iTxt": "股骨大轉子外側", "oPt": [0.36, -0.06, -0.04], "iPt": [0.42, -0.4, 0.02]}, "core_tra": {"oTxt": "胸腰筋膜、髂嵴與下 6 肋內面", "iTxt": "正前方腹白線與恥骨", "oPt": [0.28, 0.52, 0.12], "iPt": [0.26, -0.22, 0.18]}, "adductors_m": {"oTxt": "骨盆恥骨與坐骨粗隆", "iTxt": "股骨內側粗線（股薄肌跨膝到鵝足）", "oPt": [0.08, -0.4, 0.12], "iPt": [0.28, -0.84, 0.02]}, "rectus_abs_m": {"oTxt": "恥骨聯合與恥骨嵴", "iTxt": "胸骨劍突與第 5–7 肋軟骨", "oPt": [0.07, -0.34, 0.2], "iPt": [0.09, 0.58, 0.22]}, "erector": {"oTxt": "薦骨、髂嵴後方與胸腰筋膜", "iTxt": "上腰椎、胸椎橫突與肋骨角", "oPt": [0.11, -0.22, -0.18], "iPt": [0.12, 0.64, -0.17]}, "glute_max": {"oTxt": "髂骨後緣、薦骨與尾骨", "iTxt": "股骨臀肌粗隆（下部）＆髂脛束（上部）", "oPt": [0.12, -0.14, -0.19], "iPt": [0.36, -0.64, -0.14]}, "vmo_m": {"oTxt": "股骨內側粗線下段", "iTxt": "髕骨內上緣 → 經髕腱止於脛骨粗隆", "oPt": [-0.14, 0.56, 0.12], "iPt": [-0.08, 0.14, 0.15]}, "popliteus_m": {"oTxt": "股骨外上髁外側", "iTxt": "斜穿膝窩後方止於脛骨後上內側", "oPt": [0.1, 0.06, -0.12], "iPt": [-0.1, -0.22, -0.14]}, "quads_m": {"oTxt": "骨盆 AIIS（股直肌）＆股骨幹前後側", "iTxt": "包覆髕骨 → 經髕腱止於脛骨粗隆", "oPt": [0.0, 0.86, 0.24], "iPt": [0.0, 0.18, 0.18]}, "hamstrings_m": {"oTxt": "骨盆後下方坐骨粗隆", "iTxt": "內側：脛骨前內側鵝足(半腱)/後內側(半膜)｜外側：腓骨頭(股二頭)", "oPt": [-0.08, 0.84, -0.04], "iPt": [-0.11, -0.14, -0.14]}, "soleus": {"oTxt": "脛骨與腓骨後側上段（不跨膝蓋！）", "iTxt": "匯入阿基里斯腱 → 跟骨後方", "oPt": [0.02, 0.64, -0.13], "iPt": [0.02, -0.06, -0.19]}, "tib_post": {"oTxt": "脛骨與腓骨後面深層", "iTxt": "繞過內踝後方 → 舟狀骨與足底跗骨", "oPt": [-0.04, 0.56, -0.09], "iPt": [-0.08, -0.34, 0.06]}, "foot_int": {"oTxt": "跟骨底面內外側結節", "iTxt": "各腳趾近節與中節趾骨", "oPt": [-0.04, -0.47, -0.1], "iPt": [-0.06, -0.49, 0.38]}, "gastroc": {"oTxt": "股骨下端內外上髁（跨過膝蓋！）", "iTxt": "匯入阿基里斯腱 → 跟骨後方", "oPt": [-0.06, 0.82, -0.16], "iPt": [0.0, 0.14, -0.21]}, "tib_ant": {"oTxt": "脛骨外側面與骨間膜", "iTxt": "跨過腳踝內側 → 內側楔骨與第 1 蹠骨底", "oPt": [0.04, 0.72, 0.08], "iPt": [-0.04, -0.22, 0.13]}, "peroneus": {"oTxt": "腓骨頭與腓骨外側", "iTxt": "繞過外踝後方 → 第 5 蹠骨(短)＆穿足底到第 1 蹠骨(長)", "oPt": [0.17, 0.68, -0.02], "iPt": [0.15, -0.28, -0.04]}, "adductor_hal": {"oTxt": "第 2–4 蹠骨底（斜頭）＆第 3–5 蹠趾囊（橫頭）", "iTxt": "大拇指近節趾骨外側（籽骨）", "oPt": [0.12, -0.18, 0.3], "iPt": [-0.13, -0.17, 0.37]}, "abductor_hal": {"oTxt": "跟骨內側結節與屈肌支持帶", "iTxt": "大拇指近節趾骨內側（對抗外翻！）", "oPt": [-0.14, -0.17, -0.44], "iPt": [-0.2, -0.16, 0.42]}, "abductor_dm": {"oTxt": "跟骨外側結節與足底腱膜", "iTxt": "小趾近節趾骨外側（對抗小趾內翻！）", "oPt": [0.14, -0.18, -0.44], "iPt": [0.2, -0.17, 0.34]}, "fdb_m": {"oTxt": "跟骨內側結節與足底腱膜", "iTxt": "第 2–5 腳趾中節趾骨底部", "oPt": [0.0, -0.22, -0.44], "iPt": [0.0, -0.2, 0.32]}};
+    const MUSCLE_OI = {"deep_neck_m": {"oTxt": "C3–T3 頸胸椎體前側面", "iTxt": "C1 前結節與枕骨底", "oPt": [0.03, 0.26, 0.04], "iPt": [0.025, 0.68, 0.055]}, "suboccip_m": {"oTxt": "C1–C2 上頸椎後方", "iTxt": "枕骨下緣（後腦骨底）", "oPt": [0.035, 0.6, -0.095], "iPt": [0.03, 0.75, -0.085]}, "scm_m": {"oTxt": "胸骨柄與鎖骨內側", "iTxt": "耳後顳骨乳突", "oPt": [0.06, 0.28, 0.22], "iPt": [0.1, 0.73, -0.04]}, "levator": {"oTxt": "C1–C4 頸椎橫突", "iTxt": "肩胛骨內側上角", "oPt": [0.08, 0.62, -0.04], "iPt": [0.22, 0.24, -0.2]}, "rotator_cuff": {"oTxt": "肩胛骨前後窩（棘上/棘下/肩胛下窩）", "iTxt": "肱骨大、小結節", "oPt": [0.24, 0.06, -0.25], "iPt": [0.58, 0.16, -0.06]}, "rhomboids_m": {"oTxt": "C7–T5 胸椎棘突", "iTxt": "肩胛骨內側緣", "oPt": [0.03, 0.2, -0.15], "iPt": [0.22, 0.02, -0.22]}, "serratus": {"oTxt": "第 1–9 肋骨外側", "iTxt": "肩胛骨內側緣前側面", "oPt": [0.34, -0.16, 0.22], "iPt": [0.22, -0.06, -0.2]}, "pec_min": {"oTxt": "第 3–5 肋骨前側", "iTxt": "肩胛骨喙突（不連手臂！）", "oPt": [0.22, -0.1, 0.24], "iPt": [0.44, 0.22, 0.08]}, "upper_trap": {"oTxt": "枕骨底、項韌帶與 C7", "iTxt": "鎖骨外 1/3 與肩峰", "oPt": [0.04, 0.68, -0.11], "iPt": [0.54, 0.28, -0.02]}, "lower_trap": {"oTxt": "T4–T12 胸椎棘突", "iTxt": "肩胛棘內側基部", "oPt": [0.04, -0.34, -0.18], "iPt": [0.34, 0.2, -0.26]}, "lat_m": {"oTxt": "T7–L5 胸腰筋膜與下肋", "iTxt": "繞過腋下止於肱骨結節間溝（前內側）", "oPt": [0.08, -0.44, -0.18], "iPt": [0.5, 0.04, 0.04]}, "pec_major_m": {"oTxt": "鎖骨內半、胸骨與第 1–6 肋", "iTxt": "肱骨大結節嵴（前外側）", "oPt": [0.06, 0.16, 0.27], "iPt": [0.54, 0.06, 0.08]}, "deltoid": {"oTxt": "鎖骨外側、肩峰與肩胛棘", "iTxt": "肱骨外側三角肌粗隆", "oPt": [0.52, 0.28, 0.02], "iPt": [0.64, -0.24, 0.03]}, "brachialis": {"oTxt": "肱骨前下半段", "iTxt": "尺骨粗隆（純屈肘不隨手腕轉）", "oPt": [0, 0.44, -0.16], "iPt": [-0.02, -0.02, 0.02]}, "pronator_m": {"oTxt": "肱骨內上髁與尺骨冠突", "iTxt": "橈骨中段外側", "oPt": [-0.09, 0.05, -0.08], "iPt": [0.095, -0.14, 0.26]}, "biceps_m": {"oTxt": "肩胛骨盂上結節（長頭）＆喙突（短頭）", "iTxt": "前臂橈骨粗隆（主控旋後轉掌心）", "oPt": [0.02, 0.74, -0.2], "iPt": [0.06, 0.02, 0.04]}, "triceps_m": {"oTxt": "肩胛骨盂下結節（長頭）＆肱骨後側", "iTxt": "尺骨鷹嘴突（手肘後方尖骨）", "oPt": [0, 0.74, -0.37], "iPt": [-0.02, 0.03, -0.24]}, "wrist_ext_m": {"oTxt": "肱骨外上髁（網球肘起點）", "iTxt": "第 2–5 掌骨背面", "oPt": [0.12, 0.12, -0.14], "iPt": [0.07, -0.24, 0.52]}, "wrist_flex_m": {"oTxt": "肱骨內上髁（高球肘起點）", "iTxt": "掌骨掌面與腕骨", "oPt": [-0.12, 0.04, -0.1], "iPt": [-0.03, -0.32, 0.5]}, "interossei_m": {"oTxt": "相鄰掌骨側面之間（共 4 縫）", "iTxt": "近節指骨基部與伸肌腱帽", "oPt": [0.06, -0.18, 0.03], "iPt": [0.06, 0.16, 0.07]}, "thumb_apl_epb": {"oTxt": "橈骨與尺骨遠端背面", "iTxt": "大拇指第一掌骨與近節指骨底", "oPt": [0.14, -0.68, -0.02], "iPt": [0.3, 0.08, 0.2]}, "thenar_m": {"oTxt": "屈肌支持帶、舟狀骨與大多角骨", "iTxt": "大拇指第一掌骨與近節指骨", "oPt": [0.08, -0.26, 0.08], "iPt": [0.28, 0.08, 0.24]}, "hypothenar_m": {"oTxt": "豆狀骨與鉤狀骨鉤", "iTxt": "小指掌骨與近節指骨內側", "oPt": [-0.14, -0.28, 0.06], "iPt": [-0.17, 0.15, 0.12]}, "iliopsoas": {"oTxt": "T12–L5 腰椎側面＆骨盆髂窩", "iTxt": "股骨小轉子（大腿內後側）", "oPt": [0.1, 0.44, 0.04], "iPt": [0.28, -0.46, 0.1]}, "diaphragm_m": {"oTxt": "下 6 肋骨內緣、劍突與 L1–L3", "iTxt": "中央中心腱（傘狀頂蓋）", "oPt": [0.28, 0.66, 0.06], "iPt": [0.0, 0.75, 0.04]}, "pelvic_floor_m": {"oTxt": "前方恥骨後方與兩側坐骨棘", "iTxt": "後方尾骨與會陰中心腱", "oPt": [0.0, -0.42, 0.16], "iPt": [0.0, -0.44, -0.1]}, "multifidus_m": {"oTxt": "薦骨背面與腰椎乳突", "iTxt": "上方跨 2–4 節腰椎棘突", "oPt": [0.065, -0.24, -0.13], "iPt": [0.055, 0.58, -0.1]}, "piriformis_m": {"oTxt": "薦骨前側面（S2–S4）", "iTxt": "股骨大轉子頂端（正下方貼坐骨神經）", "oPt": [0.08, -0.28, -0.12], "iPt": [0.37, -0.38, -0.02]}, "glute_med": {"oTxt": "髂骨外側翼面（後口袋外上角）", "iTxt": "股骨大轉子外側", "oPt": [0.36, -0.06, -0.04], "iPt": [0.42, -0.4, 0.02]}, "core_tra": {"oTxt": "胸腰筋膜、髂嵴與下 6 肋內面", "iTxt": "正前方腹白線與恥骨", "oPt": [0.34, 0.18, -0.04], "iPt": [0.02, 0.18, 0.25]}, "adductors_m": {"oTxt": "骨盆恥骨與坐骨粗隆", "iTxt": "股骨內側粗線（股薄肌跨膝到鵝足）", "oPt": [0.08, -0.4, 0.12], "iPt": [0.28, -0.84, 0.02]}, "rectus_abs_m": {"oTxt": "恥骨聯合與恥骨嵴", "iTxt": "胸骨劍突與第 5–7 肋軟骨", "oPt": [0.07, -0.34, 0.2], "iPt": [0.09, 0.58, 0.22]}, "erector": {"oTxt": "薦骨、髂嵴後方與胸腰筋膜", "iTxt": "上腰椎、胸椎橫突與肋骨角", "oPt": [0.11, -0.22, -0.18], "iPt": [0.12, 0.64, -0.17]}, "glute_max": {"oTxt": "髂骨後緣、薦骨與尾骨", "iTxt": "股骨臀肌粗隆（下部）＆髂脛束（上部）", "oPt": [0.12, -0.14, -0.19], "iPt": [0.36, -0.64, -0.14]}, "vmo_m": {"oTxt": "股骨內側粗線下段", "iTxt": "髕骨內上緣 → 經髕腱止於脛骨粗隆", "oPt": [-0.14, 0.56, 0.12], "iPt": [0.0, -0.24, 0.06]}, "popliteus_m": {"oTxt": "股骨外上髁外側", "iTxt": "斜穿膝窩後方止於脛骨後上內側", "oPt": [0.1, 0.06, -0.12], "iPt": [-0.1, -0.22, -0.14]}, "quads_m": {"oTxt": "骨盆 AIIS（股直肌）＆股骨幹前後側", "iTxt": "包覆髕骨 → 經髕腱止於脛骨粗隆", "oPt": [0.0, 0.86, 0.24], "iPt": [0.0, -0.24, 0.06]}, "hamstrings_m": {"oTxt": "坐骨粗隆（長頭/半腱/半膜）＆股骨後側粗線（股二頭短頭）", "iTxt": "內側：脛骨前內側鵝足(半腱)/後內側(半膜)｜外側：腓骨頭(股二頭)", "oPt": [-0.08, 0.84, -0.04], "iPt": [-0.11, -0.14, -0.14]}, "soleus": {"oTxt": "脛骨與腓骨後側上段（不跨膝蓋！）", "iTxt": "匯入阿基里斯腱 → 跟骨後方", "oPt": [0.02, 0.64, -0.13], "iPt": [0.02, -0.44, -0.26]}, "tib_post": {"oTxt": "脛骨與腓骨後面深層", "iTxt": "繞過內踝後方 → 舟狀骨與足底跗骨", "oPt": [-0.04, 0.56, -0.09], "iPt": [-0.08, -0.34, 0.06]}, "foot_int": {"oTxt": "跟骨底面內外側結節", "iTxt": "各腳趾近節與中節趾骨", "oPt": [-0.04, -0.47, -0.1], "iPt": [-0.06, -0.49, 0.38]}, "gastroc": {"oTxt": "股骨下端內外上髁（跨過膝蓋！）", "iTxt": "匯入阿基里斯腱 → 跟骨後方", "oPt": [-0.06, 0.82, -0.16], "iPt": [0.02, -0.44, -0.26]}, "tib_ant": {"oTxt": "脛骨外側面與骨間膜", "iTxt": "跨過腳踝內側 → 內側楔骨與第 1 蹠骨底", "oPt": [0.04, 0.72, 0.08], "iPt": [-0.04, -0.22, 0.13]}, "peroneus": {"oTxt": "腓骨頭與腓骨外側", "iTxt": "繞過外踝後方 → 第 5 蹠骨(短)＆穿足底到第 1 蹠骨(長)", "oPt": [0.17, 0.68, -0.02], "iPt": [0.15, -0.28, -0.04]}, "adductor_hal": {"oTxt": "第 2–4 蹠骨底（斜頭）＆第 3–5 蹠趾囊（橫頭）", "iTxt": "大拇指近節趾骨外側（籽骨）", "oPt": [0.12, -0.18, 0.3], "iPt": [-0.13, -0.17, 0.37]}, "abductor_hal": {"oTxt": "跟骨內側結節與屈肌支持帶", "iTxt": "大拇指近節趾骨內側（對抗外翻！）", "oPt": [-0.14, -0.17, -0.44], "iPt": [-0.2, -0.16, 0.42]}, "abductor_dm": {"oTxt": "跟骨外側結節與足底腱膜", "iTxt": "小趾近節趾骨外側（對抗小趾內翻！）", "oPt": [0.14, -0.18, -0.44], "iPt": [0.2, -0.17, 0.34]}, "fdb_m": {"oTxt": "跟骨內側結節與足底腱膜", "iTxt": "第 2–5 腳趾中節趾骨底部", "oPt": [0.0, -0.22, -0.44], "iPt": [0.0, -0.2, 0.32]}};
     const MODEL_CACHE = {};
     function getModelParts(key) {
       if (!MODEL_CACHE[key]) MODEL_CACHE[key] = buildRegionalModel(key);
@@ -3598,7 +3598,7 @@
         const isGL = state.visualMode === 'webgl3d';
         const parts = getModelParts(mod.dissectionKey);
         const selPart = parts.find(p => p.key === state.selectedPartKey);
-        const peelLabels = ['完整（全部顯示）', '已剝除：表層肌肉', '已剝除：表層＋深層肌', '已剝除：肌肉＋筋膜', '只剩：骨骼結構'];
+        const peelLabels = ['完整（全部顯示）', '已隱藏：表層肌肉', '已隱藏：表層＋深層肌', '已隱藏：肌肉＋筋膜', '只剩：骨骼結構'];
         const anatTabs = [
           { k: 'bones', label: '🦴 骨骼', cnt: mod.anatomy.bones.length },
           { k: 'muscles', label: '💪 肌肉', cnt: mod.anatomy.muscles.length },
@@ -3669,7 +3669,7 @@
                         <strong class="text-sm text-[var(--foreground)]">${selPart.zh}</strong>
                         <span class="font-mono text-[var(--primary)]">${selPart.en}</span>
                         ${speakBtnsHTML(selPart.en)}
-                        ${state.hiddenParts.includes(selPart.key) ? '<span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-semibold">已剝除</span>' : ''}
+                        ${state.hiddenParts.includes(selPart.key) ? '<span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-semibold">已隱藏</span>' : ''}
                       </div>
                       <p class="text-[var(--muted-foreground)]">${selPart.desc}</p>${getMuscleOIHTML(selPart)}${getCrossRegionLinkHTML(selPart)}
                     </div>
@@ -4249,9 +4249,13 @@
     function getMuscleOIHTML(part) {
       if (!part || !MUSCLE_OI[part.key]) return '';
       const oi = MUSCLE_OI[part.key];
-      return `<div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] bg-[var(--card)]/80 border border-[var(--border)] rounded-lg px-2.5 py-1.5">
-        <span><strong class="text-rose-300">🔴 起點：</strong>${oi.oTxt}</span>
-        <span><strong class="text-emerald-300">🟢 止點：</strong>${oi.iTxt}</span>
+      const ownerId = PART_OWNER_HINTS[part.key] || state.regionId;
+      return `<div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] bg-[var(--card)]/80 border border-[var(--border)] rounded-lg px-2.5 py-1.5">
+        <div class="flex flex-wrap gap-x-3 gap-y-1">
+          <span><strong class="text-rose-300">🔴 起點：</strong>${oi.oTxt}</span>
+          <span><strong class="text-emerald-300">🟢 止點：</strong>${oi.iTxt}</span>
+        </div>
+        <a href="class.html#${ownerId}~2" class="text-sky-300 hover:underline font-bold shrink-0">📖 課堂核心肌群圖解 →</a>
       </div>`;
     }
     function getCrossRegionLinkHTML(part) {
@@ -4278,7 +4282,7 @@
             <strong class="text-sm text-[var(--foreground)]">${part.zh}</strong>
             <span class="font-mono text-[var(--primary)]">${part.en}</span>
             ${speakBtnsHTML(part.en)}
-            ${isHidden ? '<span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-semibold">✂️ 已剝除</span>' : ''}
+            ${isHidden ? '<span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-semibold">✂️ 已隱藏</span>' : ''}
           </div>
           <p class="text-[var(--muted-foreground)]">${part.desc}</p>${getMuscleOIHTML(part)}${getCrossRegionLinkHTML(part)}
         </div>
@@ -4500,14 +4504,15 @@
     document.getElementById('resetBtn').addEventListener('click', () => { state = JSON.parse(JSON.stringify(defaultState)); saveState(); render(); });
 
     function applyHashRegion() {
-      const h = (window.location.hash || '').replace('#', '').trim();
+      const raw = (window.location.hash || '').replace('#', '').trim();
+      const [h, partKey] = raw.split('~');
       if (h && MODULES.some(m => m.id === h)) {
         state.pillar = 'regions';
         state.regionId = h;
         state.regionStep = 1;
         state.hiddenParts = [];
         state.peelLevel = 0;
-        state.selectedPartKey = null;
+        state.selectedPartKey = partKey || null;
         state.activePinIdx = 0;
         state.labResult = null;
         state.labIdx = 0;

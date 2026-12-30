@@ -235,7 +235,7 @@
         name: '過頭舉',
         en: 'Overhead Press / OHS',
         chain: '核心抗反弓 → 胸椎伸展 → 肩胛上旋 → 盂肱外展 → 手腕中立承重',
-        summary: '雙手要輕鬆舉到正上方 180°，不只靠肩膀——需要「胸椎打開＋肩胛骨確實上旋」。只要胸椎卡住，腰椎就會被迫往前挺來湊角度！',
+        summary: '雙手要輕鬆舉到正上方 180°，不只靠肩膀——需要「胸椎打開＋肩胛骨確實上旋」。當胸椎伸展受限時，腰椎常容易代償前凸來湊出垂直角度。',
         sliders: [
           { key: 'armAng', label: '上舉角度', min: 90, max: 180, val: 175, unit: '°', hint: '90° 前舉 → 180° 正上方鎖定' },
           { key: 'tSpine', label: '胸椎伸展活動度', min: 0, max: 100, val: 35, unit: '%', hint: '拉低看「胸椎卡住 → 腰椎反弓代償」' }
@@ -320,7 +320,7 @@
           {
             title: '2. 中段拉升（Mid-Pull）',
             joints: '肩內收／伸展 ＋ 肘屈曲 ＋ 肩胛下旋',
-            muscles: '背闊肌、大圓肌、菱形肌主力拉升；肱肌與肱橈肌協助屈肘。',
+            muscles: '背闊肌、大圓肌、菱形肌主力拉升；肱二頭肌、肱肌與肱橈肌協助屈肘。',
             cue: '想像把「兩邊手肘往身體兩側肋骨夾」，而不是拼命把下巴往前伸。'
           },
           {
@@ -409,7 +409,7 @@
             causes: [
               '比目魚肌（屈膝提踵）與足底內在肌耐力跟不上目前跑量',
               '突然大幅換穿低足跟差跑鞋或改前掌著地',
-              '大拇趾伸展活動度受限，影響推蹬時的絞盤穩定機制'
+              '大拇趾背屈（向上翹起）活動度受限，影響推蹬時的絞盤穩定機制'
             ],
             note: '小腿在跑步承受極高負荷，「漸進負重提踵（直膝＋屈膝）」是跑者最划算的保險。',
             links: [
@@ -447,11 +447,10 @@
         const kx = ax + Math.sin(ankleRad) * shinLen;
         const ky = ay - Math.cos(ankleRad) * shinLen;
         // Hip goes back and down; longer femur or smaller ankle dorsiflexion pushes hip further back
-        const hipFlexDeg = 15 + d * (98 + (40 - s.ankle) * 0.65);
-        const femurAngFromVert = Math.min(84, (hipFlexDeg - s.ankle * d) * 0.85);
+        const femurAngFromVert = Math.min(86, d * (82 + (40 - s.ankle) * 0.45));
         const fRad = femurAngFromVert * Math.PI / 180;
         const hx = kx - Math.sin(fRad) * femurLen;
-        const hy = ky - Math.cos(fRad) * femurLen * (1 - d * 0.82);
+        const hy = ky - Math.cos(fRad) * femurLen;
         // To keep barbell over midfoot (ax), shoulder must lean forward to x ≈ ax
         const dxNeeded = Math.max(8, ax - hx);
         const leanRad = Math.asin(Math.min(0.92, dxNeeded / torsoLen));
@@ -635,13 +634,15 @@
       const dropDeg = Math.round((1 - pelvStab) * 14);
       const warnDrop = dropDeg >= 7;
       // Compute side-view stance leg positions
-      const hx = 128, hy = 112 + Math.sin(g * Math.PI) * 10;
-      const thighAng = (0.45 - g * 1.15); // forward at contact -> backward at toe-off
-      const kneeBend = g < 0.5 ? (0.28 + Math.sin(g * Math.PI * 2) * 0.25) : 0.35;
+      const isSwing = g >= 0.72;
+      const hx = 128, hy = isSwing ? 104 : (112 + Math.sin((g / 0.72) * Math.PI) * 10);
+      // Stance (0..0.72): thigh sweeps from forward (+0.45 rad) to behind (-0.52 rad); Swing (0.72..1): thigh swings forward again!
+      const thighAng = !isSwing ? (0.45 - (g / 0.72) * 0.97) : (-0.52 + ((g - 0.72) / 0.28) * 1.02);
+      const kneeBend = !isSwing ? (0.22 + Math.sin((g / 0.72) * Math.PI) * 0.32) : (0.95 - ((g - 0.72) / 0.28) * 0.55);
       const kx = hx + Math.sin(thighAng) * 48;
       const ky = hy + Math.cos(thighAng) * 48;
       const ax = kx + Math.sin(thighAng - kneeBend) * 48;
-      const ay = Math.min(204, ky + Math.cos(thighAng - kneeBend) * 48);
+      const ay = isSwing ? (ky + Math.cos(thighAng - kneeBend) * 48 - 10) : Math.min(204, ky + Math.cos(thighAng - kneeBend) * 48);
       const phaseName = g < 0.2 ? '著地吸震' : (g < 0.55 ? '中期支撐（跟腱 SSC 儲能）' : (g < 0.8 ? '推蹬離地（大拇趾絞盤）' : '騰空擺盪'));
       const statusText = warnDrop
         ? `${phaseName}｜單腳骨盆側傾約 ${dropDeg}° → 膝蓋承受較多內扣力矩！建議強化臀中肌單腳穩定。`
