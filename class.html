@@ -2082,7 +2082,6 @@
         const subData = SUB_MUSCLES[mg.k] || null;
         const si = (subData && state.subIdx < subData.length) ? (state.subIdx || 0) : 0;
         const curSub = subData ? subData[si] : null;
-        const subNamesPreview = subData ? subData.map(x => x.name.split('（')[0]).join('／') : '';
         const subGridCols = subData ? (subData.length >= 4 ? 'grid-cols-2 sm:grid-cols-4' : (subData.length === 3 ? 'grid-cols-3' : (subData.length === 2 ? 'grid-cols-2' : 'grid-cols-1'))) : 'grid-cols-2';
 
         html = `<div class="slide-enter space-y-4">
@@ -2110,7 +2109,7 @@
               ` : ''}
             </div>
 
-            <!-- Right: Beginner Overview + Collapsible Detailed Origin/Insertion Notes -->
+            <!-- Right: Beginner Overview + Direct Selected Sub-Muscle Origin/Insertion Card -->
             <div class="md:col-span-6 p-4 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-3 text-xs">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
                 <div class="font-bold text-base">${mg.title} ${spk(mg.en)}</div>
@@ -2122,22 +2121,16 @@
               </div>
               <div class="p-3 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 leading-relaxed"><strong>一句話記住：</strong>${mg.tip}</div>
               ${curSub ? `
-                <button type="button" id="toggleSubDetailBtn" class="w-full py-2.5 px-3 rounded-xl border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 font-bold text-xs transition-colors flex items-center justify-between gap-2 text-left">
-                  <span>🔬 ${state.subDetailOpen ? '收起細部起止點說明' : `展開「${subNamesPreview}」細部起止點＆實戰筆記`}</span>
-                  <span class="shrink-0">${state.subDetailOpen ? '▲' : '▼'}</span>
-                </button>
-                ${state.subDetailOpen ? `
-                  <div class="p-3.5 rounded-xl bg-[var(--card)] border border-sky-500/35 space-y-2 text-xs">
-                    <div class="flex flex-wrap items-center justify-between gap-1">
-                      <span class="font-bold text-sm text-[var(--foreground)]">${curSub.name} ${spk(curSub.en)}</span>
-                      <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">${curSub.tag}</span>
-                    </div>
-                    <div><span class="text-rose-300 font-bold">🔴 起點（Origin）：</span>${curSub.origin}</div>
-                    <div><span class="text-emerald-300 font-bold">🟢 止點（Insertion）：</span>${curSub.insertion}</div>
-                    <div><span class="text-sky-300 font-bold">⚡ 拉近產生動作：</span>${curSub.action}</div>
-                    <div class="text-[var(--muted-foreground)] leading-relaxed pt-1 border-t border-[var(--border)]">${curSub.detail}</div>
+                <div class="p-3.5 rounded-xl bg-[var(--card)] border border-sky-500/35 space-y-2 text-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="font-bold text-sm text-[var(--foreground)]">${curSub.name} ${spk(curSub.en)}</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">${curSub.tag}</span>
                   </div>
-                ` : ''}
+                  <div><span class="text-rose-300 font-bold">🔴 起點（Origin）：</span>${curSub.origin}</div>
+                  <div><span class="text-emerald-300 font-bold">🟢 止點（Insertion）：</span>${curSub.insertion}</div>
+                  <div><span class="text-sky-300 font-bold">⚡ 拉近產生動作：</span>${curSub.action}</div>
+                  <div class="text-[var(--muted-foreground)] leading-relaxed pt-1 border-t border-[var(--border)]">${curSub.detail}</div>
+                </div>
               ` : ''}
             </div>
           </div>
@@ -2273,8 +2266,6 @@
       document.querySelectorAll('[data-qidx]').forEach(b => b.addEventListener('click', () => { state.quizAns[LESSONS[state.lessonIdx].id] = Number(b.dataset.qidx); render(); }));
       document.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); speakEn(b.dataset.speak); }));
       document.querySelectorAll('[data-bone-view]').forEach(b => b.addEventListener('click', () => { state.boneView = b.dataset.boneView; render(); }));
-      const subBtn = document.getElementById('toggleSubDetailBtn');
-      if (subBtn) subBtn.addEventListener('click', () => { state.subDetailOpen = !state.subDetailOpen; render(); });
       document.querySelectorAll('[data-subidx]').forEach(b => b.addEventListener('click', () => { state.subIdx = Number(b.dataset.subidx); render(); }));
 
       const L = LESSONS[state.lessonIdx];
