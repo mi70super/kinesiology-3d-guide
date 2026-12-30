@@ -1138,7 +1138,13 @@
         const wx = ex + Math.sin(rad) * 86, wy = ey + Math.cos(rad) * 86;
         const peak = val >= 90 && val <= 100;
         statusColor = peak ? '#34d399' : '#38bdf8';
-        statusText = peak ? '約 90°–100° 黃金角：二頭肌垂直力臂最大，屈肘力矩最強！' : (val < 45 ? '接近伸直：二頭肌力臂短，啟動較吃力，適合練離心控制。' : '高度屈曲：前臂收緊，進入二頭肌短收縮區。');
+        statusText = peak
+          ? '約 90°–100° 黃金角：二頭肌垂直力臂最大，屈肘力矩最強！'
+          : (val < 45
+            ? '接近伸直（<45°）：二頭肌力臂較短，啟動較吃力，適合練離心控制。'
+            : (val < 90
+              ? '中段屈肘（45°–89°）：二頭肌力臂逐漸變大，屈肘力矩上升中！'
+              : '高度屈曲（>100°）：前臂收緊，進入二頭肌縮短收縮區。'));
         inner = `<line x1="150" y1="30" x2="150" y2="122" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/>
           <line x1="150" y1="122" x2="${wx.toFixed(1)}" y2="${wy.toFixed(1)}" stroke="${statusColor}" stroke-width="14" stroke-linecap="round"/>
           <circle cx="150" cy="122" r="10" fill="#fbbf24"/>
