@@ -2348,11 +2348,20 @@
         });
       } else if (key === 'upper') {
         // === ZOOMED-IN NECK & SHOULDER 3D DISSECTION MODEL ===
-        addPart('spine_c', '頸椎與胸椎（C1–T6）', 'Cervical & Thoracic Spine', 'bone', C_BONE, E_BONE, '支撐頭顱與胸廓的中軸骨柱。', mb => {
-          [[0,0.68,-0.02],[0,0.52,0.01],[0,0.36,-0.02],[0,0.18,-0.08],[0,0.0,-0.12],[0,-0.18,-0.12],[0,-0.36,-0.08]].forEach((p,i)=>{
-            mb.addEll(p, 0.09, 0.065, 0.085);
-          });
-          mb.addTube([0,0.68,-0.02],[0,0.18,-0.09],[0,-0.38,-0.08],0.065,0.072,12,12,'bone');
+        addPart('spine_c', '頸椎與胸椎（C1–C7 共 7 節＋T1–T6 共 6 節）', 'Cervical (C1–C7) & Thoracic (T1–T6)', 'bone', C_BONE, E_BONE, '上方 7 節較纖細靈活為頸椎（C1–C7），下方 6 節漸粗為上胸椎（T1–T6），支撐頭顱與胸廓。', mb => {
+          // 7 Cervical vertebrae (C1-C7): smaller, gentle lordosis curve
+          for (let i = 0; i < 7; i++) {
+            const y = 0.72 - i * 0.072;
+            const z = -0.02 + Math.sin((i / 6) * Math.PI) * 0.025;
+            mb.addEll([0, y, z], 0.068 + i * 0.003, 0.032, 0.062 + i * 0.002);
+          }
+          // 6 Upper Thoracic vertebrae (T1-T6): wider, gentle kyphosis curve
+          for (let i = 0; i < 6; i++) {
+            const y = 0.21 - i * 0.098;
+            const z = -0.04 - Math.sin(((i + 1) / 6) * Math.PI) * 0.075;
+            mb.addEll([0, y, z], 0.090 + i * 0.004, 0.044, 0.084 + i * 0.003);
+          }
+          mb.addTube([0,0.72,-0.02],[0,0.22,-0.05],[0,-0.32,-0.09],0.052,0.068,14,12,'bone');
         });
         addPart('clavicle', '鎖骨', 'Clavicle', 'bone', C_BONE, E_BONE, '連接胸骨與肩峰的 S 型骨橋。', mb => {
           mb.addTube([0.04, 0.28, 0.22], [0.28, 0.31, 0.18], [0.54, 0.26, 0.02], 0.038, 0.034, 12, 10, 'bone');
@@ -2376,6 +2385,12 @@
           mb.addTube([0, 0.72, -0.10], [0, 0.48, -0.11], [0, 0.22, -0.14], 0.026, 0.032, 10, 8, 'smooth');
         });
         // Deep muscles
+        addPart('deep_neck_m', '深層頸屈肌（頸長／頭長肌）', 'Deep Neck Flexors', 'deep', C_WEAK, E_WEAK, '緊貼 C1–C7 頸椎正前方，負責微收下巴穩住頸椎曲度，對抗烏龜頸。', mb => {
+          mb.addTube([0.025, 0.68, 0.055], [0.028, 0.48, 0.065], [0.03, 0.26, 0.04], 0.022, 0.036, 12, 10, 'muscle');
+        });
+        addPart('suboccip_m', '枕下肌群（C1–C2 後腦深層）', 'Suboccipital Muscles', 'deep', C_TIGHT, E_TIGHT, '位於後腦勺骨緣正下方（C1–C2），控制精細抬頭與轉頭，低頭族常過緊。', mb => {
+          mb.addTube([0.03, 0.75, -0.085], [0.06, 0.68, -0.105], [0.035, 0.60, -0.095], 0.024, 0.042, 10, 10, 'muscle');
+        });
         addPart('levator', '提肩胛肌（聳肩痠痛點）', 'Levator Scapulae', 'deep', C_TIGHT, E_TIGHT, '連接上頸椎與肩胛上角，烏龜頸最易緊繃縮短。', mb => {
           mb.addTube([0.08, 0.62, -0.04], [0.16, 0.42, -0.12], [0.22, 0.24, -0.20], 0.032, 0.062, 12, 12, 'muscle');
         });
@@ -2392,6 +2407,9 @@
           mb.addTube([0.44, 0.22, 0.08], [0.34, 0.06, 0.20], [0.22, -0.10, 0.24], 0.035, 0.068, 12, 12, 'muscle');
         });
         // Superficial muscles
+        addPart('scm_m', '胸鎖乳突肌（SCM 側頸轉頭肌）', 'Sternocleidomastoid (SCM)', 'superficial', C_TIGHT, E_TIGHT, '從胸骨與鎖骨內側斜拉至耳後乳突，低頭前引時容易縮短緊繃。', mb => {
+          mb.addTube([0.06, 0.28, 0.22], [0.11, 0.50, 0.09], [0.10, 0.73, -0.04], 0.028, 0.048, 12, 12, 'muscle');
+        });
         addPart('upper_trap', '上斜方肌（點我剝開看深層！）', 'Upper Trapezius', 'superficial', C_TIGHT, E_TIGHT, '覆蓋後頸與肩頂，點一下剝除就能看見底下的提肩胛肌與臂神經叢！', mb => {
           mb.addTube([0.04, 0.68, -0.11], [0.26, 0.44, -0.14], [0.54, 0.28, -0.02], 0.045, 0.115, 14, 14, 'muscle');
         });
@@ -2501,8 +2519,10 @@
         });
         // Deep muscles
         addPart('interossei_m', '掌骨間肌與蚓狀肌（手指精細張合）', 'Interossei & Lumbricals', 'deep', C_WEAK, E_WEAK, '藏在掌骨縫隙的深層小肌肉，控制手指張開、併攏與打字精細協調。', mb => {
+          // 4 intermetacarpal spaces (1st thumb-index web + 2nd, 3rd, 4th between fingers)
+          mb.addTube([0.14, -0.14, 0.06], [0.20, -0.02, 0.12], [0.24, 0.08, 0.16], 0.024, 0.036, 10, 8, 'muscle');
           [0.06, -0.02, -0.10].forEach(x => {
-            mb.addTube([x, -0.18, 0.03], [x, 0.0, 0.05], [x, 0.16, 0.07], 0.022, 0.036, 10, 8, 'muscle');
+            mb.addTube([x, -0.18, 0.03], [x, 0.0, 0.05], [x, 0.16, 0.07], 0.020, 0.032, 10, 8, 'muscle');
           });
         });
         addPart('thumb_apl_epb', '拇指外展／伸肌腱（媽媽手位置）', 'APL & EPB Tendons (De Quervain)', 'deep', C_TIGHT, E_TIGHT, '位於大拇指側手腕邊緣，滑手機與抱小孩過度翹拇指易在腱鞘發炎。', mb => {
@@ -2562,8 +2582,13 @@
           mb.addTube([0.10, 0.06, -0.12], [0.0, -0.08, -0.14], [-0.10, -0.22, -0.14], 0.028, 0.052, 10, 10, 'muscle');
         });
         // Superficial muscles
-        addPart('quads_m', '股四頭肌（大腿前側伸膝引擎）', 'Quadriceps Femoris', 'superficial', C_MUSC, E_NONE, '大腿前側大肌群，點我剝開就能看到底下的膝蓋骨、半月板與十字韌帶！', mb => {
-          mb.addTube([0, 0.86, 0.24], [0, 0.48, 0.24], [0, 0.18, 0.18], 0.09, 0.155, 14, 14, 'muscle');
+        addPart('quads_m', '股四頭肌（股直肌＋內外側頭）', 'Quadriceps Femoris (4 Heads)', 'superficial', C_MUSC, E_NONE, '由股直肌、股外側肌、股內側肌與深層股中間肌組成；點一下隱藏即可看到底下的髕骨、半月板與十字韌帶！', mb => {
+          // Rectus Femoris (center)
+          mb.addTube([0.0, 0.86, 0.24], [0.0, 0.50, 0.25], [0.0, 0.18, 0.18], 0.052, 0.088, 12, 12, 'muscle');
+          // Vastus Lateralis (outer)
+          mb.addTube([0.11, 0.82, 0.14], [0.14, 0.48, 0.15], [0.07, 0.18, 0.16], 0.052, 0.095, 12, 12, 'muscle');
+          // Vastus Medialis (inner)
+          mb.addTube([-0.09, 0.78, 0.15], [-0.11, 0.46, 0.16], [-0.06, 0.18, 0.16], 0.044, 0.078, 12, 12, 'muscle');
         });
         addPart('hamstrings_m', '膕繩肌（大腿後側保護 ACL）', 'Hamstrings', 'superficial', C_TIGHT, E_TIGHT, '大腿後側肌群，向後拉住小腿骨，是前十字韌帶（ACL）最強的協同保鑣！', mb => {
           mb.addTube([-0.08, 0.84, -0.04], [-0.10, 0.38, -0.14], [-0.11, -0.14, -0.14], 0.055, 0.105, 14, 12, 'muscle');
@@ -3583,7 +3608,7 @@
                         ${speakBtnsHTML(selPart.en)}
                         ${state.hiddenParts.includes(selPart.key) ? '<span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-semibold">已剝除</span>' : ''}
                       </div>
-                      <p class="text-[var(--muted-foreground)]">${selPart.desc}</p>
+                      <p class="text-[var(--muted-foreground)]">${selPart.desc}</p>${getCrossRegionLinkHTML(selPart)}
                     </div>
                     <button id="toggleSelPartBtn" class="px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] shrink-0">
                       ${state.hiddenParts.includes(selPart.key) ? '👁️ 放回這塊' : '✂️ 移掉這塊'}
@@ -4063,6 +4088,9 @@
       // Exact explicit overrides for crystal-clear 1-to-1 accuracy
       const fullTxt = ((item.en || '') + ' ' + (item.zh || '')).toLowerCase();
       const exactMap = [
+        [/deep neck|深層頸屈|頸長肌/, 'deep_neck_m'],
+        [/suboccip|枕下肌/, 'suboccip_m'],
+        [/sternocleido|胸鎖乳突|scm/, 'scm_m'],
         [/transversus abdominis|腹橫肌/, 'core_tra'],
         [/rectus abdominis|腹直肌/, 'rectus_abs_m'],
         [/diaphragm|橫膈膜/, 'diaphragm_m'],
@@ -4134,6 +4162,25 @@
       });
     }
 
+    const PART_OWNER_HINTS = {
+      deep_neck_m: 'neck', suboccip_m: 'neck', scm_m: 'neck', levator: 'neck', upper_trap: 'neck',
+      lower_trap: 'thoracic', rhomboids_m: 'thoracic',
+      clavicle: 'shoulder', scapula: 'shoulder', humerus: 'shoulder', capsule_sh: 'shoulder',
+      rotator_cuff: 'shoulder', serratus: 'shoulder', pec_min: 'shoulder', pec_major_m: 'shoulder', deltoid: 'shoulder',
+      lumbar_b: 'lumbar_core', tlf_fascia: 'lumbar_core', diaphragm_m: 'lumbar_core', pelvic_floor_m: 'lumbar_core',
+      multifidus_m: 'lumbar_core', core_tra: 'lumbar_core', rectus_abs_m: 'lumbar_core', erector: 'lumbar_core',
+      pelvis_b: 'pelvis_hip', femur_b: 'pelvis_hip', sciatic_n: 'pelvis_hip', iliopsoas: 'pelvis_hip',
+      piriformis_m: 'pelvis_hip', glute_med: 'pelvis_hip', adductors_m: 'pelvis_hip', glute_max: 'pelvis_hip'
+    };
+    function getCrossRegionLinkHTML(part) {
+      if (!part) return '';
+      const ownerId = PART_OWNER_HINTS[part.key];
+      if (!ownerId || ownerId === state.regionId) return '';
+      const targetMod = MODULES.find(m => m.id === ownerId);
+      if (!targetMod) return '';
+      return `<button type="button" data-jump-region="${targetMod.id}" data-jump-part="${part.key}" class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--primary)]/15 border border-[var(--primary)]/50 text-sky-300 hover:bg-[var(--primary)] hover:text-white text-[11px] font-bold transition-colors">🔗 此構造主講在「${targetMod.num}. ${targetMod.name}」→ 點此切換該章節</button>`;
+    }
+
     function updatePartInfoLive(part) {
       const box = document.getElementById('partInfoBox');
       if (!box) return;
@@ -4151,7 +4198,7 @@
             ${speakBtnsHTML(part.en)}
             ${isHidden ? '<span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-semibold">✂️ 已剝除</span>' : ''}
           </div>
-          <p class="text-[var(--muted-foreground)]">${part.desc}</p>
+          <p class="text-[var(--muted-foreground)]">${part.desc}</p>${getCrossRegionLinkHTML(part)}
         </div>
         <button id="toggleSelPartBtn" class="px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] shrink-0">
           ${isHidden ? '👁️ 放回這塊' : '✂️ 移掉這塊'}
@@ -4344,6 +4391,20 @@
       document.querySelectorAll('[data-lab-res]').forEach(btn => btn.addEventListener('click', () => { state.labResult = btn.dataset.labRes; saveState(); render(); }));
       document.querySelectorAll('[data-case-id]').forEach(btn => btn.addEventListener('click', () => { state.caseAnswers[btn.dataset.caseId] = Number(btn.dataset.caseOpt); saveState(); render(); }));
     }
+
+    // Global delegated click listener for cross-region 3D structure jumps
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-jump-region]');
+      if (!btn) return;
+      state.pillar = 'regions';
+      state.regionId = btn.dataset.jumpRegion;
+      state.regionStep = 1;
+      state.selectedPartKey = btn.dataset.jumpPart || null;
+      state.hiddenParts = [];
+      state.peelLevel = 0;
+      saveState();
+      render();
+    });
 
     // Global delegated click listener for English pronunciation buttons
     document.addEventListener('click', e => {

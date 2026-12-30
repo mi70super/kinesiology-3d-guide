@@ -2060,7 +2060,7 @@
           </div>
         </div>`;
       } else if (s === 2) {
-        // SLIDE 3: MUSCLE GROUPS (DISTINCT DIRECTIONAL SVG + PROGRESSIVE ORIGIN/INSERTION BREAKDOWN FOR ALL 41 TABS!)
+        // SLIDE 3: MUSCLE GROUPS — LEFT: CONCRETE ANATOMICAL ORIGIN-PATH-INSERTION DIAGRAM (REPLACES OLD STICK FIGURE!) + RIGHT: CLEAN OVERVIEW & COLLAPSIBLE SUB-MUSCLE DETAIL
         const mg = L.muscles[state.muscleIdx] || L.muscles[0];
         const mCols = L.muscles.length === 5 ? 'sm:grid-cols-5' : 'sm:grid-cols-4';
         const subData = SUB_MUSCLES[mg.k] || null;
@@ -2070,13 +2070,29 @@
         const subGridCols = subData ? (subData.length >= 4 ? 'grid-cols-2 sm:grid-cols-4' : (subData.length === 3 ? 'grid-cols-3' : (subData.length === 2 ? 'grid-cols-2' : 'grid-cols-1'))) : 'grid-cols-2';
 
         html = `<div class="slide-enter space-y-4">
-          <div><div class="text-xs font-bold text-[var(--primary)]">Part 1｜認識結構（2/3）</div><h2 class="text-xl sm:text-2xl font-bold mt-0.5">${L.name}核心肌群分工（切換分頁看專屬方向圖）</h2></div>
+          <div><div class="text-xs font-bold text-[var(--primary)]">Part 1｜認識結構（2/3）</div><h2 class="text-xl sm:text-2xl font-bold mt-0.5">${L.name}核心肌群分工（點分頁看起止點＆走線圖）</h2></div>
           <div class="grid grid-cols-2 ${mCols} gap-1.5 text-xs">
             ${L.muscles.map((m, i) => `<button type="button" data-midx="${i}" class="py-2 px-2 rounded-xl border font-semibold transition-colors ${state.muscleIdx===i ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]'}">${m.tab}</button>`).join('')}
           </div>
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-            <div class="md:col-span-5">${svgMuscleDiagram(L.id, mg, state.muscleIdx)}</div>
-            <div class="md:col-span-7 p-4 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-3 text-xs">
+            <!-- Left: Concrete Anatomical Bone-Contour Origin -> Path -> Insertion Diagram -->
+            <div class="md:col-span-6 space-y-2">
+              ${subData && subData.length > 1 ? `
+                <div class="grid ${subGridCols} gap-1.5 text-[11px]">
+                  ${subData.map((sd, idx) => `<button type="button" data-subidx="${idx}" class="py-1.5 px-2 rounded-lg border font-bold transition-colors ${si===idx ? 'bg-sky-500/20 border-sky-400 text-sky-200 ring-1 ring-sky-400/60' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]'}">${sd.name}</button>`).join('')}
+                </div>
+              ` : ''}
+              ${curSub ? renderSubMuscleSVG(curSub, subData, si) : svgMuscleDiagram(L.id, mg, state.muscleIdx)}
+              ${curSub ? `
+                <div class="px-3 py-2 rounded-xl bg-[var(--background)] border border-sky-500/30 text-xs flex flex-wrap items-center justify-between gap-1">
+                  <span class="font-bold text-sky-300">目前圖示：${curSub.name} ${spk(curSub.en)}</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">${curSub.tag}</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Right: Beginner Overview + Collapsible Detailed Origin/Insertion Notes -->
+            <div class="md:col-span-6 p-4 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-3 text-xs">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
                 <div class="font-bold text-base">${mg.title} ${spk(mg.en)}</div>
                 <span class="px-2.5 py-1 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] font-bold">${mg.plane}</span>
@@ -2086,29 +2102,21 @@
                 <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1"><div class="font-bold text-[var(--success)]">起止點＆神經（CSCS）</div><p class="text-[var(--muted-foreground)]">${mg.origin}<br/>神經：${mg.nerve}</p></div>
               </div>
               <div class="p-3 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 leading-relaxed"><strong>一句話記住：</strong>${mg.tip}</div>
-              ${subData ? `
+              ${curSub ? `
                 <button type="button" id="toggleSubDetailBtn" class="w-full py-2.5 px-3 rounded-xl border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 font-bold text-xs transition-colors flex items-center justify-between gap-2 text-left">
-                  <span>🔬 ${state.subDetailOpen ? '收起細部拆解（起點 🔴 → 走線 → 止點 🟢）' : `展開細部拆解：看「${subNamesPreview}」起止點走線！`}</span>
+                  <span>🔬 ${state.subDetailOpen ? '收起細部起止點說明' : `展開「${subNamesPreview}」細部起止點＆實戰筆記`}</span>
                   <span class="shrink-0">${state.subDetailOpen ? '▲' : '▼'}</span>
                 </button>
                 ${state.subDetailOpen ? `
-                  <div class="p-3.5 rounded-xl bg-[var(--card)] border border-sky-500/35 space-y-3">
-                    ${subData.length > 1 ? `
-                      <div class="grid ${subGridCols} gap-1.5">
-                        ${subData.map((sd, idx) => `<button type="button" data-subidx="${idx}" class="py-1.5 px-2 rounded-lg border font-bold text-[11px] transition-colors ${si===idx ? 'bg-[var(--primary)] border-[var(--primary)] text-white' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]'}">${sd.name}</button>`).join('')}
-                      </div>
-                    ` : ''}
-                    ${renderSubMuscleSVG(curSub, subData, si)}
-                    <div class="space-y-1.5 text-xs">
-                      <div class="flex flex-wrap items-center justify-between gap-1">
-                        <span class="font-bold text-sm text-[var(--foreground)]">${curSub.name} ${spk(curSub.en)}</span>
-                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">${curSub.tag}</span>
-                      </div>
-                      <div><span class="text-rose-300 font-bold">🔴 起點（Origin）：</span>${curSub.origin}</div>
-                      <div><span class="text-emerald-300 font-bold">🟢 止點（Insertion）：</span>${curSub.insertion}</div>
-                      <div><span class="text-sky-300 font-bold">⚡ 拉近產生動作：</span>${curSub.action}</div>
-                      <div class="text-[var(--muted-foreground)] leading-relaxed pt-1 border-t border-[var(--border)]">${curSub.detail}</div>
+                  <div class="p-3.5 rounded-xl bg-[var(--card)] border border-sky-500/35 space-y-2 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                      <span class="font-bold text-sm text-[var(--foreground)]">${curSub.name} ${spk(curSub.en)}</span>
+                      <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">${curSub.tag}</span>
                     </div>
+                    <div><span class="text-rose-300 font-bold">🔴 起點（Origin）：</span>${curSub.origin}</div>
+                    <div><span class="text-emerald-300 font-bold">🟢 止點（Insertion）：</span>${curSub.insertion}</div>
+                    <div><span class="text-sky-300 font-bold">⚡ 拉近產生動作：</span>${curSub.action}</div>
+                    <div class="text-[var(--muted-foreground)] leading-relaxed pt-1 border-t border-[var(--border)]">${curSub.detail}</div>
                   </div>
                 ` : ''}
               ` : ''}
