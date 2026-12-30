@@ -349,6 +349,8 @@
         // 7. Right Arm & Elbow Front View (Anatomical Position: Lateral/Thumb=Left, Medial/Pinky=Right)
         elbow_front: `
           <text x="170" y="15" text-anchor="middle" ${L}>右手臂正面（掌心朝前）｜← 外側(拇指/橈骨)　內側(小指/尺骨) →</text>
+          <!-- Subtle Arm Silhouette -->
+          <path d="M148,30 L182,30 L186,98 L184,162 L140,162 L142,98 Z" fill="#1e293b" opacity="0.28"/>
           <!-- Scapula glenoid top -->
           <path d="M168,24 L208,28 L196,52 L166,46 Z" ${B2}/>
           <!-- Humerus with Lateral & Medial Epicondyles -->
@@ -357,17 +359,26 @@
           <text x="138" y="102" text-anchor="end" ${L}>外上髁(網球肘)</text>
           <text x="188" y="102" ${L}>內上髁(高球肘)</text>
           <!-- Radius (Lateral / Left) & Ulna (Medial / Right) -->
-          <path d="M150,106 L159,106 L154,166 L142,166 Z" ${B}/>
-          <path d="M168,106 L178,106 L174,166 L166,166 Z" ${B}/>
-          <text x="138" y="142" text-anchor="end" ${L}>橈骨(外)</text>
-          <text x="184" y="142" ${L}>尺骨(內)</text>
-          <!-- Hand / Palm -->
-          <rect x="140" y="168" width="38" height="20" rx="6" ${B2}/>
-          <text x="159" y="182" text-anchor="middle" ${L}>掌骨</text>
+          <path d="M150,106 L159,106 L154,158 L142,158 Z" ${B}/>
+          <path d="M168,106 L178,106 L174,158 L166,158 Z" ${B}/>
+          <text x="136" y="138" text-anchor="end" ${L}>橈骨(外)</text>
+          <text x="184" y="138" ${L}>尺骨(內)</text>
+          <!-- Clear 5-Finger Open Right Hand (Palm Forward: Thumb on Left, Pinky on Right) -->
+          <path d="M142,159 L175,159 L178,176 C178,180 175,182 172,182 L144,182 C140,182 138,178 139,173 L127,168 C124,166 125,162 129,163 L140,166 Z" ${B2}/>
+          <g stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round">
+            <line x1="145" y1="181" x2="143" y2="194"/>
+            <line x1="154" y1="182" x2="154" y2="196"/>
+            <line x1="163" y1="182" x2="164" y2="195"/>
+            <line x1="172" y1="181" x2="174" y2="191"/>
+          </g>
+          <text x="122" y="170" text-anchor="end" fill="#38bdf8" font-size="8" font-weight="700">拇指(外)</text>
+          <text x="184" y="182" fill="#94a3b8" font-size="8" font-weight="700">小指(內)</text>
         `,
         // 8. Right Arm & Elbow Back View (Triceps -> Olecranon + Wrist Extensors)
         elbow_back: `
-          <text x="170" y="15" text-anchor="middle" ${L}>右手臂背面｜肩胛＆肱骨後側 → 手肘尖端(鷹嘴) → 手背</text>
+          <text x="170" y="15" text-anchor="middle" ${L}>右手臂背面｜← 內側(小指/尺骨)　外側(拇指/橈骨) →</text>
+          <!-- Subtle Arm Silhouette -->
+          <path d="M148,30 L182,30 L186,100 L188,162 L146,162 L146,100 Z" fill="#1e293b" opacity="0.28"/>
           <!-- Scapula edge -->
           <path d="M114,24 L156,28 L146,56 L112,50 Z" ${B2}/>
           <!-- Humerus Posterior -->
@@ -375,16 +386,24 @@
           <path d="M156,42 L172,42 L175,96 L183,104 L145,104 L153,96 Z" ${B}/>
           <text x="188" y="104" ${L}>外上髁</text>
           <!-- Ulna (Olecranon bump at back of elbow!) + Radius -->
-          <path d="M152,100 L166,100 L163,166 L154,166 Z" ${B}/>
+          <path d="M152,100 L166,100 L163,158 L154,158 Z" ${B}/>
           <circle cx="159" cy="103" r="6" fill="#334155" stroke="#fbbf24" stroke-width="1.4"/>
           <text x="144" y="106" text-anchor="end" fill="#fbbf24" font-size="8.2" font-weight="700">尺骨鷹嘴</text>
-          <path d="M170,106 L179,106 L182,166 L172,166 Z" ${B}/>
-          <rect x="150" y="168" width="36" height="20" rx="6" ${B2}/>
-          <text x="168" y="182" text-anchor="middle" ${L}>手背掌骨</text>
+          <path d="M170,106 L179,106 L182,158 L172,158 Z" ${B}/>
+          <!-- Clear 5-Finger Back of Right Hand (Thumb on Right, Pinky on Left) -->
+          <path d="M152,159 L185,159 L187,166 L198,163 C202,162 203,166 200,168 L188,173 C189,178 187,182 183,182 L155,182 C152,182 149,180 149,176 Z" ${B2}/>
+          <g stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round">
+            <line x1="155" y1="181" x2="153" y2="191"/>
+            <line x1="164" y1="182" x2="163" y2="195"/>
+            <line x1="173" y1="182" x2="173" y2="196"/>
+            <line x1="182" y1="181" x2="184" y2="194"/>
+          </g>
+          <text x="144" y="182" text-anchor="end" fill="#94a3b8" font-size="8" font-weight="700">小指(內)</text>
+          <text x="206" y="170" fill="#38bdf8" font-size="8" font-weight="700">拇指(外)</text>
         `,
-        // 9. Right Hand Palmar View (Thumb on Left, Pinky on Right)
+        // 9. Right Hand Palmar View (Anatomical Position: Palm Forward, Thumb on Left, Pinky on Right)
         hand_palm: `
-          <text x="170" y="15" text-anchor="middle" ${L}>左手掌面（掌心看自己）｜← 大拇指(外)　小指(內) →</text>
+          <text x="170" y="15" text-anchor="middle" ${L}>右手掌面（掌心朝前・標準解剖位）｜← 大拇指(外)　小指(內) →</text>
           <!-- Distal Radius & Ulna -->
           <rect x="136" y="152" width="24" height="36" rx="5" ${B2}/>
           <rect x="168" y="154" width="20" height="34" rx="5" ${B2}/>
