@@ -2134,6 +2134,7 @@
       exCat: 'all',
       introWorkerGood: false,
       introPainIdx: 0,
+      introFoundTab: 0,
       fcRegion: 'all',
       fcCat: 'all',
       fcDir: 'en2zh',
@@ -4476,6 +4477,7 @@
         saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
       }));
 
+      document.querySelectorAll('[data-intro-ftab]').forEach(btn => btn.addEventListener('click', () => { state.introFoundTab = Number(btn.dataset.introFtab); saveState(); render(); }));
       document.querySelectorAll('[data-pick-region]').forEach(btn => btn.addEventListener('click', () => {
         state.regionId = btn.dataset.pickRegion; state.regionStep = 1; state.hiddenParts = []; state.peelLevel = 0; state.selectedPartKey = null; state.labResult = null; state.labIdx = 0; state.exCat = 'all';
         resetRegionView();
@@ -4598,6 +4600,39 @@
     });
 
     // Global delegated click listener for English pronunciation buttons
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-speak]');
+      if (!btn) return;
+      e.stopPropagation();
+      speakEn(btn.dataset.speak, btn.dataset.speakSlow === '1', btn);
+    });
+
+    document.querySelectorAll('.pillar-btn').forEach(btn => btn.addEventListener('click', () => { state.pillar = btn.dataset.pillar; saveState(); render(); }));
+    if(document.getElementById('resetBtn')) document.getElementById('resetBtn').addEventListener('click', () => { state = JSON.parse(JSON.stringify(defaultState)); saveState(); render(); });
+
+    function applyHashRegion() {
+      const raw = (window.location.hash || '').replace('#', '').trim();
+      const [h, partKey] = raw.split('~');
+      if (h && MODULES.some(m => m.id === h)) {
+        state.pillar = 'regions';
+        state.regionId = h;
+        state.regionStep = 1;
+        state.hiddenParts = [];
+        state.peelLevel = 0;
+        state.selectedPartKey = partKey || null;
+        state.activePinIdx = 0;
+        state.labResult = null;
+        state.labIdx = 0;
+        state.exCat = 'all';
+      }
+    }
+    applyHashRegion();
+    window.addEventListener('hashchange', () => { applyHashRegion(); render(); });
+    render();
+  </script>
+</body>
+</html>
+ns
     document.addEventListener('click', e => {
       const btn = e.target.closest('[data-speak]');
       if (!btn) return;
