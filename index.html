@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D 實用肌動學完整學習系統｜3D 分層拆解圖解 × 3D 動作示範 × 體感回測</title>
+  <title>3D 實用肌動學學習筆記｜3D 分層拆解圖解 × 3D 動作示範 × 動作實驗室</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b1120%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2218%22>🧊</text></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -77,8 +77,8 @@
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-lg font-bold shrink-0">🧬</div>
           <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] leading-snug">3D 實用肌動學完整學習系統</h1>
-            <p class="text-xs text-[var(--muted-foreground)] leading-snug">3D 分層拆解圖解（骨骼・肌肉・結締組織・神經）× 動作示範 × 跨關節實驗室</p>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] leading-snug">3D 實用肌動學學習筆記</h1>
+            <p class="text-xs text-[var(--muted-foreground)] leading-snug">3D 分層拆解圖解（骨骼・肌肉・結締組織・神經）× 動作示範 × 動作實驗室</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -1886,7 +1886,7 @@
         "id": "foot_toes",
         "num": 10,
         "zone": "lower",
-        "name": "足底與腳趾（拇趾外翻・小趾內翻）",
+        "name": "足底與腳趾",
         "en": "Foot, Arches & Toes (Hallux Valgus)",
         "tagline": "拇趾外翻・小趾內翻・扁平足・足底筋膜炎",
         "dissectionKey": "foot",
@@ -2117,7 +2117,7 @@
     const STORAGE_KEY = 'agy_kinesiology_dissect3d_v9';
     const defaultState = {
       pillar: 'intro',
-      regionId: 'foot_toes',
+      regionId: 'neck',
       regionStep: 1,
       anatSubTab: 'muscles',
       visualMode: 'webgl3d',
@@ -3599,8 +3599,8 @@
                 <div class="font-bold text-[var(--primary)]">2. 神經怎麼指揮肌肉？（CSCS Ch 1 必考地基）</div>
                 <ul class="space-y-1.5 list-disc pl-4 text-[var(--foreground)]">
                   <li><strong>運動單位（Motor Unit）</strong>${speakBtnsHTML('Motor Unit', { compact: true })}：一條運動神經＋它支配的所有肌纖維，依「大小原則」從輕到重徵召。</li>
-                  <li><strong>肌梭（Muscle Spindle）</strong>${speakBtnsHTML('Muscle Spindle', { compact: true })}：偵測拉長速度；拉太快會反射性縮緊保護，所以伸展要慢！</li>
-                  <li><strong>高爾基腱器（Golgi Tendon Organ, GTO）</strong>${speakBtnsHTML('Golgi Tendon Organ', { compact: true })}：位於肌腱，偵測張力；溫和停留 30 秒會通知肌肉放鬆。</li>
+                  <li><strong>肌梭（Muscle Spindle）</strong>${speakBtnsHTML('Muscle Spindle', { compact: true })}：偵測拉長速度；急促拉扯較容易誘發牽張反射收縮，因此伸展通常建議放慢節奏。</li>
+                  <li><strong>高爾基腱器（Golgi Tendon Organ, GTO）</strong>${speakBtnsHTML('Golgi Tendon Organ', { compact: true })}：位於肌腱，負責偵測張力變化；溫和停留伸展有助降低神經張力與緊繃感（實際反應因人而異）。</li>
                 </ul>
               </div>
 
@@ -3684,6 +3684,8 @@
                   <div class="font-semibold text-[var(--foreground)] leading-snug">${({foot:'🦶 右足底與五趾特寫｜外側＝小趾・第五蹠骨 ｜ 內側＝大拇趾・第一蹠骨', ankle:'🦶 右小腿與腳踝特寫｜外側＝小趾・腓骨 ｜ 內側＝大拇趾・脛骨', knee:'🦵 右膝關節微彎 30°｜前＝髕骨・VMO ｜ 內＝半月板・十字韌帶', hand:'✋ 右手掌微彎功能位｜大拇指側＝大魚際・舟狀骨 ｜ 小指側＝尺神經', arm:'💪 右手肘微彎 60°｜前＝二頭肌 ｜ 外＝網球肘 ｜ 內＝尺神經麻筋', upper:'💪 右側肩頸上背特寫｜外側＝肩關節 ｜ 內側＝脊椎', core:'🦴 腰椎與骨盆雙側特寫｜前＝腹壁 ｜ 後＝豎脊肌・坐骨神經'})[mod.dissectionKey] || ''}</div>
                   <div class="flex flex-wrap gap-x-2.5 gap-y-1 text-[11px]">
                     <span class="text-purple-300 font-bold">🟣 亮紫＝選中（🔴起點／🟢止點）</span>
+                    <span class="text-rose-300">🔴 紅＝表層/易緊肌</span>
+                    <span class="text-sky-300">🔵 藍＝深層/穩定肌</span>
                     <span class="text-yellow-300">⚡ 黃線＝神經</span>
                     <span class="text-slate-200">⚪ 白帶＝韌帶/筋膜</span>
                     <span class="text-slate-400">📐 教學示意模型</span>
@@ -3773,7 +3775,7 @@
                     };
                     return `
                       <div class="flex items-center justify-between gap-2">
-                        <span class="font-bold text-[var(--foreground)]">🎯 本單元 3D 核心構造（${coreParts.length} 個｜點名稱發光定位）</span>
+                        <span class="font-bold text-[var(--foreground)]">🎯 本單元 3D 核心構造（${coreParts.length} 個｜多項字典卡可能對應同一 3D 構造）</span>
                         ${state.selectedPartKey ? `<button id="clearSelPartBtn" class="text-[11px] text-[var(--primary)] underline shrink-0">取消標亮</button>` : ''}
                       </div>
                       <div id="partChipsWrap" class="flex flex-wrap gap-1.5">
@@ -3863,8 +3865,8 @@
             </div>
             <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[#0e1625]">
               ${mod.cmpSvg ? renderBiomechSVG(mod.cmpSvg) : `<img src="${IMG_ASSETS[mod.cmpImg]}" alt="${mod.cmpTitle}" class="w-full h-auto block" />`}
-              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[var(--error)]/90 text-white text-xs font-bold">❌ 代償受苦（紅光）</div>
-              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-[var(--success)]/90 text-white text-xs font-bold">✅ 正確對位（藍光）</div>
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[var(--error)]/90 text-white text-xs font-bold">⚠️ 較易增加負荷（紅光）</div>
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-[var(--success)]/90 text-white text-xs font-bold">✓ 較省力對位（藍光）</div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div class="p-3.5 rounded-xl bg-[var(--error)]/10 border border-[var(--error)]/30 space-y-1">
@@ -4171,7 +4173,10 @@
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
             <div>
               <h2 class="text-base font-bold">🧪 看圖判讀：真實生活情境檢核</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">點擊選項立即看解析，也能一鍵跳回對應部位複習骨骼、肌肉、筋膜與神經！</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-0.5">
+                <p class="text-xs text-[var(--muted-foreground)]">點擊選項立即看解析，也能一鍵跳回對應部位複習骨骼、肌肉、筋膜與神經！</p>
+                ${Object.keys(state.caseAnswers || {}).length ? '<button type="button" id="resetCasesBtn" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold shrink-0">↺ 重新作答</button>' : ''}
+              </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               ${CASE_STUDIES.map(c => {
@@ -4573,6 +4578,8 @@
       document.querySelectorAll('[data-pick-lab]').forEach(btn => btn.addEventListener('click', () => { state.labIdx = Number(btn.dataset.pickLab); state.labResult = null; saveState(); render(); }));
       document.querySelectorAll('[data-lab-res]').forEach(btn => btn.addEventListener('click', () => { state.labResult = btn.dataset.labRes; saveState(); render(); }));
       document.querySelectorAll('[data-case-id]').forEach(btn => btn.addEventListener('click', () => { state.caseAnswers[btn.dataset.caseId] = Number(btn.dataset.caseOpt); saveState(); render(); }));
+      const rcb = document.getElementById('resetCasesBtn');
+      if (rcb) rcb.addEventListener('click', () => { state.caseAnswers = {}; saveState(); render(); });
     }
 
     // Global delegated click listener for cross-region 3D structure jumps
