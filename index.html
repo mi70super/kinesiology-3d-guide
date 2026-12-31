@@ -3577,59 +3577,60 @@
             `).join('')}
           </section>
 
-          <!-- BOTTOM: Foundational Concepts & CSCS Quick Reference -->
-          <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-            <div>
-              <h2 class="text-sm sm:text-base font-bold">🌱 補充地基：3 分鐘看懂肌骨神經運作邏輯（含 CSCS 基礎）</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">有空時往下滑看這 4 個觀念，學各部位時會更有感！點擊 🔊 可聽英文標準發音。</p>
-            </div>
+          <!-- BOTTOM: Clean Collapsible Foundational Concepts (3 Logical Groups) -->
+          <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl group">
+            <summary class="p-4 sm:px-5 cursor-pointer list-none flex items-center justify-between gap-2 select-none">
+              <div>
+                <div class="text-sm sm:text-base font-bold">🌱 補充地基：解剖平面・肌骨神經・安全恢復</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">點擊展開 3 大基礎觀念（含 CSCS 核心術語與發音），不佔首頁版面</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--primary)] shrink-0 group-open:hidden">展開 ▼</span>
+              <span class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--muted-foreground)] shrink-0 hidden group-open:inline">收起 ▲</span>
+            </summary>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
-              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-[var(--primary)]">1. 地基（穩定肌）vs 工人（活動肌）</span>
-                  <button id="toggleWorkerBtn" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)]">${state.introWorkerGood ? '✅ 地基穩' : '❌ 地基晃'}</button>
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 pt-1 border-t border-[var(--border)] space-y-3 text-xs">
+              <!-- Group 1: Planes & Joint Actions -->
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--primary)]/30 space-y-2">
+                <div class="font-bold text-[var(--primary)]">一、三大解剖平面與高頻動作英文（點 🔊 聽發音）</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] leading-relaxed"><strong>矢狀面 Sagittal</strong>${speakBtnsHTML('Sagittal Plane', { compact: true })}（前後）：屈曲 <code>Flexion</code>${speakBtnsHTML('Flexion', { compact: true })} / 伸展 <code>Extension</code>${speakBtnsHTML('Extension', { compact: true })} / 踝背屈 <code>Dorsiflexion</code>${speakBtnsHTML('Dorsiflexion', { compact: true })}</div>
+                  <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] leading-relaxed"><strong>額狀面 Frontal</strong>${speakBtnsHTML('Frontal Plane', { compact: true })}（左右）：外展 <code>Abduction</code>${speakBtnsHTML('Abduction', { compact: true })} / 內收 <code>Adduction</code>${speakBtnsHTML('Adduction', { compact: true })} / 外翻 <code>Eversion</code>${speakBtnsHTML('Eversion', { compact: true })}</div>
+                  <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] leading-relaxed"><strong>水平面 Transverse</strong>${speakBtnsHTML('Transverse Plane', { compact: true })}（旋轉）：內旋 <code>Internal Rotation</code>${speakBtnsHTML('Internal Rotation', { compact: true })} / 外旋 <code>External Rotation</code>${speakBtnsHTML('External Rotation', { compact: true })} / 旋前旋後 <code>Pronation / Supination</code>${speakBtnsHTML('Pronation, Supination', { compact: true })}</div>
                 </div>
-                <p class="leading-relaxed">${state.introWorkerGood
-                  ? '🔵 深層地基穩穩鎖住關節，表層大肌肉只要輕鬆負責動作，不會 24 小時僵硬。'
-                  : '🔴 肌力／耐力不足、神經募集時序延遲或疼痛抑制（AMI）常讓深層穩定貢獻下降，表層肌被迫承擔更多負荷 → 不能只靠拉筋放鬆，還要配合漸進訓練！'}</p>
               </div>
 
-              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-                <div class="font-bold text-[var(--primary)]">2. 神經怎麼指揮肌肉？（CSCS Ch 1 必考地基）</div>
-                <ul class="space-y-1.5 list-disc pl-4 text-[var(--foreground)]">
-                  <li><strong>運動單位（Motor Unit）</strong>${speakBtnsHTML('Motor Unit', { compact: true })}：一條運動神經＋它支配的所有肌纖維，依「大小原則」從輕到重徵召。</li>
-                  <li><strong>肌梭（Muscle Spindle）</strong>${speakBtnsHTML('Muscle Spindle', { compact: true })}：偵測拉長速度；急促拉扯較容易誘發牽張反射收縮，因此伸展通常建議放慢節奏。</li>
-                  <li><strong>高爾基腱器（Golgi Tendon Organ, GTO）</strong>${speakBtnsHTML('Golgi Tendon Organ', { compact: true })}：位於肌腱，負責偵測張力變化；溫和停留伸展有助降低神經張力與緊繃感（實際反應因人而異）。</li>
-                </ul>
-              </div>
-
-              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-                <div class="font-bold text-[var(--primary)]">3. 聽懂身體的 3 種痠痛語言</div>
-                <div class="grid grid-cols-3 gap-1.5">
-                  ${pains.map((x, i) => `<button data-intro-pain="${i}" class="p-2 rounded-lg border text-center ${(state.introPainIdx||0)===i ? 'bg-[var(--primary)]/15 border-[var(--primary)] font-bold' : 'bg-[var(--card)] border-[var(--border)]'}">${x.icon} ${x.t}</button>`).join('')}
+              <!-- Group 2: Neuromuscular Foundations -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-[var(--primary)]">二、肌骨神經基礎：穩定肌 vs 活動肌</span>
+                    <button id="toggleWorkerBtn" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] shrink-0">${state.introWorkerGood ? '✅ 地基穩' : '⚠️ 地基晃'}</button>
+                  </div>
+                  <p class="leading-relaxed">${state.introWorkerGood
+                    ? '🔵 深層穩定肌穩住關節時，表層大肌肉能更有效率地負責動作，不易長期緊繃。'
+                    : '🔴 肌力／耐力不足、募集時序延遲或疼痛抑制（AMI）可能讓深層穩定貢獻下降，表層肌被迫承擔更多負荷 → 放鬆之外需配合漸進訓練。'}</p>
+                  <ul class="space-y-1 list-disc pl-4 text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+                    <li><strong class="text-[var(--foreground)]">運動單位</strong>${speakBtnsHTML('Motor Unit', { compact: true })}：依「大小原則」由輕到重徵召肌纖維。</li>
+                    <li><strong class="text-[var(--foreground)]">肌梭</strong>${speakBtnsHTML('Muscle Spindle', { compact: true })}：偵測拉長速度；急促拉扯較易誘發牽張反射，伸展建議放慢。</li>
+                    <li><strong class="text-[var(--foreground)]">高爾基腱器 GTO</strong>${speakBtnsHTML('Golgi Tendon Organ', { compact: true })}：偵測張力變化；溫和停留有助降低緊繃感（因人而異）。</li>
+                  </ul>
                 </div>
-                <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">👉 ${p.ans}</div>
-              </div>
 
-              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
-                <div class="font-bold text-[var(--primary)]">4. 🏃 運動愛好者自我放鬆與恢復策略</div>
-                <p><strong>練前（動態準備）</strong>：滾筒／網球每點輕滾 30 秒＋關節活動，喚醒張力不求硬壓。</p>
-                <p><strong>練後（副交感恢復）</strong>：痠點<strong>定點停 30–45s 配深長吐氣</strong>（力道 4–6/10 能說話），鬆完 2 分鐘內接 1 個輕度穩定動作，效果最持久！</p>
-                <p class="text-[var(--muted-foreground)]">⚠️ 小提醒：避開直接硬壓骨突、頸前側、腋窩、膝窩，以及出現電擊麻感或單側小腿突腫熱痛的部位。</p>
+                <!-- Group 3: Soreness & Safe Recovery -->
+                <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+                  <div class="font-bold text-[var(--primary)]">三、痠痛辨識與安全放鬆原則</div>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    ${pains.map((x, i) => `<button data-intro-pain="${i}" class="p-1.5 rounded-lg border text-center ${(state.introPainIdx||0)===i ? 'bg-[var(--primary)]/15 border-[var(--primary)] font-bold' : 'bg-[var(--card)] border-[var(--border)]'}">${x.icon} ${x.t}</button>`).join('')}
+                  </div>
+                  <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">👉 ${p.ans}</div>
+                  <div class="space-y-1 text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+                    <p><strong class="text-[var(--foreground)]">練前動態</strong>：輕滾 30s＋關節活動；<strong class="text-[var(--foreground)]">練後恢復</strong>：痠點溫和停留 30–45s 配深吐氣，鬆完可接輕度穩定動作。</p>
+                    <p>⚠️ 避開硬壓骨突、頸前側、腋窩、膝窩，以及麻電或單側小腿腫熱痛部位。</p>
+                  </div>
+                </div>
               </div>
             </div>
-
-            <!-- CSCS Ch 2 Planes & Joint Actions Quick Card -->
-            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--primary)]/30 text-xs space-y-2">
-              <div class="font-bold text-[var(--primary)]">📐 CSCS 必備前導：三大解剖平面與高頻動作英文（點 🔊 聽發音）</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] leading-relaxed"><strong>矢狀面 Sagittal</strong>${speakBtnsHTML('Sagittal Plane', { compact: true })}（前後動作）：屈曲 <code>Flexion</code>${speakBtnsHTML('Flexion', { compact: true })} / 伸展 <code>Extension</code>${speakBtnsHTML('Extension', { compact: true })} / 踝背屈 <code>Dorsiflexion</code>${speakBtnsHTML('Dorsiflexion', { compact: true })}</div>
-                <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] leading-relaxed"><strong>額狀面 Frontal</strong>${speakBtnsHTML('Frontal Plane', { compact: true })}（左右動作）：外展 <code>Abduction</code>${speakBtnsHTML('Abduction', { compact: true })} / 內收 <code>Adduction</code>${speakBtnsHTML('Adduction', { compact: true })} / 外翻 <code>Eversion</code>${speakBtnsHTML('Eversion', { compact: true })}</div>
-                <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] leading-relaxed"><strong>水平面 Transverse</strong>${speakBtnsHTML('Transverse Plane', { compact: true })}（旋轉動作）：內旋 <code>Internal Rotation</code>${speakBtnsHTML('Internal Rotation', { compact: true })} / 外旋 <code>External Rotation</code>${speakBtnsHTML('External Rotation', { compact: true })} / 旋前旋後 <code>Pronation / Supination</code>${speakBtnsHTML('Pronation, Supination', { compact: true })}</div>
-              </div>
-            </div>
-          </section>
+          </details>
         </div>
       `;
     }
