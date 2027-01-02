@@ -70,9 +70,12 @@
       carsJoint: 'scapula',
       carsStep: 0,
       carsPlay: true,
-      // Breath states
+      // Breath & DNS states
       pistonMode: 'good',
       dnsTab: 0,
+      dnsAge: 0,
+      dnsAgePlay: true,
+      dnsPhase: true,
       pacerOn: true,
       pacerSec: 0,
       // Knee states
@@ -85,15 +88,23 @@
       neuroPhase: true,
       releaseStep: 0,
       // Month states
-      monthMenu: 'A'
+      monthMenu: 'A',
+      monthItem: 0,
+      monthPhase: true
     };
 
-    // Global 1-second gentle animation tick (drives breathing pacer, CARs phases & motion loops!)
+    // Global 1-second gentle animation tick (drives breathing pacer, DNS milestones, CARs phases, neuro & month routine loops!)
     let tick = 0;
     setInterval(() => {
       tick++;
       if (st.topic === 'breath') {
         if (st.pacerOn) st.pacerSec = (st.pacerSec + 1) % 12;
+        if (tick % 2 === 0) st.dnsPhase = !st.dnsPhase;
+        if (st.dnsAgePlay && tick % 6 === 0) {
+          st.dnsAge = (st.dnsAge + 1) % DNS_MILESTONES.length;
+          renderAll();
+          return;
+        }
         updateBreathAnimations();
       } else if (st.topic === 'cars') {
         if (st.carsPlay && tick % 2 === 0) {
@@ -106,6 +117,13 @@
           st.releaseStep = (st.releaseStep + 1) % 3;
           updateNeuroAnimations();
         }
+      } else if (st.topic === 'month') {
+        st.pacerSec = (st.pacerSec + 1) % 12;
+        if (tick % 2 === 0) {
+          st.monthPhase = !st.monthPhase;
+          st.carsStep = (st.carsStep + 1) % 4;
+        }
+        updateMonthAnimation();
       }
     }, 1000);
 
@@ -826,11 +844,442 @@
       });
     }
 
+    const DNS_MILESTONES = [
+      {
+        age: '3 個月',
+        title: '3 個月仰臥／俯臥（矢狀面核心地基）',
+        en: '3-Month Supine & Prone Support',
+        why: '出生後第 1 次建立「橫膈膜＋腹壁離心撐壓」360° 氣缸，讓胸廓與骨盆對齊平行，四肢開始能離地舉起卻不折腰。',
+        support: '仰臥：枕骨、下胸椎、薦骨三點承重（髖微外展微外旋）；俯臥：雙手肘（內上髁）＋恥骨聯合三點支撐。',
+        carryover: '深蹲・硬舉・推舉的「360° 核心中立支撐」地基；改善胸式聳肩呼吸。',
+        avoid: '仰臥刻意把下背壓扁（骨盆後傾）、腳趾抓緊或抬腿時下肋往上掀。',
+        yt: 'https://www.youtube.com/results?search_query=DNS+3+month+supine+prone+exercise+Prague+School'
+      },
+      {
+        age: '4.5 個月',
+        title: '4.5 個月對側分化（跨中線抗旋轉）',
+        en: '4.5-Month Contralateral Support & Reach',
+        why: '從對稱雙側穩定升級成「一側撐地、另一側跨中線伸手抓物」，大腦開始解鎖左右對側交叉鏈與抗旋轉控制。',
+        support: '俯臥：單側手肘＋對側膝內側（股骨內髁）支撐，空出另一手往前伸；仰臥：單手跨過中線抓對側腿／玩具。',
+        carryover: '跑步擺臂與骨盆抗旋轉、自由式游泳換氣穩定、死蟲式與單邊負重。',
+        avoid: '伸手時身體整塊往支撐側垮掉、聳肩借力或屏住呼吸。',
+        yt: 'https://www.youtube.com/results?search_query=DNS+4.5+month+prone+supine+exercise'
+      },
+      {
+        age: '6 個月',
+        title: '6 個月俯臥高撐＆翻身（胸椎開展＋肩胛居中）',
+        en: '6-Month Prone High Support & Rolling',
+        why: '能以雙手掌根穩穩推起上半身並順暢翻身，代表前鋸肌與下斜方肌已能把肩胛貼穩肋骨，胸椎得以真正伸展。',
+        support: '雙手掌根（大小魚際平均踩實）＋大腿近端／骨盆前側承重，手肘微鬆不超伸鎖死。',
+        carryover: '伏地挺身・肩胛推撐・過頭舉不聳肩・防翼狀肩胛。',
+        avoid: '胸口塌進兩肩之間（聳肩壓頸）、手肘往後鎖死、用折腰假裝抬胸。',
+        yt: 'https://www.youtube.com/results?search_query=DNS+6+month+prone+high+support+exercise'
+      },
+      {
+        age: '7–8 個月',
+        title: '7 個月低斜坐 → 8 個月高斜坐（側線＆臀中肌神器）',
+        en: '7M Low Oblique Sit → 8M High Oblique Sit',
+        why: '從趴姿過渡到坐姿的關鍵橋樑！透過「下側髖閉鏈承重＋手肘／手掌支撐」，強力誘發臀中肌與側腹協同穩定。',
+        support: '7M 低斜坐：下側前臂手肘＋同側臀外側／大腿外側；8M 高斜坐：升級為下側手掌直臂撐起，脊椎斜向延伸一直線。',
+        carryover: '單腳站穩不掉骨盆、跑步單腳支撐期防膝內扣、改善下側肩關節不穩。',
+        avoid: '下側肩膀垮掉貼耳朵、側腰往下垂塌成香蕉狀、或上側腿亂甩代償。',
+        yt: 'https://www.youtube.com/results?search_query=DNS+7+month+oblique+sit+exercise+Prague'
+      },
+      {
+        age: '9–10 個月',
+        title: '9–10 個月四足爬行＆熊爬（Bear Position）',
+        en: '9-10 Month Quadruped & Bear Position',
+        why: '手掌與前足四點同時承重、膝蓋離地進入「熊爬」，把 360° 腹內壓、前鋸肌推撐與髖屈曲承重串成全身整合鏈！',
+        support: '雙手掌張開均勻壓地＋雙腳前足踩穩，頭頂到尾椎中軸拉長，膝蓋微離地（或臀部抬高呈倒 V 熊姿）。',
+        carryover: '推雪橇、爆發起動、硬舉起始背張力、伏地挺身與四足核心整合。',
+        avoid: '塌腰拱背、脖子抬太高夾後頸、手腕過度往外側翻或腳跟無控制亂晃。',
+        yt: 'https://www.youtube.com/results?search_query=DNS+bear+position+10+month+exercise'
+      },
+      {
+        age: '12 個月+',
+        title: '12–14 個月嬰兒深蹲站起（足底三點＋垂直承重）',
+        en: '12-14 Month Deep Squat to Stand',
+        why: '所有月齡的終極總驗收！從熊爬移重心到「足底三點」全腳掌深蹲並垂直站起，展現完美踝背屈、髖膝踝居中與不掛關節站姿。',
+        support: '雙腳足底三點（大拇趾球＋小趾球＋腳跟）平均踩實，胸廓與骨盆保持平行對齊，站起時膝留 2°–5° 微鬆不往後鎖死。',
+        carryover: '無痛全深蹲、舉重抓舉／挺舉接槓底姿、有效改善久站膝超伸掛關節習慣！',
+        avoid: '腳跟離地或內側足弓塌陷、站起來時最後一步把膝蓋往後甩鎖死。',
+        yt: 'https://www.youtube.com/results?search_query=DNS+squat+developmental+kinesiology+Prague+School'
+      }
+    ];
+
+    function svgDnsMilestone(idx, on) {
+      const m = DNS_MILESTONES[idx];
+      let body = '';
+      if (idx === 0) {
+        // 3M Supine 90/90 with 3 green support dots + gentle IAP breathing pulse
+        const r = on ? 28 : 22;
+        body = `
+          <line x1="24" y1="164" x2="406" y2="164" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="76" cy="142" r="15" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="94" y1="150" x2="226" y2="150" stroke="var(--secondary)" stroke-width="22" stroke-linecap="round"/>
+          <ellipse cx="176" cy="138" rx="${r}" ry="12" fill="var(--primary)" fill-opacity="0.28" stroke="var(--primary)" stroke-width="2"/>
+          <polyline points="228,150 242,80 326,80" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="326" y1="80" x2="334" y2="58" stroke="var(--muted-foreground)" stroke-width="8" stroke-linecap="round"/>
+          <line x1="128" y1="146" x2="158" y2="${on ? 104 : 114}" stroke="var(--muted-foreground)" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="76" cy="160" r="6" fill="var(--success)"/><circle cx="154" cy="160" r="6" fill="var(--success)"/><circle cx="222" cy="160" r="6" fill="var(--success)"/>
+          <text x="76" y="184" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">① 枕骨</text>
+          <text x="154" y="184" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">② 下胸椎</text>
+          <text x="224" y="184" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">③ 薦骨</text>
+          <text x="310" y="114" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="700">髖 90° 微外展微外旋</text>
+          <text x="176" y="90" text-anchor="middle" fill="var(--warning)" font-size="11.5" font-weight="700">${on ? '360° 腹壁離心撐實' : '平穩慢吐不壓扁腰'}</text>
+        `;
+      } else if (idx === 1) {
+        // 4.5M Prone ipsilateral/contralateral reach
+        const rx = on ? 344 : 310, ry = on ? 96 : 118;
+        body = `
+          <line x1="24" y1="164" x2="406" y2="164" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="272" cy="108" r="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="258" y1="122" x2="148" y2="146" stroke="var(--secondary)" stroke-width="22" stroke-linecap="round"/>
+          <!-- Supporting elbow + contralateral knee -->
+          <polyline points="246,126 244,158 286,158" fill="none" stroke="var(--success)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="148,148 106,158 64,148" fill="none" stroke="var(--success)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Reaching arm -->
+          <line x1="256" y1="120" x2="${rx}" y2="${ry}" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="${rx}" cy="${ry}" r="7" fill="var(--warning)"/>
+          <circle cx="244" cy="160" r="6" fill="var(--success)"/><circle cx="106" cy="160" r="6" fill="var(--success)"/>
+          <text x="244" y="184" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">① 單側手肘撐實</text>
+          <text x="106" y="184" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">② 對側膝內側支撐</text>
+          <text x="334" y="76" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">${on ? '另一手前伸跨中線 →' : '對側交叉鏈穩住不翻倒'}</text>
+        `;
+      } else if (idx === 2) {
+        // 6M Prone High Support (straight-arm palm push, chest open)
+        const lift = on ? 0 : 10;
+        body = `
+          <line x1="24" y1="164" x2="406" y2="164" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="294" cy="${76 + lift}" r="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <path d="M276,${92 + lift} Q218,${126 + lift/2} 142,150" fill="none" stroke="var(--secondary)" stroke-width="22" stroke-linecap="round"/>
+          <line x1="142" y1="152" x2="66" y2="156" stroke="var(--muted-foreground)" stroke-width="12" stroke-linecap="round"/>
+          <!-- Straight arms pushing palms -->
+          <line x1="268" y1="${96 + lift}" x2="274" y2="158" stroke="var(--primary)" stroke-width="11" stroke-linecap="round"/>
+          <line x1="274" y1="158" x2="296" y2="158" stroke="var(--primary)" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="274" cy="160" r="6" fill="var(--success)"/><circle cx="142" cy="160" r="6" fill="var(--success)"/>
+          <text x="282" y="184" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">① 雙手掌根推地（不聳肩）</text>
+          <text x="128" y="184" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">② 大腿近端承重</text>
+          <text x="172" y="76" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">${on ? '胸椎開展＋前鋸肌穩住肩胛 ✓' : '手肘微鬆・不折腰'}</text>
+        `;
+      } else if (idx === 3) {
+        // 7M Low Oblique Sit <-> 8M High Oblique Sit
+        const high = on;
+        const shX = high ? 174 : 158, shY = high ? 78 : 104;
+        const hdX = high ? 154 : 132, hdY = high ? 56 : 86;
+        body = `
+          <line x1="24" y1="164" x2="406" y2="164" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="${hdX}" cy="${hdY}" r="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <!-- Axial elongated diagonal torso -->
+          <line x1="${shX}" y1="${shY}" x2="242" y2="146" stroke="var(--secondary)" stroke-width="22" stroke-linecap="round"/>
+          <!-- Support arm: elbow (7M) vs straight palm (8M) -->
+          ${high
+            ? `<line x1="${shX}" y1="${shY+6}" x2="152" y2="158" stroke="var(--success)" stroke-width="11" stroke-linecap="round"/>`
+            : `<polyline points="${shX},${shY+6} 140,158 178,158" fill="none" stroke="var(--success)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`}
+          <!-- Top reaching arm -->
+          <line x1="${shX+10}" y1="${shY+2}" x2="244" y2="${high ? 58 : 78}" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"/>
+          <!-- Legs folded oblique sit -->
+          <polyline points="242,148 310,156 348,136" fill="none" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="${high ? 152 : 140}" cy="160" r="6" fill="var(--success)"/><circle cx="242" cy="160" r="6" fill="var(--success)"/>
+          <text x="114" y="184" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">${high ? '8M 高斜坐：手掌撐地' : '7M 低斜坐：前臂肘撐'}</text>
+          <text x="306" y="184" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">下側臀外側承重（臀中肌）</text>
+          <text x="322" y="72" text-anchor="middle" fill="var(--warning)" font-size="11.5" font-weight="700">脊椎斜向一直線不塌腰！</text>
+        `;
+      } else if (idx === 4) {
+        // 9-10M Quadruped -> Bear Position (knees hovering / hips lifted)
+        const bear = on;
+        const hipY = bear ? 84 : 108, kneeY = bear ? 132 : 158;
+        body = `
+          <line x1="24" y1="164" x2="406" y2="164" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="308" cy="${bear ? 94 : 98}" r="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="286" y1="${bear ? 100 : 106}" x2="180" y2="${hipY}" stroke="var(--secondary)" stroke-width="22" stroke-linecap="round"/>
+          <!-- Arms -->
+          <line x1="282" y1="${bear ? 104 : 110}" x2="286" y2="158" stroke="var(--primary)" stroke-width="11" stroke-linecap="round"/>
+          <!-- Legs -->
+          <polyline points="180,${hipY} 166,${kneeY} 122,158" fill="none" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="286" cy="160" r="6" fill="var(--success)"/><circle cx="122" cy="160" r="6" fill="var(--success)"/>
+          <text x="296" y="184" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">雙手掌均壓推地</text>
+          <text x="118" y="184" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">${bear ? '前足踩穩・膝離地熊爬' : '9M 四足支撐準備'}</text>
+          <text x="218" y="64" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">${bear ? '10M 熊爬位：脊椎中軸延伸＋360° 核心' : '先找肩胛推撐與肋骨對齊'}</text>
+        `;
+      } else {
+        // 12M Deep Squat <-> Vertical Stand (unlocked 2-5 deg)
+        const sq = on;
+        const hdY = sq ? 74 : 44, hipY = sq ? 132 : 98, kneeX = sq ? 248 : 216, kneeY = sq ? 124 : 134;
+        body = `
+          <line x1="90" y1="168" x2="340" y2="168" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="${sq ? 204 : 210}" cy="${hdY}" r="13" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="${sq ? 202 : 210}" y1="${hdY+16}" x2="${sq ? 186 : 208}" y2="${hipY}" stroke="var(--secondary)" stroke-width="20" stroke-linecap="round"/>
+          <polyline points="${sq ? 186 : 208},${hipY} ${kneeX},${kneeY} 210,162" fill="none" stroke="var(--primary)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="202" y1="164" x2="246" y2="164" stroke="var(--success)" stroke-width="9" stroke-linecap="round"/>
+          <line x1="${sq ? 202 : 210}" y1="${hdY+24}" x2="${sq ? 256 : 218}" y2="${sq ? 104 : 114}" stroke="var(--muted-foreground)" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="206" cy="166" r="5" fill="var(--success)"/><circle cx="242" cy="166" r="5" fill="var(--success)"/>
+          <text x="112" y="106" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">${sq ? '12M 嬰兒全深蹲' : '垂直站起解鎖'}</text>
+          <text x="112" y="124" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">${sq ? '胸廓與骨盆平行' : '膝留 2°–5° 不超伸'}</text>
+          <text x="322" y="114" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">足底三點踩穩 ✓</text>
+          <text x="215" y="188" text-anchor="middle" fill="var(--warning)" font-size="11.5" font-weight="700">終極目標：從深蹲一路順暢站起，完全不掛關節！</text>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 430 198" class="w-full h-auto block">
+          <rect x="12" y="8" width="212" height="24" rx="12" fill="var(--primary)" fill-opacity="0.18" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="118" y="24" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">👶 ${m.age}｜${m.en.split(' ')[0]} 里程碑</text>
+          <text x="416" y="24" text-anchor="end" fill="var(--muted-foreground)" font-size="11.5" font-weight="700">階段 ${idx + 1} / ${DNS_MILESTONES.length}</text>
+          ${body}
+        </svg>
+      `;
+    }
+
+    function svgMonthExercise(menuKey, idx) {
+      const on = st.monthPhase;
+      const col = on ? 'var(--warning)' : 'var(--success)';
+      // Reuse existing precision animated diagrams where exact match!
+      if (menuKey === 'A') {
+        if (idx === 0) return svgCarsJoint(CARS_JOINTS.find(x => x.id === 'ankle'), st.carsStep);
+        if (idx === 1) return NEURO_MOVES[1].render(on);
+        if (idx === 4) return NEURO_MOVES[3].render(on);
+        if (idx === 5) return NEURO_MOVES[0].render(on);
+        if (idx === 2) {
+          // A3: Bent-knee slow eccentric calf raise on step
+          const heelY = on ? 164 : 118;
+          return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+            <rect x="12" y="10" width="166" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+            <text x="95" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '↓ 3 秒慢放底停 2 秒' : '↑ 平順微墊起回正'}</text>
+            <rect x="218" y="144" width="144" height="44" rx="6" fill="var(--secondary)" stroke="var(--border)" stroke-width="2"/>
+            <text x="290" y="170" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="700">階梯／槓片邊緣</text>
+            <!-- Bent knee leg -->
+            <polyline points="212,48 240,96 214,${heelY - 8}" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="192" y1="${heelY}" x2="244" y2="142" stroke="${col}" stroke-width="11" stroke-linecap="round"/>
+            <text x="16" y="94" fill="var(--primary)" font-size="12" font-weight="700">膝微彎 20°（針對比目魚肌）</text>
+            <text x="16" y="164" fill="${col}" font-size="12" font-weight="700">${on ? '腳跟沉到微緊底端停 2s' : '平順抬起不鎖膝'}</text>
+          </svg>`;
+        }
+        // A4: 90/90 Hip IR/ER switches
+        return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+          <rect x="12" y="10" width="166" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+          <text x="95" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '↻ 雙腿 90/90 翻向右側' : '↺ 平順翻向左側'}</text>
+          <line x1="34" y1="168" x2="396" y2="168" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="215" cy="60" r="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="215" y1="78" x2="215" y2="138" stroke="var(--secondary)" stroke-width="22" stroke-linecap="round"/>
+          ${on ? `
+            <polyline points="208,140 278,136 278,162" fill="none" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="222,140 154,158 124,132" fill="none" stroke="var(--warning)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          ` : `
+            <polyline points="222,140 152,136 152,162" fill="none" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="208,140 276,158 306,132" fill="none" stroke="var(--success)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          `}
+          <text x="215" y="192" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">前腿外旋 90° ＋ 後腿內旋 90°（手可先輕撐背後保持挺直）</text>
+        </svg>`;
+      }
+
+      if (menuKey === 'B') {
+        if (idx === 0) return svgCarsJoint(CARS_JOINTS.find(x => x.id === 'scapula'), st.carsStep);
+        if (idx === 1) {
+          // B2: Quadruped Scapular Push-up
+          const sink = on ? 14 : -10;
+          return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+            <rect x="12" y="10" width="184" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+            <text x="104" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '↓ 胸口微沉（肩胛夾近）' : '↑ 推撐圓上背（前鋸肌）'}</text>
+            <line x1="34" y1="168" x2="396" y2="168" stroke="var(--border)" stroke-width="4"/>
+            <circle cx="312" cy="${94 + sink/2}" r="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+            <path d="M292,${100 + sink} Q234,${96 + sink*1.4} 170,104" fill="none" stroke="${col}" stroke-width="20" stroke-linecap="round"/>
+            <line x1="286" y1="${106 + sink}" x2="286" y2="162" stroke="var(--primary)" stroke-width="12" stroke-linecap="round"/>
+            <polyline points="170,108 164,162 118,162" fill="none" stroke="var(--muted-foreground)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="348" y="142" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="700">🔒 手肘打直不彎</text>
+            <text x="215" y="192" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">只做肩胛骨前後滑動，腰椎保持中立不塌腰</text>
+          </svg>`;
+        }
+        if (idx === 2) {
+          // B3: Foam Roller Thoracic Extension + Open Book
+          return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+            <rect x="12" y="10" width="184" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+            <text x="104" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '① 滾筒胸椎後開（護頸）' : '② 側躺鎖骨盆開胸旋轉'}</text>
+            <line x1="34" y1="168" x2="396" y2="168" stroke="var(--border)" stroke-width="4"/>
+            ${on ? `
+              <circle cx="196" cy="148" r="18" fill="var(--warning)" fill-opacity="0.28" stroke="var(--warning)" stroke-width="2.5"/>
+              <path d="M126,112 Q188,122 246,154" fill="none" stroke="var(--primary)" stroke-width="18" stroke-linecap="round"/>
+              <circle cx="114" cy="108" r="13" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+              <polyline points="246,154 294,114 334,162" fill="none" stroke="var(--muted-foreground)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="196" y="78" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">滾筒放肩胛下角・臀貼地不折腰</text>
+            ` : `
+              <circle cx="114" cy="138" r="13" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+              <line x1="130" y1="146" x2="236" y2="146" stroke="var(--secondary)" stroke-width="18" stroke-linecap="round"/>
+              <polyline points="236,146 292,126 334,158" fill="none" stroke="var(--muted-foreground)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="176" y1="142" x2="176" y2="70" stroke="var(--success)" stroke-width="10" stroke-linecap="round"/>
+              <path d="M220,126 Q204,76 176,70" fill="none" stroke="var(--success)" stroke-width="3" stroke-dasharray="4 3"/>
+              <text x="278" y="88" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">上側膝壓滾筒鎖骨盆・胸口展開</text>
+            `}
+            <text x="215" y="192" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">先打開胸椎伸展與旋轉，肩胛才能順暢上旋</text>
+          </svg>`;
+        }
+        if (idx === 3) {
+          // B4: Wall Slides / Facing-wall forearm slide
+          const lift = on ? -26 : 0;
+          return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+            <rect x="12" y="10" width="194" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+            <text x="109" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '↑ 慢吐氣前臂貼牆上滑' : '↓ 沉肩回收不聳肩'}</text>
+            <line x1="316" y1="24" x2="316" y2="178" stroke="var(--border)" stroke-width="6"/>
+            <circle cx="212" cy="58" r="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+            <line x1="210" y1="76" x2="210" y2="168" stroke="var(--secondary)" stroke-width="24" stroke-linecap="round"/>
+            <line x1="216" y1="92" x2="304" y2="${98 + lift}" stroke="var(--primary)" stroke-width="11" stroke-linecap="round"/>
+            <line x1="304" y1="${98 + lift}" x2="304" y2="${52 + lift}" stroke="${col}" stroke-width="11" stroke-linecap="round"/>
+            <text x="116" y="114" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">🔒 下肋微收不折腰</text>
+            <text x="215" y="194" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">背貼牆卡住或拱腰者，直接改做圖示「面對牆前臂上滑」更安全！</text>
+          </svg>`;
+        }
+        if (idx === 4) {
+          // B5: Chair Lat Stretch + Prone Y
+          return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+            <rect x="12" y="10" width="188" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+            <text x="106" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '① 跪姿椅上闊背伸展' : '② 俯臥拇指朝上 Y 抬手'}</text>
+            <line x1="34" y1="168" x2="396" y2="168" stroke="var(--border)" stroke-width="4"/>
+            ${on ? `
+              <rect x="284" y="108" width="76" height="60" rx="6" fill="var(--secondary)" stroke="var(--border)" stroke-width="2"/>
+              <polyline points="118,162 152,162 174,116 254,108" fill="none" stroke="var(--secondary)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="250,108 302,104 312,78" fill="none" stroke="var(--warning)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="210" y="76" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">屁股後坐・胸口溫和下沉伸展腋下</text>
+            ` : `
+              <circle cx="294" cy="142" r="13" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+              <line x1="278" y1="152" x2="104" y2="156" stroke="var(--secondary)" stroke-width="18" stroke-linecap="round"/>
+              <line x1="274" y1="146" x2="358" y2="112" stroke="var(--success)" stroke-width="10" stroke-linecap="round"/>
+              <text x="328" y="96" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">拇指朝上慢抬停 2s ↑</text>
+            `}
+            <text x="215" y="192" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">先鬆闊背 → 立刻用俯臥 Y 喚醒下斜方肌鎖住過頭角度</text>
+          </svg>`;
+        }
+        // B6: Quadruped gentle wrist rocks
+        const shift = on ? 22 : -14;
+        return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+          <rect x="12" y="10" width="184" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+          <text x="104" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '→ 重心溫和前移過掌根' : '← 退回減壓重複 10 次'}</text>
+          <line x1="34" y1="168" x2="396" y2="168" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="${304 + shift}" cy="92" r="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="${284 + shift}" y1="104" x2="${168 + shift}" y2="108" stroke="var(--secondary)" stroke-width="20" stroke-linecap="round"/>
+          <line x1="${278 + shift}" y1="108" x2="274" y2="162" stroke="${col}" stroke-width="11" stroke-linecap="round"/>
+          <line x1="274" y1="162" x2="300" y2="162" stroke="var(--success)" stroke-width="8" stroke-linecap="round"/>
+          <polyline points="${168 + shift},110 162,162 114,162" fill="none" stroke="var(--muted-foreground)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="215" y="192" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">掌根貼地不懸空・十指撐開輕抓地（無痛範圍前移）</text>
+        </svg>`;
+      }
+
+      if (menuKey === 'C') {
+        if (idx === 0) return svgBreathPacer();
+        if (idx === 1) return svgCarsJoint(CARS_JOINTS.find(x => x.id === 'neck'), st.carsStep);
+        if (idx === 2) {
+          // C3: Segmental Cat-Cow
+          const curve = on ? 68 : 134;
+          return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+            <rect x="12" y="10" width="184" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+            <text x="104" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '🐱 逐節拱背（吐氣捲尾椎）' : '🐮 逐節展開（不猛折腰）'}</text>
+            <line x1="34" y1="168" x2="396" y2="168" stroke="var(--border)" stroke-width="4"/>
+            <circle cx="312" cy="${on ? 114 : 92}" r="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+            <path d="M292,104 Q228,${curve} 166,108" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round"/>
+            <line x1="286" y1="108" x2="286" y2="162" stroke="var(--primary)" stroke-width="11" stroke-linecap="round"/>
+            <polyline points="166,110 162,162 114,162" fill="none" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="215" y="192" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">從尾椎一節一節往頭頂捲動再逐節打開</text>
+          </svg>`;
+        }
+        if (idx === 3) {
+          // C4: Seated Sciatic Nerve Slider (Flossing)
+          return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+            <rect x="12" y="10" width="214" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+            <text x="119" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '① 伸腳微仰頭（一鬆一緊滑動）' : '② 收腿輕低頭（反向溫和滑動）'}</text>
+            <rect x="124" y="122" width="84" height="58" rx="6" fill="var(--secondary)" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="${on ? 168 : 180}" cy="${on ? 54 : 68}" r="14" fill="var(--secondary)" stroke="${col}" stroke-width="2.5"/>
+            <line x1="166" y1="72" x2="166" y2="122" stroke="var(--secondary)" stroke-width="20" stroke-linecap="round"/>
+            <polyline points="170,122 238,122 ${on ? '316,114' : '228,170'}" fill="none" stroke="var(--primary)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="304" y="88" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '頭微仰＋腳微伸 ↗' : '頭輕低＋腳收回 ↙'}</text>
+            <text x="215" y="194" text-anchor="middle" fill="var(--warning)" font-size="11.5" font-weight="700">⚠ 全程應零電麻刺痛；若出現放射麻痛請立刻停止</text>
+          </svg>`;
+        }
+        // C5: Slow Glute Bridge (Tripod Foot + Rib down)
+        const liftY = on ? 114 : 152;
+        return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+          <rect x="12" y="10" width="204" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+          <text x="114" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '↑ 吐氣收肋＋夾臀抬起停 3s' : '↓ 慢放回床不折下背'}</text>
+          <line x1="24" y1="168" x2="406" y2="168" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="72" cy="146" r="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="90" y1="154" x2="212" y2="${liftY}" stroke="var(--secondary)" stroke-width="20" stroke-linecap="round"/>
+          <polyline points="212,${liftY} 282,${on ? 88 : 104} 312,162" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="304" y1="164" x2="342" y2="164" stroke="var(--success)" stroke-width="8" stroke-linecap="round"/>
+          <text x="215" y="192" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">足底三點踩穩・膝－髖－肩呈一直線（不頂高到折腰）</text>
+        </svg>`;
+      }
+
+      // Menu D: Full-body integration
+      if (idx === 0) {
+        // D1: World's Greatest Stretch
+        return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+          <rect x="12" y="10" width="194" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+          <text x="109" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '① 弓箭步手肘下探腳內側' : '② 開胸轉體手指向天花板'}</text>
+          <line x1="34" y1="168" x2="396" y2="168" stroke="var(--border)" stroke-width="4"/>
+          <polyline points="236,120 156,144 96,162" fill="none" stroke="var(--muted-foreground)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="236,120 296,118 296,162" fill="none" stroke="var(--primary)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="236" y1="120" x2="294" y2="96" stroke="var(--secondary)" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="310" cy="84" r="13" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="286" y1="100" x2="${on ? 276 : 298}" y2="${on ? 156 : 42}" stroke="${col}" stroke-width="10" stroke-linecap="round"/>
+          <text x="215" y="192" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">一次串聯腳踝背屈・後髖伸展・胸椎旋轉</text>
+        </svg>`;
+      }
+      if (idx === 1) {
+        // D2: Pole-assisted deep squat weight shift
+        const kx = on ? 260 : 228;
+        return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+          <rect x="12" y="10" width="194" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+          <text x="109" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '→ 重心溫和壓向前腳踝' : '← 左右交替移重心 45 秒'}</text>
+          <line x1="316" y1="24" x2="316" y2="174" stroke="var(--muted-foreground)" stroke-width="7"/>
+          <line x1="70" y1="172" x2="360" y2="172" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="204" cy="76" r="13" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="202" y1="92" x2="188" y2="140" stroke="var(--secondary)" stroke-width="20" stroke-linecap="round"/>
+          <line x1="206" y1="102" x2="312" y2="104" stroke="var(--primary)" stroke-width="9" stroke-linecap="round"/>
+          <polyline points="188,140 ${kx},124 218,166" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="215" y="194" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">手輕拉深蹲架保持胸口挺直・腳跟貼地壓腳踝</text>
+        </svg>`;
+      }
+      if (idx === 2) {
+        // D3: PVC Pass-through
+        const ax = on ? 168 : 262, ay = on ? 72 : 76;
+        return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+          <rect x="12" y="10" width="194" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+          <text x="109" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${on ? '↺ 寬握繞過頭至背後' : '↻ 原路慢繞回身前'}</text>
+          <circle cx="215" cy="54" r="13" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="215" y1="70" x2="215" y2="152" stroke="var(--secondary)" stroke-width="22" stroke-linecap="round"/>
+          <path d="M262,76 Q215,24 168,72" fill="none" stroke="var(--border)" stroke-width="3" stroke-dasharray="5 4"/>
+          <line x1="215" y1="84" x2="${ax}" y2="${ay}" stroke="${col}" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="${ax}" cy="${ay}" r="7" fill="var(--warning)"/>
+          <text x="318" y="114" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">🔒 下肋微收不挺腰</text>
+          <text x="215" y="192" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">手肘全程打直、寬度調到完全無夾痛再慢慢繞</text>
+        </svg>`;
+      }
+      // D4: Overhead Squat (OHS) Integration
+      const sq = on;
+      const hdY = sq ? 84 : 56, hipY = sq ? 138 : 104, kx = sq ? 248 : 216, ky = sq ? 128 : 138;
+      return `<svg viewBox="0 0 430 205" class="w-full h-auto block">
+        <rect x="12" y="10" width="210" height="24" rx="12" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="1.5"/>
+        <text x="117" y="26" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${sq ? '↓ 3 秒慢下底停 2s（360° 撐壓）' : '↑ 穩穩站起・木棍落足中'}</text>
+        <line x1="90" y1="172" x2="340" y2="172" stroke="var(--border)" stroke-width="4"/>
+        <line x1="212" y1="24" x2="212" y2="172" stroke="var(--success)" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <circle cx="208" cy="${hdY}" r="12" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+        <line x1="208" y1="${hdY+14}" x2="${sq ? 190 : 208}" y2="${hipY}" stroke="var(--secondary)" stroke-width="18" stroke-linecap="round"/>
+        <line x1="208" y1="${hdY+18}" x2="212" y2="${hdY-32}" stroke="var(--primary)" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="212" cy="${hdY-34}" r="6" fill="var(--warning)"/>
+        <polyline points="${sq ? 190 : 208},${hipY} ${kx},${ky} 212,166" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="215" y="194" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">腳踝＋髖＋胸椎＋肩胛＋360° 核心一次總整合</text>
+      </svg>`;
+    }
+
+    function updateMonthAnimation() {
+      const el = document.getElementById('monthSvgWrap');
+      if (el) el.innerHTML = svgMonthExercise(st.monthMenu, st.monthItem);
+    }
+
     function updateBreathAnimations() {
       const pEl = document.getElementById('pistonSvgWrap');
       if (pEl) pEl.innerHTML = svgPistonBreath();
       const bEl = document.getElementById('pacerSvgWrap');
       if (bEl) bEl.innerHTML = svgBreathPacer();
+      const dEl = document.getElementById('dnsMilestoneSvgWrap');
+      if (dEl) dEl.innerHTML = svgDnsMilestone(st.dnsAge, st.dnsPhase);
     }
 
     function updateNeuroAnimations() {
@@ -902,9 +1351,12 @@
               <div class="lg:col-span-6 space-y-2.5">
                 <div id="carsSvgWrap" class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2">${svgCarsJoint(j, st.carsStep)}</div>
                 <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs space-y-1.5">
-                  <div class="flex flex-wrap items-center justify-between gap-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <span class="font-bold text-sky-300">${j.icon} ${j.name}（${j.en}）</span>
-                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">${j.dose}</span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">${j.dose}</span>
+                      <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(j.en + ' FRC controlled articular rotation')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-500/15 border border-rose-400/50 text-rose-300 hover:bg-rose-500 hover:text-white font-bold transition-colors">🎬 真人影片 ↗</a>
+                    </div>
                   </div>
                   <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">起始鎖定：</strong>${j.setup}</p>
                   <p class="text-rose-300/90"><strong>⚠️ 常見代償：</strong>${j.avoid}</p>
@@ -965,6 +1417,64 @@
             <div class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2 max-w-2xl mx-auto">${dc.svg}</div>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${dc.tip}</p>
           </section>
+
+          <!-- Card 4: DNS Developmental Kinesiology 3M -> 12M Full Illustrated + Video Guide -->
+          ${(() => {
+            const m = DNS_MILESTONES[st.dnsAge];
+            return `
+            <section id="dnsMilestonesSection" class="bg-[var(--card)] border border-sky-500/40 rounded-2xl p-4 sm:p-5 space-y-3.5">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h2 class="font-bold text-sm sm:text-base">👶 4. DNS 發展肌動學大教學｜為什麼一直說「3 個月、7 個月、12 個月」？</h2>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-relaxed">布拉格學派 DNS 發現：人類嬰兒從出生到 1 歲學站起，大腦天生內建了一套「<strong class="text-[var(--foreground)]">先穩核心（360° 腹內壓）→ 關節居中 → 再動四肢</strong>」的最佳動作程式。我們練「幾個月」，不是裝嬰兒，而是幫久坐／重訓代償的身體把這套出廠設定重開機！</p>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs shrink-0">
+                  <button type="button" id="toggleDnsAgePlay" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-sky-400 font-semibold">${st.dnsAgePlay ? '⏸ 暫停演進' : '▶ 自動演進'}</button>
+                  <button type="button" id="dnsAgePrevBtn" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-sky-400 font-semibold">◀</button>
+                  <button type="button" id="dnsAgeNextBtn" class="px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-sky-400 font-semibold">▶</button>
+                </div>
+              </div>
+
+              <!-- 6 Milestone Selector Pills -->
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-xs">
+                ${DNS_MILESTONES.map((x, i) => `
+                  <button type="button" data-dnsage="${i}" class="py-2 px-2 rounded-xl border text-center font-bold transition-colors ${st.dnsAge===i ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-sky-400'}">
+                    <div>${x.age}</div>
+                    <div class="text-[10px] opacity-80 truncate">${x.title.split('（')[0].replace(x.age, '').trim() || x.age}</div>
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <div class="lg:col-span-6 space-y-2.5">
+                  <div id="dnsMilestoneSvgWrap" class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2">${svgDnsMilestone(st.dnsAge, st.dnsPhase)}</div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-sky-300">${m.title}</span>
+                    <a href="${m.yt}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/15 border border-rose-400/50 text-rose-300 hover:bg-rose-500 hover:text-white text-xs font-bold transition-colors">🎬 看真人示範影片（YouTube）↗</a>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-2 text-xs">
+                  <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                    <div class="font-bold text-sky-300">🧠 這一月齡在練什麼？（為何關鍵）</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${m.why}</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                    <div class="font-bold text-emerald-300">🟢 精準支撐點（Support Points）</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${m.support}</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                    <div class="font-bold text-amber-300">🏋️ 對應成人運動表現</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${m.carryover}</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+                    <div class="font-bold text-rose-300">⚠️ 常見代償避雷</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${m.avoid}</p>
+                  </div>
+                </div>
+              </div>
+            </section>`;
+          })()}
         `;
       } else if (st.topic === 'knee') {
         const kr = KNEE_RELIEF[st.kneeReliefStep];
@@ -1045,12 +1555,14 @@
         `;
       } else {
         const mm = MONTH_MENUS[st.monthMenu];
+        if (st.monthItem >= mm.items.length) st.monthItem = 0;
+        const curItem = mm.items[st.monthItem];
         main.innerHTML = `
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="font-bold text-base sm:text-lg">📅 4 週全身活動度月課表（每天 12–15 分鐘）</h2>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">特別強化「腳踝全向」與「肩胛 4 向控制」，用「滑動打開 → 末端主動輕作功」鎖住新角度</p>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">特別強化「腳踝全向」與「肩胛 4 向控制」，點下方任一動作即可看動態圖示跟練！</p>
               </div>
             </div>
 
@@ -1063,15 +1575,41 @@
               ].map(x => `<button type="button" data-mmenu="${x.k}" class="p-2.5 rounded-xl border text-left transition-colors ${st.monthMenu===x.k ? 'bg-sky-500 text-slate-950 border-sky-400 font-bold' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-sky-400'}"><div>${x.t}</div><div class="text-[11px] opacity-80">${x.d}</div></button>`).join('')}
             </div>
 
-            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
-              <div class="font-bold text-sm text-sky-300">${mm.title}</div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                ${mm.items.map(([name, desc]) => `
-                  <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-                    <div class="font-bold text-[var(--foreground)]">${name}</div>
-                    <p class="text-[var(--muted-foreground)] leading-relaxed">${desc}</p>
+            <!-- Interactive Animated Diagram Stage for Active Menu Exercise -->
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-[var(--background)] border border-sky-500/40 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold text-sm text-sky-300">${mm.title}</div>
+                <div class="flex items-center gap-1.5 text-xs">
+                  <button type="button" id="monthPrevBtn" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-sky-400 font-semibold">◀ 上一招</button>
+                  <span class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono text-sky-300 font-bold">${st.monthItem + 1} / ${mm.items.length}</span>
+                  <button type="button" id="monthNextBtn" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-sky-400 font-semibold">下一招 ▶</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+                <div class="lg:col-span-6 space-y-2">
+                  <div id="monthSvgWrap" class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2">${svgMonthExercise(st.monthMenu, st.monthItem)}</div>
+                  <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-bold text-[var(--foreground)]">${curItem[0]}</span>
+                      <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(curItem[0].replace(/^\d+\.\s*/, '') + ' 物理治療 動作教學')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/50 text-rose-300 hover:bg-rose-500 hover:text-white text-[11px] font-bold transition-colors">🎬 看真人影片 ↗</a>
+                    </div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${curItem[1]}</p>
                   </div>
-                `).join('')}
+                </div>
+
+                <div class="lg:col-span-6 grid grid-cols-1 gap-2 text-xs">
+                  ${mm.items.map(([name, desc], i) => {
+                    const active = i === st.monthItem;
+                    return `<button type="button" data-mitem="${i}" class="w-full text-left p-2.5 rounded-xl border transition-colors space-y-0.5 ${active ? 'bg-sky-500/15 border-sky-400 ring-1 ring-sky-400' : 'bg-[var(--card)] border-[var(--border)] hover:border-sky-400/60'}">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-[var(--foreground)]">${name}</span>
+                        <span class="text-[11px] shrink-0 font-semibold ${active ? 'text-sky-300' : 'text-[var(--muted-foreground)]'}">${active ? '🎬 正在示範' : '看圖示 →'}</span>
+                      </div>
+                      <p class="text-[var(--muted-foreground)] leading-relaxed">${desc}</p>
+                    </button>`;
+                  }).join('')}
+                </div>
               </div>
             </div>
 
@@ -1109,16 +1647,33 @@
       const pb = document.getElementById('togglePacerBtn');
       if (pb) pb.addEventListener('click', () => { st.pacerOn = !st.pacerOn; renderAll(); });
       document.querySelectorAll('[data-dnstab]').forEach(b => b.addEventListener('click', () => { st.dnsTab = Number(b.dataset.dnstab); renderAll(); }));
+      document.querySelectorAll('[data-dnsage]').forEach(b => b.addEventListener('click', () => { st.dnsAge = Number(b.dataset.dnsage); st.dnsAgePlay = false; st.dnsPhase = true; renderAll(); }));
+      const dap = document.getElementById('toggleDnsAgePlay');
+      if (dap) dap.addEventListener('click', () => { st.dnsAgePlay = !st.dnsAgePlay; renderAll(); });
+      const dprev = document.getElementById('dnsAgePrevBtn');
+      if (dprev) dprev.addEventListener('click', () => { st.dnsAge = (st.dnsAge - 1 + DNS_MILESTONES.length) % DNS_MILESTONES.length; st.dnsAgePlay = false; st.dnsPhase = true; renderAll(); });
+      const dnext = document.getElementById('dnsAgeNextBtn');
+      if (dnext) dnext.addEventListener('click', () => { st.dnsAge = (st.dnsAge + 1) % DNS_MILESTONES.length; st.dnsAgePlay = false; st.dnsPhase = true; renderAll(); });
       document.querySelectorAll('[data-kalign]').forEach(b => b.addEventListener('click', () => { st.kneeAlign = b.dataset.kalign; renderAll(); }));
       document.querySelectorAll('[data-tripod]').forEach(b => b.addEventListener('click', () => { st.tripodMode = b.dataset.tripod; renderAll(); }));
       document.querySelectorAll('[data-kstep]').forEach(b => b.addEventListener('click', () => { st.kneeReliefStep = Number(b.dataset.kstep); renderAll(); }));
       document.querySelectorAll('[data-nmove]').forEach(b => b.addEventListener('click', () => { st.neuroMove = Number(b.dataset.nmove); st.neuroPhase = true; renderAll(); }));
-      document.querySelectorAll('[data-mmenu]').forEach(b => b.addEventListener('click', () => { st.monthMenu = b.dataset.mmenu; renderAll(); }));
+      document.querySelectorAll('[data-mmenu]').forEach(b => b.addEventListener('click', () => { st.monthMenu = b.dataset.mmenu; st.monthItem = 0; st.monthPhase = true; renderAll(); }));
+      document.querySelectorAll('[data-mitem]').forEach(b => b.addEventListener('click', () => { st.monthItem = Number(b.dataset.mitem); st.monthPhase = true; renderAll(); }));
+      const mp = document.getElementById('monthPrevBtn');
+      if (mp) mp.addEventListener('click', () => { const len = MONTH_MENUS[st.monthMenu].items.length; st.monthItem = (st.monthItem - 1 + len) % len; st.monthPhase = true; renderAll(); });
+      const mn = document.getElementById('monthNextBtn');
+      if (mn) mn.addEventListener('click', () => { const len = MONTH_MENUS[st.monthMenu].items.length; st.monthItem = (st.monthItem + 1) % len; st.monthPhase = true; renderAll(); });
     }
 
     function applyHash() {
       const h = (location.hash || '').replace('#', '').trim();
-      if (TOPICS.some(t => t.id === h)) st.topic = h;
+      if (h === 'dns') {
+        st.topic = 'breath';
+        setTimeout(() => { const el = document.getElementById('dnsMilestonesSection'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 80);
+      } else if (TOPICS.some(t => t.id === h)) {
+        st.topic = h;
+      }
     }
     applyHash();
     window.addEventListener('hashchange', () => { applyHash(); renderAll(); });
