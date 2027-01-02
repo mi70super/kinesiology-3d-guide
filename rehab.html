@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>實戰解卡・360° 呼吸、DNS 排列與 CARs 關節引導｜3D 實用肌動學</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b1120%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2218%22>🧘</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b1120;
+      --foreground: #f3f4f6;
+      --card: #111827;
+      --card-border: #1f2937;
+      --border: #1f2937;
+      --secondary: #1e293b;
+      --primary: #38bdf8;
+      --primary-foreground: #0b1120;
+      --muted-foreground: #9ca3af;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-sky-500 text-slate-950 flex items-center justify-center text-base font-bold shrink-0">🧘</div>
+        <div>
+          <div class="text-xs text-[var(--muted-foreground)]">3D 實用肌動學｜實戰解卡圖解庫</div>
+          <h1 class="text-base sm:text-lg font-bold">360° 呼吸・DNS・CARs 關節引導・膝超伸</h1>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold">🧊 3D 主站</a>
+        <a href="class.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold">📖 互動課堂</a>
+        <a href="lab.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold">⚙️ 動作實驗室</a>
+        <a href="videos.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] font-semibold">🎬 影音</a>
+      </div>
+    </header>
+
+    <!-- 5 Main Module Tabs -->
+    <nav id="topicNav" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-xs"></nav>
+
+    <!-- Active Module Content -->
+    <main id="mainStage" class="space-y-4 fade-in"></main>
+
+    <footer class="pt-2 pb-6 text-center text-[11px] text-[var(--muted-foreground)] opacity-70">
+      © 2026 MI70 · 僅供個人學習，請勿商用
+    </footer>
+  </div>
+
+  <script>
+    const TOPICS = [
+      { id: 'cars',   icon: '🔄', title: 'CARs 關節引導', sub: '7 大部位慢轉・防代償軌道' },
+      { id: 'breath', icon: '🌬️', title: '呼吸與 DNS 核心', sub: '360° 腹內壓・剪刀對齊・4-6-2' },
+      { id: 'knee',   icon: '🦵', title: '膝超伸與足底', sub: '骨骼排列・足底三點・5 步減壓' },
+      { id: 'neuro',  icon: '⚡', title: '以動鬆緊引導', sub: '重壓反緊體質・4 招動畫示範' },
+      { id: 'month',  icon: '📅', title: '活動度月課表', sub: '腳踝＆肩胛專修・4 週漸進' }
+    ];
+
+    const st = {
+      topic: 'breath',
+      // CARs states
+      carsJoint: 'scapula',
+      carsStep: 0,
+      carsPlay: true,
+      // Breath states
+      pistonMode: 'good',
+      dnsTab: 0,
+      pacerOn: true,
+      pacerSec: 0,
+      // Knee states
+      kneeAlign: 'hyper',
+      kneeDeepTab: 0,
+      kneeReliefStep: 0,
+      tripodMode: 'tripod',
+      // Neuro states
+      neuroMove: 0,
+      neuroPhase: true,
+      releaseStep: 0,
+      // Month states
+      monthMenu: 'A'
+    };
+
+    // Global 1-second gentle animation tick (drives breathing pacer, CARs phases & motion loops!)
+    let tick = 0;
+    setInterval(() => {
+      tick++;
+      if (st.topic === 'breath') {
+        if (st.pacerOn) st.pacerSec = (st.pacerSec + 1) % 12;
+        updateBreathAnimations();
+      } else if (st.topic === 'cars') {
+        if (st.carsPlay && tick % 2 === 0) {
+          st.carsStep = (st.carsStep + 1) % 4;
+          updateCarsAnimation();
+        }
+      } else if (st.topic === 'neuro') {
+        if (tick % 2 === 0) {
+          st.neuroPhase = !st.neuroPhase;
+          st.releaseStep = (st.releaseStep + 1) % 3;
+          updateNeuroAnimations();
+        }
+      }
+    }, 1000);
+
+    function getBreathPhase(s) {
+      if (s < 4) return { name: '鼻吸氣 4 秒（下肋往左右與背後撐開）', count: 4 - s, col: 'var(--primary)', ratio: (s + 1) / 4, kind: 'in' };
+      if (s < 10) return { name: '吹細吸管慢吐 6 秒（肋骨下收平）', count: 10 - s, col: 'var(--success)', ratio: 1 - (s - 3) / 6, kind: 'ex' };
+      return { name: '安靜停 2 秒（不急著吸・啟動副交感）', count: 12 - s, col: 'var(--warning)', ratio: 0, kind: 'hold' };
+    }
+
+    // =========================================================================
+    // SVG GENERATORS
+    // =========================================================================
+    function svgPistonBreath() {
+      const g = st.pistonMode === 'good';
+      const inhale = (tick % 4) < 2;
+      const expand = g ? (inhale ? 12 : 0) : (inhale ? 4 : 0);
+      const diaY = g ? (inhale ? 94 : 76) : (inhale ? 78 : 74);
+      const pfY = g ? (inhale ? 174 : 162) : 166;
+      const shY = g ? 46 : (inhale ? 34 : 44);
+      return `
+        <svg viewBox="0 0 430 218" class="w-full h-auto block">
+          <rect x="12" y="8" width="124" height="24" rx="12" fill="${inhale ? 'var(--primary)' : 'var(--success)'}" fill-opacity="0.2" stroke="${inhale ? 'var(--primary)' : 'var(--success)'}" stroke-width="1.5"/>
+          <text x="74" y="24" text-anchor="middle" fill="${inhale ? 'var(--primary)' : 'var(--success)'}" font-size="12" font-weight="700">${inhale ? '🌬️ 吸氣撐開' : '😮‍💨 吐氣收穩'}</text>
+          ${g ? `
+            <line x1="168" y1="${shY}" x2="262" y2="${shY}" stroke="var(--muted-foreground)" stroke-width="6" stroke-linecap="round"/>
+            <text x="292" y="48" fill="var(--success)" font-size="12" font-weight="700">肩頸放鬆不聳肩 ✓</text>
+            <rect x="${168 - expand/2}" y="58" width="${94 + expand}" height="52" rx="12" fill="var(--secondary)" stroke="var(--primary)" stroke-width="2.2"/>
+            <rect x="${174 - expand/2}" y="110" width="${82 + expand}" height="52" rx="8" fill="var(--primary)" fill-opacity="${inhale ? '0.24' : '0.12'}" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <rect x="172" y="160" width="86" height="24" rx="10" fill="var(--secondary)" stroke="var(--success)" stroke-width="2.2"/>
+            <path d="M${172 - expand/2},${diaY + 6} Q215,${diaY - 14} ${258 + expand/2},${diaY + 6}" fill="none" stroke="var(--warning)" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M178,${pfY - 4} Q215,${pfY + (inhale ? 10 : 2)} 252,${pfY - 4}" fill="none" stroke="var(--success)" stroke-width="4" stroke-linecap="round"/>
+            ${inhale ? `
+              <line x1="158" y1="96" x2="136" y2="96" stroke="var(--primary)" stroke-width="3"/><polygon points="131,96 140,91 140,101" fill="var(--primary)"/>
+              <line x1="272" y1="96" x2="294" y2="96" stroke="var(--primary)" stroke-width="3"/><polygon points="299,96 290,91 290,101" fill="var(--primary)"/>
+              <line x1="215" y1="84" x2="215" y2="112" stroke="var(--warning)" stroke-width="3"/><polygon points="215,118 210,108 220,108" fill="var(--warning)"/>
+            ` : `
+              <line x1="138" y1="96" x2="160" y2="96" stroke="var(--success)" stroke-width="3"/><polygon points="165,96 156,91 156,101" fill="var(--success)"/>
+              <line x1="292" y1="96" x2="270" y2="96" stroke="var(--success)" stroke-width="3"/><polygon points="265,96 274,91 274,101" fill="var(--success)"/>
+              <line x1="215" y1="108" x2="215" y2="82" stroke="var(--success)" stroke-width="3"/><polygon points="215,76 210,86 220,86" fill="var(--success)"/>
+            `}
+            <text x="122" y="88" text-anchor="end" fill="var(--warning)" font-size="12" font-weight="700">橫膈膜（頂蓋）</text>
+            <text x="122" y="138" text-anchor="end" fill="var(--primary)" font-size="12" font-weight="700">360° 腹內壓氣缸</text>
+            <text x="122" y="176" text-anchor="end" fill="var(--success)" font-size="12" font-weight="700">骨盆底肌（底盤）</text>
+            <text x="306" y="100" fill="var(--primary)" font-size="12" font-weight="700">${inhale ? '肋骨 360° 橫向擴張' : '肋骨下收・氣缸穩定'}</text>
+            <text x="306" y="140" fill="var(--success)" font-size="12" font-weight="700">胸廓與骨盆平行對齊</text>
+            <text x="215" y="206" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">✓ 氣缸平行（DNS 穩定位）→ 副交感好啟動、腰不反折</text>
+          ` : `
+            <line x1="168" y1="${shY}" x2="262" y2="${shY}" stroke="var(--error)" stroke-width="7" stroke-linecap="round"/>
+            ${inhale ? `<line x1="176" y1="48" x2="176" y2="28" stroke="var(--error)" stroke-width="3"/><polygon points="176,22 171,31 181,31" fill="var(--error)"/>` : ''}
+            <text x="284" y="42" fill="var(--error)" font-size="12" font-weight="700">肩頸輔助肌代償吸氣 ⚠</text>
+            <g transform="rotate(-14 215 84)">
+              <rect x="168" y="58" width="94" height="50" rx="12" fill="var(--secondary)" stroke="var(--error)" stroke-width="2.2"/>
+              <path d="M174,94 Q215,82 256,94" fill="none" stroke="var(--error)" stroke-width="4" stroke-dasharray="5 3"/>
+            </g>
+            <text x="215" y="136" text-anchor="middle" fill="var(--warning)" font-size="12.5" font-weight="800">✕ 剪刀口（Open Scissors）</text>
+            <g transform="rotate(16 215 172)">
+              <rect x="172" y="160" width="86" height="24" rx="10" fill="var(--secondary)" stroke="var(--error)" stroke-width="2.2"/>
+            </g>
+            <text x="148" y="92" text-anchor="end" fill="var(--error)" font-size="12" font-weight="700">下肋往前掀（外翻）</text>
+            <text x="148" y="176" text-anchor="end" fill="var(--error)" font-size="12" font-weight="700">骨盆往前倒（前傾）</text>
+            <text x="284" y="114" fill="var(--warning)" font-size="12" font-weight="700">腰椎被迫伸展剪力</text>
+            <text x="284" y="156" fill="var(--error)" font-size="12" font-weight="700">呼吸偏淺→易伴隨緊繃</text>
+            <text x="215" y="206" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">⚠ DNS 剪刀症候群 → 氣缸漏氣、常向下連鎖到膝超伸</text>
+          `}
+        </svg>
+      `;
+    }
+
+    function svgBreathPacer() {
+      const ph = getBreathPhase(st.pacerSec);
+      const rExp = ph.ratio * 11;
+      return `
+        <svg viewBox="0 0 430 208" class="w-full h-auto block">
+          <rect x="12" y="8" width="256" height="26" rx="13" fill="${ph.col}" fill-opacity="0.2" stroke="${ph.col}" stroke-width="1.6"/>
+          <text x="140" y="25" text-anchor="middle" fill="${ph.col}" font-size="12" font-weight="700">${ph.name}</text>
+          <circle cx="392" cy="24" r="16" fill="${ph.col}" fill-opacity="0.22" stroke="${ph.col}" stroke-width="2"/>
+          <text x="392" y="29" text-anchor="middle" fill="${ph.col}" font-size="14" font-weight="800">${ph.count}</text>
+          <line x1="16" y1="176" x2="414" y2="176" stroke="var(--border)" stroke-width="3.5"/>
+          <rect x="314" y="114" width="84" height="62" rx="6" fill="var(--secondary)" stroke="var(--border)" stroke-width="2"/>
+          <text x="356" y="150" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="700">椅子 / 沙發</text>
+          <circle cx="60" cy="154" r="15" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <rect x="82" y="${(142 - rExp).toFixed(1)}" width="114" height="${(30 + rExp).toFixed(1)}" rx="14" fill="var(--secondary)" stroke="${ph.col}" stroke-width="2.5"/>
+          <ellipse cx="146" cy="${(142 - rExp).toFixed(1)}" rx="14" ry="6" fill="${ph.col}"/>
+          <text x="146" y="${(124 - rExp).toFixed(1)}" text-anchor="middle" fill="${ph.col}" font-size="12" font-weight="700">${ph.kind === 'in' ? '↑ 雙手被下肋往外推' : (ph.kind === 'ex' ? '↓ 下肋下收・背平穩靠床（不壓平腰）' : '✓ 全身沉進床面')}</text>
+          <polyline points="196,158 258,104 358,104" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="358" y1="104" x2="366" y2="82" stroke="var(--muted-foreground)" stroke-width="8" stroke-linecap="round"/>
+          <text x="60" y="128" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">肩頸不動</text>
+          <text x="220" y="196" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">90/90 仰躺（腳放椅上）→ 零重力下最容易找到橫膈膜與下肋擴張</text>
+        </svg>
+      `;
+    }
+
+    const DNS_CARDS = [
+      {
+        tab: '1. 橫切面：360° 撐開 vs 只鼓肚子',
+        tip: '<strong>DNS 腹內壓關鍵：</strong>不是把肚皮軟軟往前推鬆（容易讓腰反折），也不是用力吸小腹（會讓核心變窄）；而是讓腹壁做<strong>離心撐住</strong>，像把安全帶往<strong>前、下腹兩側（鼠蹊上方）與後腰 360° 均勻撐實</strong>，同時能順暢說話呼吸！',
+        svg: `
+          <svg viewBox="0 0 430 198" class="w-full h-auto block">
+            <!-- Left: Correct 360° IAP Cross Section -->
+            <text x="108" y="20" text-anchor="middle" fill="var(--success)" font-size="12.5" font-weight="700">✓ 真・360° 腹內壓（橫切俯視）</text>
+            <circle cx="108" cy="104" r="50" fill="var(--success)" fill-opacity="0.16" stroke="var(--success)" stroke-width="3"/>
+            <circle cx="108" cy="142" r="10" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+            <text x="108" y="146" text-anchor="middle" fill="var(--muted-foreground)" font-size="10" font-weight="700">腰椎</text>
+            <!-- 360 outward arrows -->
+            <line x1="108" y1="68" x2="108" y2="42" stroke="var(--success)" stroke-width="3"/><polygon points="108,36 103,45 113,45" fill="var(--success)"/>
+            <line x1="72" y1="104" x2="46" y2="104" stroke="var(--success)" stroke-width="3"/><polygon points="40,104 49,99 49,109" fill="var(--success)"/>
+            <line x1="144" y1="104" x2="170" y2="104" stroke="var(--success)" stroke-width="3"/><polygon points="176,104 167,99 167,109" fill="var(--success)"/>
+            <line x1="78" y1="130" x2="60" y2="148" stroke="var(--success)" stroke-width="2.5"/>
+            <line x1="138" y1="130" x2="156" y2="148" stroke="var(--success)" stroke-width="2.5"/>
+            <text x="108" y="108" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">前＋側＋後腰均壓</text>
+            <text x="108" y="186" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">手壓側腰（下肋下方）會被往外頂！</text>
+
+            <line x1="215" y1="16" x2="215" y2="188" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+            <!-- Right: Common Mistakes (Front Bulge OR Hollowing) -->
+            <text x="322" y="20" text-anchor="middle" fill="var(--error)" font-size="12.5" font-weight="700">✕ 只往前鼓肚 / 用力縮腹</text>
+            <ellipse cx="322" cy="100" rx="34" ry="54" fill="var(--error)" fill-opacity="0.14" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <circle cx="322" cy="142" r="10" fill="var(--secondary)" stroke="var(--error)" stroke-width="2"/>
+            <line x1="322" y1="64" x2="322" y2="38" stroke="var(--warning)" stroke-width="3"/><polygon points="322,32 317,41 327,41" fill="var(--warning)"/>
+            <text x="322" y="102" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">兩側空虛無支撐</text>
+            <text x="322" y="120" text-anchor="middle" fill="var(--warning)" font-size="11.5">後腰容易拱起代償</text>
+            <text x="322" y="186" text-anchor="middle" fill="var(--error)" font-size="12">壓力只往正前方漏掉，脊椎保護差</text>
+          </svg>
+        `
+      },
+      {
+        tab: '2. DNS 3 個月仰臥位（核心中立重設）',
+        tip: '<strong>DNS 經典第 1 關（3-Month Supine）：</strong>仰躺雙腿抬至髖膝約 90°（初學可放椅上），雙腿保持<strong>微外展、微外旋（膝蓋略寬於骨盆、腳踝放鬆中立）</strong>讓髖關節居中。關鍵檢查點：<strong>枕骨、下胸椎（胸罩線處）、薦骨</strong>平穩承重，骨盆中立不刻意壓平下背、維持 360° 穩定呼吸！',
+        svg: `
+          <svg viewBox="0 0 430 198" class="w-full h-auto block">
+            <line x1="20" y1="162" x2="410" y2="162" stroke="var(--border)" stroke-width="4"/>
+            <!-- Head, Thorax, Pelvis aligned on floor -->
+            <circle cx="72" cy="140" r="15" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+            <line x1="90" y1="148" x2="226" y2="148" stroke="var(--secondary)" stroke-width="22" stroke-linecap="round"/>
+            <!-- Arms resting lightly relaxed -->
+            <line x1="126" y1="144" x2="178" y2="136" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+            <!-- Legs in 3-month supine position (hips 90°, knees 90°, slight ER) -->
+            <polyline points="228,148 242,76 324,76" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="324" y1="76" x2="332" y2="54" stroke="var(--muted-foreground)" stroke-width="8" stroke-linecap="round"/>
+            <!-- 3 Support Contact Points (DNS Support Base) -->
+            <circle cx="72" cy="158" r="6" fill="var(--success)"/>
+            <circle cx="152" cy="158" r="6" fill="var(--success)"/>
+            <circle cx="222" cy="158" r="6" fill="var(--success)"/>
+            <text x="72" y="182" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">① 枕骨貼地</text>
+            <text x="152" y="182" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">② 下胸椎貼地</text>
+            <text x="234" y="182" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">③ 薦骨平貼</text>
+            <!-- IAP glow -->
+            <ellipse cx="182" cy="138" rx="28" ry="12" fill="var(--warning)" fill-opacity="0.28" stroke="var(--warning)" stroke-width="2"/>
+            <text x="176" y="114" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">側腰 360° 撐開呼吸</text>
+            <text x="316" y="110" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">髖膝約 90°（不翹腰）</text>
+            <text x="316" y="128" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">若腰拱起→先放椅上練</text>
+          </svg>
+        `
+      },
+      {
+        tab: '3. 怎麼用到深蹲／硬舉？（雙重功能）',
+        tip: '<strong>舉重核心的秘密：</strong>橫膈膜同時負責「<strong>呼吸</strong>」和「<strong>穩定脊椎</strong>」。吸氣 360° 撐開建立腹內壓後，在負重下蹲與起立過程保持側腰撐住（輕中重量維持控制性吐氣；大重量可配合短暫憋氣撐壓再吐氣。註：高血壓、心血管病史、懷孕或骨盆底漏尿者應避免閉氣，全程改採控制性慢吐氣）。',
+        svg: `
+          <svg viewBox="0 0 430 198" class="w-full h-auto block">
+            <rect x="14" y="20" width="124" height="154" rx="10" fill="var(--background)" stroke="var(--primary)" stroke-width="1.8"/>
+            <text x="76" y="44" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700">① 下蹲前先對齊</text>
+            <text x="76" y="76" text-anchor="middle" fill="var(--foreground)" font-size="12">吐一口氣讓下肋</text>
+            <text x="76" y="96" text-anchor="middle" fill="var(--foreground)" font-size="12">與骨盆平行對正</text>
+            <text x="76" y="128" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">避免還沒蹲就折腰</text>
+
+            <rect x="153" y="20" width="124" height="154" rx="10" fill="var(--background)" stroke="var(--warning)" stroke-width="1.8"/>
+            <text x="215" y="44" text-anchor="middle" fill="var(--warning)" font-size="12.5" font-weight="700">② 360° 吸氣充氣</text>
+            <text x="215" y="76" text-anchor="middle" fill="var(--foreground)" font-size="12">吸氣進側腰與後腰</text>
+            <text x="215" y="96" text-anchor="middle" fill="var(--foreground)" font-size="12">（像往外撐腰帶）</text>
+            <text x="215" y="128" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">建立實心氣缸支撐</text>
+
+            <rect x="292" y="20" width="124" height="154" rx="10" fill="var(--background)" stroke="var(--success)" stroke-width="1.8"/>
+            <text x="354" y="44" text-anchor="middle" fill="var(--success)" font-size="12.5" font-weight="700">③ 撐壓下蹲站起</text>
+            <text x="354" y="76" text-anchor="middle" fill="var(--foreground)" font-size="12">全程維持側腰有張力</text>
+            <text x="354" y="96" text-anchor="middle" fill="var(--foreground)" font-size="12">過卡點後順勢慢吐</text>
+            <text x="354" y="128" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">保護腰椎＋傳力更穩</text>
+          </svg>
+        `
+      }
+    ];
+
+    function svgKneeAlign() {
+      const isH = st.kneeAlign === 'hyper';
+      const hipX = isH ? 196 : 204, hipY = 48;
+      const kneeX = isH ? 174 : 210, kneeY = 128;
+      const ankX = 200, ankY = 202;
+      const gravX = isH ? 214 : 206;
+      return `
+        <svg viewBox="0 0 430 226" class="w-full h-auto block">
+          <text x="215" y="16" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="700">← 後側（膝窩／腿後／小腿）　｜　前側（股四頭／腳尖） →</text>
+          <line x1="120" y1="214" x2="310" y2="214" stroke="var(--border)" stroke-width="3"/>
+          <line x1="${gravX}" y1="24" x2="${gravX}" y2="214" stroke="${isH ? 'var(--warning)' : 'var(--success)'}" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="${gravX + 6}" y="35" fill="${isH ? 'var(--warning)' : 'var(--success)'}" font-size="12" font-weight="700">重心線</text>
+          <g transform="rotate(${isH ? 18 : 2} ${hipX} ${hipY})">
+            <ellipse cx="${hipX}" cy="${hipY}" rx="22" ry="11" fill="var(--secondary)" stroke="${isH ? 'var(--warning)' : 'var(--success)'}" stroke-width="2.2"/>
+          </g>
+          <line x1="${hipX}" y1="${hipY + 6}" x2="${kneeX}" y2="${kneeY}" stroke="var(--foreground)" stroke-opacity="0.28" stroke-width="16" stroke-linecap="round"/>
+          <line x1="${kneeX}" y1="${kneeY}" x2="${ankX}" y2="${ankY}" stroke="var(--foreground)" stroke-opacity="0.28" stroke-width="14" stroke-linecap="round"/>
+          <line x1="${ankX - 8}" y1="208" x2="${ankX + 42}" y2="208" stroke="var(--muted-foreground)" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="${kneeX + 12}" cy="${kneeY - 2}" rx="5.5" ry="9" fill="var(--foreground)" opacity="0.75"/>
+          <path d="M${hipX + 12},${hipY + 12} Q${(hipX + kneeX)/2 + 18},${(hipY + kneeY)/2} ${kneeX + 12},${kneeY - 8}" fill="none" stroke="${isH ? 'var(--warning)' : 'var(--primary)'}" stroke-width="6" stroke-linecap="round"/>
+          <path d="M${hipX - 12},${hipY + 12} Q${(hipX + kneeX)/2 - 14},${(hipY + kneeY)/2} ${kneeX - 10},${kneeY + 16}" fill="none" stroke="${isH ? 'var(--error)' : 'var(--success)'}" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${isH ? '5 3' : 'none'}"/>
+          <path d="M${kneeX - 8},${kneeY - 12} Q${(kneeX + ankX)/2 - 16},${(kneeY + ankY)/2} ${ankX - 10},${ankY + 2}" fill="none" stroke="${isH ? 'var(--error)' : 'var(--success)'}" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${isH ? '5 3' : 'none'}"/>
+          <circle cx="${kneeX - 7}" cy="${kneeY + 2}" r="${isH ? 13 : 9}" fill="${isH ? 'var(--error)' : 'var(--success)'}" fill-opacity="0.28" stroke="${isH ? 'var(--error)' : 'var(--success)'}" stroke-width="2"/>
+          ${isH ? `
+            <line x1="238" y1="128" x2="198" y2="128" stroke="var(--warning)" stroke-width="3.5"/><polygon points="191,128 202,122 202,134" fill="var(--warning)"/>
+            <text x="150" y="78" text-anchor="end" fill="var(--error)" font-size="12" font-weight="700">① 膕繩肌（被拉長硬撐）</text>
+            <text x="152" y="128" text-anchor="end" fill="var(--error)" font-size="12" font-weight="700">② 膕肌＋後關節囊（過拉）</text>
+            <text x="158" y="176" text-anchor="end" fill="var(--error)" font-size="12" font-weight="700">③ 腓腸肌上端（易抽筋）</text>
+            <text x="246" y="54" fill="var(--warning)" font-size="12" font-weight="700">骨盆易前傾 ↘</text>
+            <text x="246" y="96" fill="var(--warning)" font-size="12" font-weight="700">重心線落膝前</text>
+            <text x="246" y="114" fill="var(--warning)" font-size="12" font-weight="700">被動往後推鎖 ←</text>
+            <text x="246" y="188" fill="var(--muted-foreground)" font-size="12">踝背屈緊 → 小腿難前移</text>
+          ` : `
+            <text x="172" y="88" text-anchor="end" fill="var(--success)" font-size="12" font-weight="700">膕繩肌＆臀肌協同穩住</text>
+            <text x="172" y="132" text-anchor="end" fill="var(--success)" font-size="12" font-weight="700">膕肌＆後關節囊卸壓 ✓</text>
+            <text x="172" y="176" text-anchor="end" fill="var(--success)" font-size="12" font-weight="700">小腿後側張力平衡</text>
+            <text x="246" y="54" fill="var(--success)" font-size="12" font-weight="700">骨盆中立 ✓</text>
+            <text x="246" y="128" fill="var(--primary)" font-size="12" font-weight="700">股骨－脛骨垂直承重</text>
+            <text x="246" y="188" fill="var(--success)" font-size="12" font-weight="700">重心穩落足中 ✓</text>
+          `}
+        </svg>
+      `;
+    }
+
+    function svgTripodFoot() {
+      const ok = st.tripodMode === 'tripod';
+      return `
+        <svg viewBox="0 0 430 192" class="w-full h-auto block">
+          <text x="215" y="18" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="700">右腳足底承重俯視（DNS 足底三點支架 Tripod Foot）</text>
+          <!-- Right Foot Footprint (Big toe on Left/Medial, Pinky on Right/Lateral) -->
+          <path d="M188,168 C166,168 158,144 162,114 C164,86 156,56 172,40 C190,26 236,36 250,62 C260,86 248,124 238,148 C230,164 212,168 188,168 Z" fill="var(--secondary)" stroke="${ok ? 'var(--success)' : 'var(--error)'}" stroke-width="2.2"/>
+          ${ok ? `
+            <!-- Balanced Tripod Triangle -->
+            <polygon points="178,64 234,74 202,150" fill="var(--success)" fill-opacity="0.22" stroke="var(--success)" stroke-width="2.5"/>
+            <circle cx="178" cy="64" r="8" fill="var(--success)"/>
+            <circle cx="234" cy="74" r="8" fill="var(--success)"/>
+            <circle cx="202" cy="150" r="8" fill="var(--success)"/>
+            <text x="150" y="64" text-anchor="end" fill="var(--success)" font-size="12" font-weight="700">① 大拇趾球踩穩</text>
+            <text x="262" y="76" fill="var(--success)" font-size="12" font-weight="700">② 小趾球踩穩</text>
+            <text x="262" y="152" fill="var(--success)" font-size="12" font-weight="700">③ 腳跟中心承重</text>
+            <text x="150" y="116" text-anchor="end" fill="var(--primary)" font-size="12" font-weight="700">內側足弓自然撐起</text>
+            <text x="215" y="184" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">✓ 三點平均踩地 → 往上帶動膝蓋微鬆解鎖、不掛關節</text>
+          ` : `
+            <!-- Collapsed / Heel-Heavy + Hallux Valgus Roll-off -->
+            <circle cx="202" cy="150" r="14" fill="var(--error)" fill-opacity="0.35" stroke="var(--error)" stroke-width="2.5"/>
+            <path d="M174,64 Q162,48 186,42" fill="none" stroke="var(--warning)" stroke-width="3.5" stroke-dasharray="4 3"/>
+            <text x="150" y="64" text-anchor="end" fill="var(--warning)" font-size="12" font-weight="700">大拇趾抓地不足／偏斜</text>
+            <text x="150" y="114" text-anchor="end" fill="var(--error)" font-size="12" font-weight="700">足弓塌陷或前足撐不住</text>
+            <text x="262" y="152" fill="var(--error)" font-size="12" font-weight="700">重心退回死壓腳跟 ⚠</text>
+            <text x="215" y="184" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">⚠ 前足失穩、重心倒向腳跟 → 最容易把膝蓋往後甩鎖死（超伸）</text>
+          `}
+        </svg>
+      `;
+    }
+
+    const KNEE_RELIEF = [
+      {
+        tab: '1. 墊枕減壓',
+        title: '仰躺膝下墊捲枕（2 分鐘）',
+        tip: '膝蓋下方墊捲毛巾維持 15°–20° 微彎，做 6–8 次慢深吐氣，先解除膝後關節囊的緊繃保護。',
+        svg: `<svg viewBox="0 0 420 185" class="w-full h-auto block">
+          <line x1="20" y1="150" x2="400" y2="150" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="64" cy="128" r="15" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="82" y1="136" x2="188" y2="138" stroke="var(--secondary)" stroke-width="20" stroke-linecap="round"/>
+          <ellipse cx="268" cy="134" rx="26" ry="16" fill="var(--primary)" fill-opacity="0.25" stroke="var(--primary)" stroke-width="2.2"/>
+          <text x="268" y="139" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">捲枕</text>
+          <polyline points="190,138 268,108 352,142" fill="none" stroke="var(--success)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="352" y1="142" x2="362" y2="120" stroke="var(--muted-foreground)" stroke-width="8" stroke-linecap="round"/>
+          <text x="268" y="84" text-anchor="middle" fill="var(--success)" font-size="12.5" font-weight="700">膝微彎 15°–20°（不鎖死）</text>
+          <text x="210" y="174" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">膝後關節囊與膕肌立刻卸除拉扯張力</text>
+        </svg>`
+      },
+      {
+        tab: '2. 安全放鬆區',
+        title: '鬆「大腿前＋小腿下段」・嚴禁壓膝窩',
+        tip: '只輕滾大腿前側中段與小腿肚中下段（力道 3–4/10）；若正在抽筋或尖銳痛先跳過滾筒改溫敷 10 分鐘。',
+        svg: `<svg viewBox="0 0 420 185" class="w-full h-auto block">
+          <path d="M40,76 C95,60 155,64 210,78 C265,68 320,76 372,92 L372,118 C320,132 265,132 210,114 C155,122 95,126 40,112 Z" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <rect x="66" y="54" width="96" height="24" rx="12" fill="var(--success)" fill-opacity="0.25" stroke="var(--success)" stroke-width="2"/>
+          <text x="114" y="44" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">✓ 大腿前側中段 45s</text>
+          <rect x="262" y="110" width="92" height="24" rx="12" fill="var(--success)" fill-opacity="0.25" stroke="var(--success)" stroke-width="2"/>
+          <text x="308" y="152" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">✓ 小腿肚中下段 45s</text>
+          <circle cx="210" cy="114" r="22" fill="var(--error)" fill-opacity="0.24" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <text x="210" y="119" text-anchor="middle" fill="var(--error)" font-size="14" font-weight="800">✕</text>
+          <text x="210" y="174" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">⚠️ 膝窩正後方 5cm 嚴禁硬壓（血管與脛神經）</text>
+        </svg>`
+      },
+      {
+        tab: '3. 足跟滑動',
+        title: '仰躺足跟無痛滑動（12–15 次）',
+        tip: '腳跟貼床慢慢彎進來、再滑回「微彎就停」（不要完全打直鎖死），促進關節液循環降緊繃。',
+        svg: `<svg viewBox="0 0 420 185" class="w-full h-auto block">
+          <line x1="20" y1="150" x2="400" y2="150" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="58" cy="128" r="15" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="76" y1="136" x2="176" y2="138" stroke="var(--secondary)" stroke-width="20" stroke-linecap="round"/>
+          <polyline points="178,138 234,78 276,142" fill="none" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" stroke-dasharray="6 6"/>
+          <polyline points="178,138 264,110 350,142" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="278" y1="168" x2="352" y2="168" stroke="var(--warning)" stroke-width="3"/>
+          <text x="315" y="181" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">← 貼床來回慢滑 →</text>
+          <text x="336" y="96" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">伸回「微彎」就停！</text>
+        </svg>`
+      },
+      {
+        tab: '4. 微彎等長',
+        title: '微彎 35° 等長壓床（6–10 秒 × 5 次）',
+        tip: '膝彎約 35°，腳跟輕往下壓床往屁股微勾（僅 30% 輕力、不抽筋）→ 慢吐氣放軟，安撫過勞腿後與膕肌。',
+        svg: `<svg viewBox="0 0 420 185" class="w-full h-auto block">
+          <line x1="20" y1="150" x2="400" y2="150" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="62" cy="128" r="15" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="80" y1="136" x2="182" y2="138" stroke="var(--secondary)" stroke-width="20" stroke-linecap="round"/>
+          <polyline points="184,138 252,86 318,142" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="194" y1="140" x2="256" y2="96" stroke="var(--success)" stroke-width="5" stroke-dasharray="5 3"/>
+          <line x1="318" y1="146" x2="288" y2="168" stroke="var(--warning)" stroke-width="3.5"/>
+          <text x="252" y="70" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700">膝彎 35°（30% 輕力壓勾）</text>
+          <text x="210" y="178" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">輕作功後吐氣放軟 → 神經主動降張力</text>
+        </svg>`
+      },
+      {
+        tab: '5. 站姿解鎖',
+        title: '單腳微彎刷牙法＋站姿解鎖 2°–5°',
+        tip: '刷牙時單腳微彎站各 1 分鐘（足底三點踩穩），平常站立別靠「掛關節」往後鎖死！',
+        svg: `<svg viewBox="0 0 420 185" class="w-full h-auto block">
+          <text x="108" y="22" text-anchor="middle" fill="var(--error)" font-size="12.5" font-weight="700">✕ 掛關節往後鎖死</text>
+          <polyline points="110,40 96,98 110,156" fill="none" stroke="var(--error)" stroke-width="12" stroke-linecap="round"/>
+          <line x1="106" y1="158" x2="136" y2="158" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+          <line x1="210" y1="18" x2="210" y2="170" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="312" y="22" text-anchor="middle" fill="var(--success)" font-size="12.5" font-weight="700">✓ 微鬆 2°–5° ＋ 足底三點</text>
+          <polyline points="308,40 316,98 308,156" fill="none" stroke="var(--success)" stroke-width="12" stroke-linecap="round"/>
+          <line x1="304" y1="158" x2="334" y2="158" stroke="var(--muted-foreground)" stroke-width="7" stroke-linecap="round"/>
+          <text x="210" y="178" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">改掉偷懶掛關節：刷牙・排隊時 3 秒重開機！</text>
+        </svg>`
+      }
+    ];
+
+    const NEURO_MOVES = [
+      {
+        tab: '1. 鬆膝後（輕勾）',
+        title: '膝後緊 → 微彎 35° 輕勾 6 秒再放軟',
+        badge: '收縮後放鬆',
+        tip: '膝微彎 35°，腳跟輕壓床往屁股微勾（30% 輕力、不抽筋）停 6 秒 → 慢吐氣全放軟 × 5 次。',
+        render: (on) => `<svg viewBox="0 0 420 205" class="w-full h-auto block">
+          <rect x="12" y="10" width="128" height="24" rx="12" fill="${on ? 'var(--warning)' : 'var(--success)'}" fill-opacity="0.22" stroke="${on ? 'var(--warning)' : 'var(--success)'}" stroke-width="1.5"/>
+          <text x="76" y="26" text-anchor="middle" fill="${on ? 'var(--warning)' : 'var(--success)'}" font-size="12" font-weight="700">${on ? '⚡ 輕力壓勾 6 秒' : '😮‍💨 吐氣完全放軟'}</text>
+          <line x1="20" y1="168" x2="400" y2="168" stroke="var(--border)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="62" cy="144" r="15" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="80" y1="152" x2="180" y2="154" stroke="var(--secondary)" stroke-width="20" stroke-linecap="round"/>
+          <polyline points="182,154 252,102 320,158" fill="none" stroke="${on ? 'var(--primary)' : 'var(--success)'}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="320" y1="158" x2="332" y2="136" stroke="var(--muted-foreground)" stroke-width="8" stroke-linecap="round"/>
+          ${on ? `<line x1="194" y1="156" x2="255" y2="112" stroke="var(--warning)" stroke-width="6" stroke-dasharray="6 4"/><line x1="320" y1="164" x2="288" y2="184" stroke="var(--warning)" stroke-width="3.5"/><polygon points="282,187 294,187 288,177" fill="var(--warning)"/><text x="308" y="198" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">腳跟輕壓＋微往後勾（30%力）</text>`
+               : `<circle cx="252" cy="112" r="22" fill="var(--success)" fill-opacity="0.2" stroke="var(--success)" stroke-width="2" stroke-dasharray="4 3"/><text x="252" y="196" text-anchor="middle" fill="var(--success)" font-size="12.5" font-weight="700">✓ 神經收到「安全」訊號 → 膝後降張力</text>`}
+          <text x="252" y="84" text-anchor="middle" fill="var(--foreground)" font-size="12.5" font-weight="700">膝微彎 35°（不打直）</text>
+        </svg>`
+      },
+      {
+        tab: '2. 鬆小腿（勾腳尖）',
+        title: '小腿／腳踝緊 → 末端主動「勾腳尖」',
+        badge: '交互抑制',
+        tip: '弓箭步腳跟貼地推到微緊末端，主動用力把腳尖往上勾（前側脛前肌出力）停 5 秒 → 吐氣再前滑 × 6 次。',
+        render: (on) => `<svg viewBox="0 0 420 205" class="w-full h-auto block">
+          <rect x="12" y="10" width="142" height="24" rx="12" fill="${on ? 'var(--warning)' : 'var(--success)'}" fill-opacity="0.22" stroke="${on ? 'var(--warning)' : 'var(--success)'}" stroke-width="1.5"/>
+          <text x="83" y="26" text-anchor="middle" fill="${on ? 'var(--warning)' : 'var(--success)'}" font-size="12" font-weight="700">${on ? '⚡ 主動勾腳尖 5 秒' : '→ 吐氣膝更順前滑'}</text>
+          <line x1="336" y1="24" x2="336" y2="174" stroke="var(--border)" stroke-width="6"/>
+          <line x1="56" y1="174" x2="354" y2="174" stroke="var(--border)" stroke-width="4"/>
+          <text x="352" y="84" fill="var(--muted-foreground)" font-size="12" font-weight="700">牆</text>
+          <path d="M168,166 L256,166" stroke="var(--muted-foreground)" stroke-width="14" stroke-linecap="round"/>
+          <line x1="186" y1="162" x2="${on ? '266' : '288'}" y2="76" stroke="${on ? 'var(--primary)' : 'var(--success)'}" stroke-width="16" stroke-linecap="round"/>
+          <circle cx="${on ? '266' : '288'}" cy="76" r="8" fill="${on ? 'var(--primary)' : 'var(--success)'}"/>
+          ${on ? `<line x1="202" y1="146" x2="256" y2="90" stroke="var(--warning)" stroke-width="6" stroke-dasharray="5 3"/><line x1="252" y1="158" x2="252" y2="124" stroke="var(--warning)" stroke-width="3.5"/><polygon points="252,118 246,129 258,129" fill="var(--warning)"/><text x="150" y="96" text-anchor="middle" fill="var(--warning)" font-size="12.5" font-weight="700">前側脛前肌用力</text><text x="278" y="148" fill="var(--warning)" font-size="12" font-weight="700">勾腳尖↑</text>`
+               : `<line x1="274" y1="60" x2="322" y2="60" stroke="var(--success)" stroke-width="3.5"/><polygon points="328,60 317,54 317,66" fill="var(--success)"/><text x="154" y="114" text-anchor="middle" fill="var(--success)" font-size="12.5" font-weight="700">小腿後側張力下降！</text>`}
+          <text x="212" y="196" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">腳跟全程貼地（啟動前側 → 降低後側緊繃）</text>
+        </svg>`
+      },
+      {
+        tab: '3. 鬆肩頸（推前鋸）',
+        title: '肩頸上斜方緊 → 前臂推牆下沉啟動前鋸肌',
+        badge: '以推代揉',
+        tip: '面牆前臂貼牆，慢吐氣時手肘輕往前推牆＋微微下沉（腋下側邊微痠、脖子放軟）維持 5 次深呼吸。',
+        render: (on) => `<svg viewBox="0 0 420 205" class="w-full h-auto block">
+          <rect x="12" y="10" width="150" height="24" rx="12" fill="${on ? 'var(--warning)' : 'var(--success)'}" fill-opacity="0.22" stroke="${on ? 'var(--warning)' : 'var(--success)'}" stroke-width="1.5"/>
+          <text x="87" y="26" text-anchor="middle" fill="${on ? 'var(--warning)' : 'var(--success)'}" font-size="12" font-weight="700">${on ? '⚡ 吐氣推牆＋沉肩' : '😮‍💨 脖子肩膀放鬆'}</text>
+          <line x1="308" y1="22" x2="308" y2="188" stroke="var(--border)" stroke-width="6"/>
+          <circle cx="204" cy="54" r="15" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="202" y1="72" x2="202" y2="168" stroke="var(--secondary)" stroke-width="24" stroke-linecap="round"/>
+          <line x1="206" y1="${on ? '90' : '82'}" x2="296" y2="${on ? '104' : '96'}" stroke="var(--primary)" stroke-width="12" stroke-linecap="round"/>
+          <line x1="296" y1="${on ? '104' : '96'}" x2="296" y2="${on ? '48' : '40'}" stroke="var(--primary)" stroke-width="12" stroke-linecap="round"/>
+          ${on ? `<line x1="252" y1="104" x2="286" y2="104" stroke="var(--warning)" stroke-width="3.5"/><polygon points="292,104 282,98 282,110" fill="var(--warning)"/><line x1="180" y1="68" x2="180" y2="96" stroke="var(--success)" stroke-width="3.5"/><polygon points="180,102 174,92 186,92" fill="var(--success)"/><ellipse cx="216" cy="116" rx="12" ry="18" fill="var(--warning)" fill-opacity="0.35" stroke="var(--warning)" stroke-width="2"/><text x="112" y="88" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">肩頸下沉放鬆 ↓</text><text x="122" y="128" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">腋下前鋸肌微出力</text><text x="358" y="106" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">前臂推牆→</text>`
+               : `<circle cx="196" cy="76" r="16" fill="var(--success)" fill-opacity="0.22" stroke="var(--success)" stroke-width="2" stroke-dasharray="4 3"/><text x="112" y="84" text-anchor="middle" fill="var(--success)" font-size="12.5" font-weight="700">✓ 上斜方解除代償</text><text x="118" y="114" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">手肘可順勢小幅上滑</text>`}
+          <text x="210" y="196" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">啟動腋下前鋸肌 → 降低上斜方肌聳肩代償</text>
+        </svg>`
+      },
+      {
+        tab: '4. 鬆腰髖（吐氣夾臀）',
+        title: '腰部／髖前緊 → 慢吐氣收肋＋夾臀微後傾',
+        badge: '核心解鎖',
+        tip: '半跪姿先慢吐氣收平肋骨、夾緊後側屁股（骨盆微後傾）再輕往前移 2–3cm，不折腰安全開髖前側。',
+        render: (on) => `<svg viewBox="0 0 420 205" class="w-full h-auto block">
+          <rect x="12" y="10" width="150" height="24" rx="12" fill="${on ? 'var(--warning)' : 'var(--success)'}" fill-opacity="0.22" stroke="${on ? 'var(--warning)' : 'var(--success)'}" stroke-width="1.5"/>
+          <text x="87" y="26" text-anchor="middle" fill="${on ? 'var(--warning)' : 'var(--success)'}" font-size="12" font-weight="700">${on ? '⚡ 慢吐收肋＋夾屁股' : '✓ 髖前側安全拉開'}</text>
+          <line x1="36" y1="174" x2="384" y2="174" stroke="var(--border)" stroke-width="4"/>
+          <circle cx="${on ? '208' : '220'}" cy="44" r="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <line x1="${on ? '206' : '218'}" y1="62" x2="${on ? '204' : '216'}" y2="116" stroke="var(--secondary)" stroke-width="22" stroke-linecap="round"/>
+          <polyline points="${on ? '202' : '214'},118 192,168 134,168" fill="none" stroke="var(--primary)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="${on ? '208' : '220'},118 274,118 274,168" fill="none" stroke="var(--muted-foreground)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          ${on ? `<circle cx="192" cy="116" r="12" fill="var(--warning)" fill-opacity="0.35" stroke="var(--warning)" stroke-width="2"/><line x1="224" y1="74" x2="224" y2="100" stroke="var(--warning)" stroke-width="3"/><polygon points="224,105 219,96 229,96" fill="var(--warning)"/><text x="122" y="118" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">① 後側夾臀！</text><text x="294" y="84" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">② 吐氣肋骨下收 ↓</text>`
+               : `<line x1="214" y1="118" x2="196" y2="162" stroke="var(--success)" stroke-width="6" stroke-dasharray="5 3"/><line x1="232" y1="96" x2="262" y2="96" stroke="var(--success)" stroke-width="3.2"/><polygon points="268,96 258,90 258,102" fill="var(--success)"/><text x="326" y="100" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">微前移 2–3cm →</text><text x="116" y="138" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">髖前側溫和打開</text>`}
+          <text x="210" y="196" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">啟動臀肌＆核心 → 腰不代償折起、髖前較容易放開張力</text>
+        </svg>`
+      }
+    ];
+
+    function svgReleaseSwitch() {
+      const step = st.releaseStep;
+      return `
+        <svg viewBox="0 0 430 198" class="w-full h-auto block">
+          <text x="215" y="18" text-anchor="middle" fill="var(--foreground)" font-size="12.5" font-weight="700">對「重壓反而更緊」體質：靠「先溫和收縮 → 再慢吐氣降張力」最有效</text>
+          <rect x="10" y="32" width="130" height="142" rx="10" fill="${step===0 ? 'var(--primary)' : 'var(--background)'}" fill-opacity="${step===0 ? '0.16' : '1'}" stroke="${step===0 ? 'var(--primary)' : 'var(--border)'}" stroke-width="${step===0 ? '2.2' : '1.5'}"/>
+          <text x="75" y="54" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="700">① 先降警覺</text>
+          <text x="75" y="80" text-anchor="middle" font-size="20">🌡️</text>
+          <text x="75" y="106" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">不咬牙・不痛壓</text>
+          <text x="75" y="126" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">力道 3–4/10 能聊天</text>
+          <text x="75" y="144" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">或改溫敷＋墊枕</text>
+          <text x="75" y="164" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="700">臉與下巴先放軟</text>
+
+          <rect x="150" y="32" width="130" height="142" rx="10" fill="${step===1 ? 'var(--warning)' : 'var(--background)'}" fill-opacity="${step===1 ? '0.16' : '1'}" stroke="${step===1 ? 'var(--warning)' : 'var(--border)'}" stroke-width="${step===1 ? '2.2' : '1.5'}"/>
+          <text x="215" y="54" text-anchor="middle" fill="var(--warning)" font-size="12.5" font-weight="700">② 輕輕收一下</text>
+          <text x="215" y="80" text-anchor="middle" font-size="20">⚡</text>
+          <text x="215" y="106" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">30% 輕力停 5 秒</text>
+          <text x="215" y="126" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">微彎輕勾／勾腳尖</text>
+          <text x="215" y="144" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">或啟動對側拮抗肌</text>
+          <text x="215" y="164" text-anchor="middle" fill="var(--warning)" font-size="11.5" font-weight="700">抓到肌肉的開關</text>
+
+          <rect x="290" y="32" width="130" height="142" rx="10" fill="${step===2 ? 'var(--success)' : 'var(--background)'}" fill-opacity="${step===2 ? '0.16' : '1'}" stroke="${step===2 ? 'var(--success)' : 'var(--border)'}" stroke-width="${step===2 ? '2.2' : '1.5'}"/>
+          <text x="355" y="54" text-anchor="middle" fill="var(--success)" font-size="12.5" font-weight="700">③ 吐氣沉下去</text>
+          <text x="355" y="80" text-anchor="middle" font-size="20">😮‍💨</text>
+          <text x="355" y="106" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">慢吐氣 6 秒放掉</text>
+          <text x="355" y="126" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">想像腿像濕毛巾</text>
+          <text x="355" y="144" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">重重沉進床墊裡</text>
+          <text x="355" y="164" text-anchor="middle" fill="var(--success)" font-size="11.5" font-weight="700">✓ 真正降張力</text>
+
+          <text x="215" y="191" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5">重點：放鬆發生在「吐氣放掉的 6 秒」，接著立刻動 5 下幫大腦存檔！</text>
+        </svg>
+      `;
+    }
+
+    const MONTH_MENUS = {
+      A: {
+        title: 'Menu A｜下肢＆腳踝專修（週一、週四｜12–15 分鐘）',
+        items: [
+          ['1. 腳踝獨立畫圓（Ankle CARs）', '坐姿固定小腿不動，腳掌慢畫最大圓（背屈→內翻→蹠屈→外翻）× 5 圈／方向'],
+          ['2. 弓箭步踝背屈前推', '腳跟貼地、膝對準第 2–3 腳趾前推停 3 秒 × 10 次／側（第 2 週末端加主動勾腳尖 5 秒）'],
+          ['3. 微屈膝慢放提踵', '站階梯邊緣微彎膝，3 秒慢放到微緊底端停 2 秒再起 × 10 下（鎖住新活動度）'],
+          ['4. 90/90 坐姿髖內外旋轉換', '雙腳前後各 90° 左右慢翻轉換 × 8 趟（手可輕撐輔助）'],
+          ['5. 半跪姿夾臀髖屈伸展', '吐氣收肋＋夾緊後側屁股再微前移 2–3cm，30 秒 × 2 組／側'],
+          ['6. 膝微彎 35° 等長壓床輕勾', '30% 輕力停 6 秒再慢吐放軟 × 5 次（保護膝後、不硬拉腿後）']
+        ]
+      },
+      B: {
+        title: 'Menu B｜上肢＆肩胛專修（週二、週五｜12–15 分鐘）',
+        items: [
+          ['1. 肩胛 4 向畫圓（Scapular CARs）', '手臂打直貼身側，肩胛慢做「上提→後夾→下壓→前推」大圓 × 5 圈／方向'],
+          ['2. 四足跪肩胛推撐（Scapular Push-up）', '手肘伸直不彎，只做胸口微沉（肩胛夾）→ 推撐圓上背（前鋸肌出力）× 12 下'],
+          ['3. 滾筒胸椎伸展 ＋ 側躺開書旋轉', '胸椎後開 8 次 ＋ 側躺鎖骨盆開胸旋轉 8 次／側（先開肩胛滑道）'],
+          ['4. 背靠牆牆天使（Wall Slides）', '下肋微收、手腕貼牆慢往上滑，感受肩胛下角往腋下轉出去 × 10 下（若下背拱離牆或手腕貼不到，改做面對牆前臂上滑更安全）'],
+          ['5. 跪姿椅子闊背伸展 ＋ 俯臥 Y 抬手', '闊背 30 秒 × 2 組 → 俯臥拇指朝上慢抬 Y 字停 2 秒 × 8 下'],
+          ['6. 四足跪手腕背屈溫和前移', '掌根貼地前後微移重心 × 10 次（保護前架／撐地手腕）']
+        ]
+      },
+      C: {
+        title: 'Menu C｜中軸・DNS 呼吸・全身 CARs（週三｜10–12 分鐘）',
+        items: [
+          ['1. 90/90 仰躺 4-6-2 活塞呼吸', '腳架椅上，吸氣 4 秒撐開側下肋 → 慢吐 6 秒收平肋骨 → 停 2 秒 × 6 次'],
+          ['2. 頸部微收下巴 ＋ 慢速頸部 CARs', '水平微收下巴後無痛慢畫圓（不猛後仰夾後頸）× 3 圈／方向'],
+          ['3. 分段貓牛式（全脊椎逐節控制）', '從尾椎逐節捲動到上背再逐節打開 × 8 趟'],
+          ['4. 坐姿坐骨神經溫和滑動', '伸腳微仰頭、收腿輕低頭（一鬆一緊不硬拉）× 10 次／側（全程應零電麻刺痛；若出現下肢放射麻痛請立刻停止）'],
+          ['5. 慢速臀橋（足底三點踩穩）', '先吐氣收肋再夾臀抬起停 3 秒 × 10 下 × 2 組']
+        ]
+      },
+      D: {
+        title: 'Menu D｜全身動力鏈整合（週六｜15 分鐘；週日主動恢復）',
+        items: [
+          ['1. 世界最偉大伸展', '弓箭步＋手肘下探＋開胸旋轉 × 5 次／側（腳踝・髖・胸椎一次串聯）'],
+          ['2. 扶柱深蹲底姿移重心', '蹲到無痛低點手輕拉深蹲架，左右壓腳踝＋胸口挺直，45 秒 × 2 組'],
+          ['3. 木棍／彈力帶過頭繞肩', '寬握保持肋骨不翹起慢繞過頭 × 10 次'],
+          ['4. 空木棍過頭深蹲（OHS 整合）', '3 秒慢下、底停 2 秒維持 360° 核心撐壓再起 × 6 下 × 2 組']
+        ]
+      }
+    };
+
+    const CARS_JOINTS = [
+      {
+        id: 'neck', icon: '🦒', name: '頸椎', en: 'Cervical CARs', lesson: 'neck',
+        setup: '站或坐姿，雙手輕握拳微繃軀幹（輻射張力 20–30%），鎖住肩膀與胸口不動。',
+        dose: '每方向 2–3 圈｜1 圈約 10 秒',
+        avoid: '肩膀跟著聳起、胸椎一起旋轉，或頭猛往後仰夾壓後頸。',
+        redFlag: '若出現頭暈、手麻或後頸尖銳夾痛，請縮小幅度或立即停止。',
+        steps: [
+          { t: '① 下巴收向胸口（屈曲）', d: '先水平微收下巴，再慢慢低頭讓下巴貼近胸骨。' },
+          { t: '② 下巴沿鎖骨刮向側邊（旋轉）', d: '維持低頭角度，下巴貼著鎖骨慢慢轉向右肩。' },
+          { t: '③ 耳朵微傾同側肩＋斜上看（側彎＋微伸展）', d: '右耳輕靠右肩，鼻尖畫小弧往上繞（絕不猛折後頸）。' },
+          { t: '④ 繞向對側鎖骨回正中', d: '平順過渡到左肩、下巴再沿左鎖骨刮回胸口，換反向。' }
+        ]
+      },
+      {
+        id: 'scapula', icon: '🪽', name: '肩胛骨', en: 'Scapular CARs', lesson: 'shoulder',
+        setup: '站姿雙手直臂貼身側（或前平舉），手肘全程打直鎖定、肋骨收平不挺腰。',
+        dose: '每方向 4–5 圈｜1 圈約 8–10 秒',
+        avoid: '彎曲手肘借力、用挺腰假裝肩胛後夾，或頭往前伸（烏龜頸）。',
+        redFlag: '若肩膀前側出現銳痛夾擠，改雙手輕鬆垂放身側小幅慢做。',
+        steps: [
+          { t: '① 垂直上提（Elevation）', d: '手肘伸直不動，肩胛順著肋骨垂直往上聳向耳朵。' },
+          { t: '② 往脊椎後收夾緊（Retraction）', d: '在高點把兩片肩胛往背後中線夾近，胸口不往前頂。' },
+          { t: '③ 往褲袋方向下壓（Depression）', d: '維持後夾感，把肩胛用力往下插進後褲袋、拉長脖子。' },
+          { t: '④ 沿肋骨往前推遠（Protraction）', d: '順著底部把肩胛往前推開（啟動腋下前鋸肌），再往上接回。' }
+        ]
+      },
+      {
+        id: 'shoulder', icon: '💪', name: '肩關節', en: 'Glenohumeral CARs', lesson: 'shoulder',
+        setup: '單側站姿（或側躺），另一手握拳微出力穩住核心，下肋微收不外翻。',
+        dose: '單側每方向 2–3 圈｜1 圈約 12 秒',
+        avoid: '舉手過頭時腰椎反折掀肋骨，或身體往對側歪斜偷角度。',
+        redFlag: '過頭若感覺肩峰頂端尖銳夾痛，請將畫圓軌跡稍微往前傾 20° 繞過。',
+        steps: [
+          { t: '① 維持外旋橫跨胸前上舉（屈曲）', d: '手肘打直、維持肩外旋（掌心朝前／小指側領航、二頭肌朝耳）橫跨胸前上舉到耳側極限（肋骨不翹）。' },
+          { t: '② 頂點卡住時主動內旋（Internal Rotation）', d: '到達最高點後，整隻手臂主動往內轉（二頭肌轉向前、掌心朝外）。' },
+          { t: '③ 持續內旋往後畫大圓（伸展）', d: '像在蜂蜜裡推開阻力往後劃圓，最後手背輕貼大腿外側。' },
+          { t: '④ 原路反轉（伸展→外旋→回前）', d: '手背先往後推到極限→卡住時主動外旋掌心翻開→過頭回原位。' }
+        ]
+      },
+      {
+        id: 'thoracic', icon: '🌀', name: '胸椎', en: 'Thoracic Spine CARs', lesson: 'thoracic',
+        setup: '坐姿雙膝夾瑜珈磚／滾筒鎖死骨盆，雙手抱胸，腰椎保持穩定只動上背。',
+        dose: '每方向 2–3 圈｜1 圈約 10–12 秒',
+        avoid: '骨盆跟著左右扭轉、用腰椎往後折代替胸椎打開、或聳肩帶動。',
+        redFlag: '下背若出現擠壓痛，代表腰椎參與過多，請縮小後仰幅度。',
+        steps: [
+          { t: '① 上背捲曲（胸椎屈曲）', d: '吐氣把胸骨往肚臍方向微捲，只彎上背、腰臀不動。' },
+          { t: '② 胸口水平向右旋轉（Rotation）', d: '維持捲曲高度，把整個胸廓往右側轉到自然停點。' },
+          { t: '③ 右側彎＋斜上開胸（側彎＋微伸展）', d: '右肩微沉向同側骨盆，胸口像探照燈往斜上方平順展開。' },
+          { t: '④ 繞向左側旋轉再捲回正中', d: '胸口平順掃向左側後再低捲回正中，換反方向。' }
+        ]
+      },
+      {
+        id: 'hip', icon: '🦵', name: '髖關節', en: 'Hip CARs', lesson: 'pelvis_hip',
+        setup: '扶牆站姿（或四足跪），支撐腳微鬆 2°–5°＋足底三點踩穩（嚴禁膝超伸鎖死！）。',
+        dose: '每側每方向 3 圈｜1 圈約 10–12 秒',
+        avoid: '支撐腳膝蓋往後鎖死、骨盆跟著翻起、或腿往後送時狂折下背。',
+        redFlag: '鼠蹊部前側若出現銳利夾痛，先減小屈髖高度，避開夾擠角。',
+        steps: [
+          { t: '① 微外旋屈膝上提（髖屈曲）', d: '核心穩住，將屈曲 90° 的大腿先微外旋（小腿略向內收）再平順抬高到不圓背的最高點。' },
+          { t: '② 膝蓋往側邊開門（髖外展）', d: '骨盆保持朝前水平，把膝蓋往外側打開（注意身體不歪）。' },
+          { t: '③ 腳跟往後上抬＋膝往後送（內旋→伸展）', d: '膝蓋高度先穩住，把小腿往後上轉（內旋）再順勢伸髖往後劃圓。' },
+          { t: '④ 雙膝併攏再原路反轉', d: '膝蓋垂直收回併攏，再由後伸→外展→屈曲反方向轉回。' }
+        ]
+      },
+      {
+        id: 'knee', icon: '⚙️', name: '膝（脛骨）', en: 'Knee / Tibial CARs', lesson: 'knee_thigh',
+        setup: '坐姿雙手環抱大腿後側固定股骨（膝彎 90°），腳尖勾起固定腳踝不亂翻。',
+        dose: '每側來回 5–6 趟｜慢控無痛',
+        avoid: '只靠腳踝左右翻動假裝在轉（眼睛要盯著膝蓋下方的「脛骨粗隆」有轉動！）。',
+        redFlag: '伸直端請保留 20°–30° 微彎（避開螺旋歸位鎖定區、保留旋轉空間且絕不超伸）；若膝內關節線刺痛立即停止。',
+        steps: [
+          { t: '① 鎖定大腿與腳踝', d: '雙手抱緊大腿後側防股骨轉動，腳背微勾鎖住腳踝。' },
+          { t: '② 主動脛骨外旋（小腿往外轉）', d: '盯著脛骨粗隆往外側轉到底（感受到大腿後外側微出力）。' },
+          { t: '③ 維持外旋緩慢伸膝至微彎', d: '保持小腿外旋角度慢慢往上伸展，留 20°–30° 微彎就停（避開終端鎖定區）！' },
+          { t: '④ 高點切換脛骨內旋再彎回', d: '將脛骨粗隆轉向內側，維持內旋感慢慢屈膝收回，反覆循環。' }
+        ]
+      },
+      {
+        id: 'ankle', icon: '🦶', name: '腳踝', en: 'Ankle CARs', lesson: 'ankle_calf',
+        setup: '坐姿雙手抱住小腿脛骨（固定小腿骨完全不旋轉！），只讓距骨下與踝關節畫圓。',
+        dose: '每側每方向 5 圈｜1 圈約 8 秒',
+        avoid: '整支小腿跟著左右旋轉偷吃步，或只用力蜷縮腳趾頭。',
+        redFlag: '舊扭傷處若外側有尖銳拉扯感，先縮小內翻角度在無痛範圍慢畫。',
+        steps: [
+          { t: '① 極限勾腳背（背屈 Dorsiflexion）', d: '小腿完全固定，用前側脛前肌把腳背盡量往小腿前側勾高。' },
+          { t: '② 腳掌往內收（內翻 Inversion）', d: '維持高點慢慢把腳底板轉向內側，像用大拇趾畫高弧。' },
+          { t: '③ 腳尖往下踩遠（蹠屈 Plantarflexion）', d: '順勢往下把腳背繃長踩到最遠，感受小腿與足底控制。' },
+          { t: '④ 腳掌往外撇（外翻 Eversion）再勾回', d: '沿底部把小趾側往外上方提起（啟動腓骨肌），順勢勾回起點。' }
+        ]
+      }
+    ];
+
+    function svgCarsJoint(j, step) {
+      const s = step;
+      const pCols = ['var(--primary)', 'var(--warning)', 'var(--success)', '#c084fc'];
+      const col = pCols[s];
+      let inner = '';
+
+      if (j.id === 'neck') {
+        const pts = [[215, 134], [268, 120], [264, 72], [164, 120]];
+        const [hx, hy] = pts[s];
+        inner = `
+          <rect x="132" y="138" width="166" height="44" rx="14" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <text x="215" y="165" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="700">🔒 肩膀與胸口鎖穩不動</text>
+          <ellipse cx="215" cy="102" rx="64" ry="36" fill="none" stroke="var(--border)" stroke-width="3" stroke-dasharray="6 4"/>
+          <line x1="215" y1="142" x2="${hx}" y2="${hy}" stroke="${col}" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="${hx}" cy="${hy}" r="20" fill="${col}" fill-opacity="0.22" stroke="${col}" stroke-width="3"/>
+          <text x="${hx}" y="${hy + 4}" text-anchor="middle" fill="${col}" font-size="12" font-weight="800">頭</text>
+          <text x="215" y="54" text-anchor="middle" fill="var(--warning)" font-size="11.5" font-weight="700">⚠ 後仰走小弧・絕不猛壓後頸</text>
+        `;
+      } else if (j.id === 'scapula') {
+        // Right scapula posterior view 4-way box/circle: Up -> In -> Down -> Out
+        const pts = [[254, 92], [228, 96], [228, 138], [272, 130]];
+        const [sx, sy] = pts[s];
+        inner = `
+          <text x="215" y="46" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5" font-weight="700">背面視角（右側肩胛骨 4 向滑動）</text>
+          <line x1="150" y1="62" x2="150" y2="178" stroke="var(--muted-foreground)" stroke-width="7" stroke-dasharray="8 5" stroke-linecap="round"/>
+          <text x="132" y="118" text-anchor="end" fill="var(--muted-foreground)" font-size="12" font-weight="700">🔒 脊椎中線</text>
+          <text x="132" y="136" text-anchor="end" fill="var(--muted-foreground)" font-size="11">手肘全程打直</text>
+          <rect x="214" y="76" width="76" height="76" rx="18" fill="none" stroke="var(--border)" stroke-width="3" stroke-dasharray="5 4"/>
+          <polygon points="${sx},${sy-14} ${sx+22},${sy-8} ${sx+5},${sy+22}" fill="${col}" fill-opacity="0.28" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>
+          <text x="252" y="68" text-anchor="middle" fill="${s===0 ? col : 'var(--muted-foreground)'}" font-size="11.5" font-weight="700">① 上提</text>
+          <text x="206" y="118" text-anchor="end" fill="${s===1 ? col : 'var(--muted-foreground)'}" font-size="11.5" font-weight="700">② 後收</text>
+          <text x="252" y="172" text-anchor="middle" fill="${s===2 ? col : 'var(--muted-foreground)'}" font-size="11.5" font-weight="700">③ 下壓</text>
+          <text x="298" y="118" fill="${s===3 ? col : 'var(--muted-foreground)'}" font-size="11.5" font-weight="700">④ 前推（前鋸）</text>
+        `;
+      } else if (j.id === 'shoulder') {
+        // Side view full GH circle with IR transition at top
+        const pts = [[258, 72], [215, 52], [156, 118], [220, 168]];
+        const [ax, ay] = pts[s];
+        inner = `
+          <text x="215" y="42" text-anchor="middle" fill="var(--warning)" font-size="11.5" font-weight="700">頂點卡住 → 主動內旋再往後劃圓</text>
+          <circle cx="215" cy="112" r="60" fill="none" stroke="var(--border)" stroke-width="3" stroke-dasharray="6 4"/>
+          <line x1="215" y1="88" x2="215" y2="178" stroke="var(--secondary)" stroke-width="26" stroke-linecap="round"/>
+          <circle cx="215" cy="112" r="9" fill="var(--foreground)" opacity="0.8"/>
+          <line x1="215" y1="112" x2="${ax}" y2="${ay}" stroke="${col}" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="${ax}" cy="${ay}" r="10" fill="${col}"/>
+          <text x="296" y="88" fill="var(--primary)" font-size="11.5" font-weight="700">前上舉（掌心朝前）</text>
+          <text x="134" y="114" text-anchor="end" fill="var(--success)" font-size="11.5" font-weight="700">後伸（內旋手背貼腿）</text>
+          <text x="296" y="156" fill="var(--muted-foreground)" font-size="11.5">🔒 下肋微收不掀腰</text>
+        `;
+      } else if (j.id === 'thoracic') {
+        const rot = ['0', '22', '10', '-22'][s];
+        const dy = [12, 6, -8, 6][s];
+        inner = `
+          <rect x="166" y="138" width="98" height="36" rx="10" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <text x="215" y="160" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5" font-weight="700">🔒 骨盆夾磚鎖死</text>
+          <ellipse cx="215" cy="96" rx="68" ry="30" fill="none" stroke="var(--border)" stroke-width="3" stroke-dasharray="6 4"/>
+          <g transform="translate(0 ${dy}) rotate(${rot} 215 112)">
+            <rect x="172" y="68" width="86" height="58" rx="14" fill="${col}" fill-opacity="0.2" stroke="${col}" stroke-width="3"/>
+            <line x1="176" y1="88" x2="254" y2="104" stroke="${col}" stroke-width="5" stroke-linecap="round"/>
+            <line x1="254" y1="88" x2="176" y2="104" stroke="${col}" stroke-width="5" stroke-linecap="round"/>
+            <text x="215" y="102" text-anchor="middle" fill="var(--foreground)" font-size="11.5" font-weight="800">雙手抱胸</text>
+          </g>
+          <text x="215" y="48" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">只轉上背胸廓・腰椎不跟著折</text>
+        `;
+      } else if (j.id === 'hip') {
+        // Side-angle hip CARs: 0=Flexion up, 1=Abduction wide, 2=IR+Extension back, 3=Adduct neutral
+        const knees = [[268, 92], [286, 114], [154, 134], [218, 152]];
+        const feet  = [[268, 140], [280, 158], [134, 96], [218, 178]];
+        const [kx, ky] = knees[s], [fx, fy] = feet[s];
+        inner = `
+          <line x1="142" y1="184" x2="318" y2="184" stroke="var(--border)" stroke-width="3.5"/>
+          <!-- Standing leg (unlocked 2-5 deg) -->
+          <polyline points="204,104 210,144 204,180" fill="none" stroke="var(--success)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+          <text x="150" y="170" text-anchor="end" fill="var(--success)" font-size="11.5" font-weight="700">🔒 支撐腳微鬆不超伸</text>
+          <!-- Pelvis + Torso -->
+          <line x1="208" y1="54" x2="208" y2="104" stroke="var(--secondary)" stroke-width="22" stroke-linecap="round"/>
+          <circle cx="208" cy="104" r="9" fill="var(--foreground)" opacity="0.8"/>
+          <ellipse cx="215" cy="122" rx="74" ry="42" fill="none" stroke="var(--border)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <!-- Moving leg -->
+          <polyline points="208,104 ${kx},${ky} ${fx},${fy}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="${kx}" cy="${ky}" r="7" fill="${col}"/>
+          <text x="294" y="64" fill="var(--muted-foreground)" font-size="11.5" font-weight="700">🔒 骨盆水平不掀</text>
+        `;
+      } else if (j.id === 'knee') {
+        // Seated tibial rotation: thigh locked horizontal, shin rotates ER/IR + controlled ext
+        const er = s === 1 || s === 2;
+        const ext = s === 2 || s === 3;
+        const ax = ext ? 292 : 254, ay = ext ? 114 : 162;
+        inner = `
+          <rect x="86" y="88" width="128" height="24" rx="12" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2.5"/>
+          <text x="150" y="104" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5" font-weight="700">🔒 雙手抱大腿固定股骨</text>
+          <circle cx="218" cy="100" r="11" fill="var(--foreground)" opacity="0.8"/>
+          <line x1="218" y1="100" x2="${ax}" y2="${ay}" stroke="${col}" stroke-width="14" stroke-linecap="round"/>
+          <!-- Tibial tuberosity rotation indicator -->
+          <circle cx="${ext ? 240 : 228}" cy="${ext ? 104 : 118}" r="7" fill="var(--warning)"/>
+          <line x1="${ax}" y1="${ay}" x2="${ax + (er ? 26 : 14)}" y2="${ay - 18}" stroke="var(--foreground)" stroke-width="8" stroke-linecap="round"/>
+          <text x="330" y="88" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${er ? '脛骨外旋 ↻' : (s===3 ? '脛骨內旋 ↺' : '腳尖勾起鎖踝')}</text>
+          <text x="330" y="108" text-anchor="middle" fill="var(--warning)" font-size="11.5">${ext ? '伸至微彎 20°–30° 就停！' : '盯著膝下脛骨凸點轉動'}</text>
+        `;
+      } else {
+        // Ankle CARs: shin fixed, foot traces circle DF -> Inv -> PF -> Ev
+        const pts = [[215, 76], [166, 118], [215, 160], [264, 118]];
+        const [fx, fy] = pts[s];
+        inner = `
+          <rect x="196" y="42" width="38" height="54" rx="10" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="2"/>
+          <text x="184" y="72" text-anchor="end" fill="var(--muted-foreground)" font-size="11.5" font-weight="700">🔒 抱住小腿不轉</text>
+          <circle cx="215" cy="118" r="46" fill="none" stroke="var(--border)" stroke-width="3" stroke-dasharray="6 4"/>
+          <line x1="215" y1="118" x2="${fx}" y2="${fy}" stroke="${col}" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="${fx}" cy="${fy}" r="11" fill="${col}"/>
+          <text x="215" y="64" text-anchor="middle" fill="${s===0 ? col : 'var(--muted-foreground)'}" font-size="11.5" font-weight="700">① 背屈勾高</text>
+          <text x="148" y="122" text-anchor="end" fill="${s===1 ? col : 'var(--muted-foreground)'}" font-size="11.5" font-weight="700">② 內翻收</text>
+          <text x="215" y="182" text-anchor="middle" fill="${s===2 ? col : 'var(--muted-foreground)'}" font-size="11.5" font-weight="700">③ 蹠屈踩遠</text>
+          <text x="282" y="122" fill="${s===3 ? col : 'var(--muted-foreground)'}" font-size="11.5" font-weight="700">④ 外翻提</text>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 430 198" class="w-full h-auto block">
+          <rect x="12" y="8" width="234" height="24" rx="12" fill="${col}" fill-opacity="0.18" stroke="${col}" stroke-width="1.5"/>
+          <text x="129" y="24" text-anchor="middle" fill="${col}" font-size="12" font-weight="700">${j.steps[s].t}</text>
+          <text x="416" y="24" text-anchor="end" fill="var(--muted-foreground)" font-size="11.5" font-weight="700">步驟 ${s + 1} / 4</text>
+          ${inner}
+        </svg>
+      `;
+    }
+
+    function updateCarsAnimation() {
+      const j = CARS_JOINTS.find(x => x.id === st.carsJoint) || CARS_JOINTS[0];
+      const el = document.getElementById('carsSvgWrap');
+      if (el) el.innerHTML = svgCarsJoint(j, st.carsStep);
+      document.querySelectorAll('[data-cstep]').forEach(btn => {
+        const idx = Number(btn.dataset.cstep);
+        btn.className = 'w-full text-left p-2.5 rounded-xl border transition-colors ' +
+          (idx === st.carsStep ? 'bg-sky-500/15 border-sky-400 text-[var(--foreground)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-sky-400/60');
+      });
+    }
+
+    function updateBreathAnimations() {
+      const pEl = document.getElementById('pistonSvgWrap');
+      if (pEl) pEl.innerHTML = svgPistonBreath();
+      const bEl = document.getElementById('pacerSvgWrap');
+      if (bEl) bEl.innerHTML = svgBreathPacer();
+    }
+
+    function updateNeuroAnimations() {
+      const nEl = document.getElementById('neuroSvgWrap');
+      if (nEl) nEl.innerHTML = NEURO_MOVES[st.neuroMove].render(st.neuroPhase);
+      const rEl = document.getElementById('releaseSvgWrap');
+      if (rEl) rEl.innerHTML = svgReleaseSwitch();
+    }
+
+    function renderNav() {
+      document.getElementById('topicNav').innerHTML = TOPICS.map(t => {
+        const on = t.id === st.topic;
+        return `<button type="button" data-topic="${t.id}" class="p-3 rounded-xl border text-left transition-colors ${on ? 'bg-sky-500/15 border-sky-400 ring-1 ring-sky-400' : 'bg-[var(--card)] border-[var(--border)] hover:border-sky-400/60'}">
+          <div class="font-bold text-sm text-[var(--foreground)]">${t.icon} ${t.title}</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5 leading-snug">${t.sub}</div>
+        </button>`;
+      }).join('');
+      document.querySelectorAll('[data-topic]').forEach(b => b.addEventListener('click', () => {
+        st.topic = b.dataset.topic;
+        try { history.replaceState(null, '', '#' + st.topic); } catch (e) {}
+        renderAll();
+      }));
+    }
+
+    function renderAll() {
+      renderNav();
+      const main = document.getElementById('mainStage');
+
+      if (st.topic === 'cars') {
+        const j = CARS_JOINTS.find(x => x.id === st.carsJoint) || CARS_JOINTS[0];
+        main.innerHTML = `
+          <!-- 3 Core CARs Principles -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-bold text-sm sm:text-base">🔄 CARs（控制性關節旋轉）3 大黃金守則</h2>
+              <span class="text-[11px] text-sky-300 font-semibold">每天早起或訓練前 5–8 分鐘全身保養</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="font-bold text-sky-300">① 20–30% 全身輻射張力</div>
+                <p class="text-[var(--muted-foreground)] mt-0.5 leading-relaxed">先建立 360° 核心微繃、鎖住其他關節，只讓目標關節獨立轉動，避免全身歪斜借角度。</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="font-bold text-emerald-300">② 像在蜂蜜裡慢轉</div>
+                <p class="text-[var(--muted-foreground)] mt-0.5 leading-relaxed">1 圈花 8–12 秒，主動畫出無痛最大圓，向大腦回傳關節囊邊界的位置訊號。</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="font-bold text-amber-300">③ 避開夾擠痛（Closing Angle）</div>
+                <p class="text-[var(--muted-foreground)] mt-0.5 leading-relaxed">伸展側微緊正常；若折疊側出現尖銳夾痛，立刻縮小圓圈繞過去，絕不硬撞！</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7-Joint Interactive Selector + Live Guided Stage -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-sm sm:text-base">🧭 點選部位開始跟練（由上而下 7 大關節）</div>
+              <div class="flex items-center gap-2 text-xs">
+                <button type="button" id="toggleCarsPlay" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold hover:border-sky-400">${st.carsPlay ? '⏸ 暫停輪播' : '▶ 自動輪播'}</button>
+                <a href="class.html#${j.lesson}" class="text-sky-400 hover:underline font-semibold">看本區解剖課 →</a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 text-xs">
+              ${CARS_JOINTS.map(x => `<button type="button" data-cjoint="${x.id}" class="py-2 px-2 rounded-xl border text-center font-bold transition-colors ${st.carsJoint===x.id ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-sky-400'}">${x.icon} ${x.name}</button>`).join('')}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <div class="lg:col-span-6 space-y-2.5">
+                <div id="carsSvgWrap" class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2">${svgCarsJoint(j, st.carsStep)}</div>
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="font-bold text-sky-300">${j.icon} ${j.name}（${j.en}）</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">${j.dose}</span>
+                  </div>
+                  <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">起始鎖定：</strong>${j.setup}</p>
+                  <p class="text-rose-300/90"><strong>⚠️ 常見代償：</strong>${j.avoid}</p>
+                  <p class="text-amber-300/90"><strong>🩺 安全提醒：</strong>${j.redFlag}</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 space-y-2">
+                <div class="text-xs font-bold text-[var(--muted-foreground)]">4 階段軌跡拆解（點擊可單步定格細看）：</div>
+                ${j.steps.map((stepObj, i) => `
+                  <button type="button" data-cstep="${i}" class="w-full text-left p-2.5 rounded-xl border transition-colors ${i === st.carsStep ? 'bg-sky-500/15 border-sky-400 text-[var(--foreground)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-sky-400/60'}">
+                    <div class="text-xs font-bold text-[var(--foreground)]">${stepObj.t}</div>
+                    <div class="text-xs mt-0.5 leading-relaxed text-[var(--muted-foreground)]">${stepObj.d}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      } else if (st.topic === 'breath') {
+        const dc = DNS_CARDS[st.dnsTab];
+        main.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Card 1: 360° Piston vs Open Scissors -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-bold text-sm sm:text-base">🌬️ 1. 為什麼呼吸是全身排列總開關？</h2>
+              </div>
+              <div class="flex gap-1.5 text-xs">
+                <button type="button" data-piston="good" class="flex-1 py-1.5 px-2 rounded-lg border font-bold ${st.pistonMode==='good' ? 'border-emerald-400 bg-emerald-500/15 text-emerald-300' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">✓ 360° 活塞對齊</button>
+                <button type="button" data-piston="bad" class="flex-1 py-1.5 px-2 rounded-lg border font-bold ${st.pistonMode==='bad' ? 'border-rose-400 bg-rose-500/15 text-rose-300' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">⚠️ 胸式剪刀錯位</button>
+              </div>
+              <div id="pistonSvgWrap" class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2">${svgPistonBreath()}</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${st.pistonMode==='good'
+                ? '<strong class="text-emerald-300">胸廓與骨盆平行對齊（ZOA）：</strong>吸氣時橫膈膜下降、下肋往左右與背後擴張；慢吐氣下收肋骨可同時啟動副交感降張力＋建立核心腹內壓。'
+                : '<strong class="text-rose-300">剪刀症候群（Open Scissors）：</strong>下肋外翻＋骨盆前傾讓氣缸漏氣，常連帶引發肩頸聳肩代償、下背緊繃，甚至向下連鎖成「膝超伸」！'}</p>
+            </section>
+
+            <!-- Card 2: Live 4-6-2 Pacer -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-bold text-sm sm:text-base">⏱️ 2. 即時跟練：90/90 仰躺 4-6-2 呼吸</h2>
+                <button type="button" id="togglePacerBtn" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:border-sky-400">${st.pacerOn ? '⏸ 暫停秒數' : '▶ 繼續跟練'}</button>
+              </div>
+              <div id="pacerSvgWrap" class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2">${svgBreathPacer()}</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">雙手放「下肋骨兩側」：</strong>鼻吸 4 秒感受雙手被下肋往左右推開（肩膀不動）→ 吹細吸管慢吐 6 秒感受下肋收平 → 安靜停 2 秒不急著吸。睡前做 <strong>5–8 次</strong>最有感！</p>
+            </section>
+          </div>
+
+          <!-- Card 3: DNS Deep Dive -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-bold text-sm sm:text-base">🧬 3. DNS（動態神經肌肉穩定術）腹內壓 3 大核心</h2>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                ${DNS_CARDS.map((c, i) => `<button type="button" data-dnstab="${i}" class="px-2.5 py-1 rounded-lg border font-semibold ${st.dnsTab===i ? 'bg-sky-500 text-slate-950 border-sky-400 font-bold' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'}">${c.tab}</button>`).join('')}
+              </div>
+            </div>
+            <div class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2 max-w-2xl mx-auto">${dc.svg}</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${dc.tip}</p>
+          </section>
+        `;
+      } else if (st.topic === 'knee') {
+        const kr = KNEE_RELIEF[st.kneeReliefStep];
+        main.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Card 1: Hyperextension vs Unlocked Alignment -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <h2 class="font-bold text-sm sm:text-base">🦴 1. 膝超伸排列連鎖（為什麼壓前面、痛後面？）</h2>
+              <div class="flex gap-1.5 text-xs">
+                <button type="button" data-kalign="hyper" class="flex-1 py-1.5 px-2 rounded-lg border font-bold ${st.kneeAlign==='hyper' ? 'border-rose-400 bg-rose-500/15 text-rose-300' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">⚠️ 膝超伸鎖死</button>
+                <button type="button" data-kalign="neutral" class="flex-1 py-1.5 px-2 rounded-lg border font-bold ${st.kneeAlign==='neutral' ? 'border-emerald-400 bg-emerald-500/15 text-emerald-300' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">✓ 解鎖微鬆 2°–5°</button>
+              </div>
+              <div class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2">${svgKneeAlign()}</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${st.kneeAlign==='hyper'
+                ? '<strong class="text-rose-300">前後雙重受苦：</strong>膝往後鎖死時，重心線落在膝關節前方產生被動伸膝力矩（或股四頭過度繃直），讓前側受擠壓、後方「後關節囊・膕肌・膕繩肌・腓腸肌」長期被拉長硬撐，後側張力破表就容易痠痛抽筋！'
+                : '<strong class="text-emerald-300">平衡承重：</strong>微鬆 2°–5° 讓重心線落回膝中心與足中，由骨骼垂直承重＋前後肌群共同分擔。'}</p>
+            </section>
+
+            <!-- Card 2: Tripod Foot <-> Knee Chain -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <h2 class="font-bold text-sm sm:text-base">🦶 2. 足底三點支架 × 拇趾外翻／掛關節連鎖</h2>
+              <div class="flex gap-1.5 text-xs">
+                <button type="button" data-tripod="tripod" class="flex-1 py-1.5 px-2 rounded-lg border font-bold ${st.tripodMode==='tripod' ? 'border-emerald-400 bg-emerald-500/15 text-emerald-300' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">✓ 足底三點抓地</button>
+                <button type="button" data-tripod="collapse" class="flex-1 py-1.5 px-2 rounded-lg border font-bold ${st.tripodMode==='collapse' ? 'border-rose-400 bg-rose-500/15 text-rose-300' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">⚠️ 重心退腳跟／前足失穩</button>
+              </div>
+              <div class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2">${svgTripodFoot()}</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">該鬆 vs 該練一句話：</strong>溫和鬆<strong>大腿前側中段・髖前側・小腿肚中下段</strong>；<strong>別硬壓膝窩、別直膝硬拉腿後</strong>；重點練<strong>足底三點站穩＋微彎腿後與臀肌</strong>！</p>
+            </section>
+          </div>
+
+          <!-- Card 3: 5-Step Posterior Knee Safe Relief -->
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-bold text-sm sm:text-base">🩺 3. 膝後痠痛 5 步驟安全減壓流程（點擊切換）</h2>
+              <a href="class.html#knee_thigh" class="text-xs text-sky-400 hover:underline font-semibold">去看 CH.8 膝蓋完整圖解課 →</a>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              ${KNEE_RELIEF.map((k, i) => `<button type="button" data-kstep="${i}" class="px-2.5 py-1.5 rounded-lg border font-semibold ${st.kneeReliefStep===i ? 'bg-sky-500 text-slate-950 border-sky-400 font-bold' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'}">${k.tab}</button>`).join('')}
+            </div>
+            <div class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2 max-w-2xl mx-auto">${kr.svg}</div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+              <div class="font-bold text-sky-300">${kr.title}</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${kr.tip}</p>
+            </div>
+            <div class="text-[11px] text-amber-300/90">⚠️ 紅旗警訊：若膝窩出現明顯腫包、走路跛腳或膝蓋卡住伸不直／彎不了，請先暫停自行伸展並就醫檢查；若為單側小腿突發紅腫熱痛，須立即就醫排除深層靜脈栓塞（DVT），嚴禁按摩或熱敷。</div>
+          </section>
+        `;
+      } else if (st.topic === 'neuro') {
+        const nm = NEURO_MOVES[st.neuroMove];
+        main.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Card 1: Animated 4-Move Neuro Activation -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-bold text-sm sm:text-base">⚡ 1. 4 招「以動鬆緊」動態示範（自動循環）</h2>
+                <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 text-xs font-bold">${nm.badge}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                ${NEURO_MOVES.map((m, i) => `<button type="button" data-nmove="${i}" class="px-2.5 py-1.5 rounded-lg border font-semibold ${st.neuroMove===i ? 'bg-sky-500 text-slate-950 border-sky-400 font-bold' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'}">${m.tab}</button>`).join('')}
+              </div>
+              <div id="neuroSvgWrap" class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2">${nm.render(st.neuroPhase)}</div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+                <div class="font-bold text-[var(--foreground)]">${nm.title}</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">${nm.tip}</p>
+              </div>
+            </section>
+
+            <!-- Card 2: Why Heavy Pressure Fails & 3-Step Switch -->
+            <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <h2 class="font-bold text-sm sm:text-base">🧠 2. 為什麼「越重壓／死拉筋反而更緊」？</h2>
+              <div id="releaseSvgWrap" class="rounded-xl bg-[#080e1a] border border-[var(--border)] p-2">${svgReleaseSwitch()}</div>
+              <div class="space-y-2 text-xs text-[var(--muted-foreground)] leading-relaxed">
+                <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong class="text-rose-300">保護性張力（Protective Guarding）：</strong>重壓痛到憋氣時，大腦判定組織面臨威脅，會啟動交感防禦反而把肌肉鎖更緊。</div>
+                <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong class="text-emerald-300">為什麼「作功」才有用？</strong>在無痛角度輕收 30% 力道（收縮後放鬆）或啟動對側拮抗肌（交互抑制），再配 6 秒慢吐氣，能直接向大腦傳遞安全訊號、主動降張力！</div>
+              </div>
+            </section>
+          </div>
+        `;
+      } else {
+        const mm = MONTH_MENUS[st.monthMenu];
+        main.innerHTML = `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-bold text-base sm:text-lg">📅 4 週全身活動度月課表（每天 12–15 分鐘）</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">特別強化「腳踝全向」與「肩胛 4 向控制」，用「滑動打開 → 末端主動輕作功」鎖住新角度</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              ${[
+                { k: 'A', t: 'Menu A｜下肢＆腳踝', d: '週一、週四' },
+                { k: 'B', t: 'Menu B｜上肢＆肩胛', d: '週二、週五' },
+                { k: 'C', t: 'Menu C｜呼吸＆中軸', d: '週三' },
+                { k: 'D', t: 'Menu D｜全身整合', d: '週六（週日休）' }
+              ].map(x => `<button type="button" data-mmenu="${x.k}" class="p-2.5 rounded-xl border text-left transition-colors ${st.monthMenu===x.k ? 'bg-sky-500 text-slate-950 border-sky-400 font-bold' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-sky-400'}"><div>${x.t}</div><div class="text-[11px] opacity-80">${x.d}</div></button>`).join('')}
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+              <div class="font-bold text-sm text-sky-300">${mm.title}</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                ${mm.items.map(([name, desc]) => `
+                  <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+                    <div class="font-bold text-[var(--foreground)]">${name}</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 4-Week Progression + Measurable Benchmarks -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+                <div class="font-bold text-amber-300">📈 4 週漸進升級方式</div>
+                <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+                  <li><strong class="text-[var(--foreground)]">第 1 週（降張力）</strong>：純自重、動作慢、痛感 ≤ 2/10，不直膝硬拉。</li>
+                  <li><strong class="text-[var(--foreground)]">第 2 週（末端等長）</strong>：每個末端加「5 秒主動微頂住 → 吐氣再進一點」。</li>
+                  <li><strong class="text-[var(--foreground)]">第 3 週（輕負重）</strong>：踝前推壓 5–10kg 槓片、高腳杯深蹲停底 30s、俯臥 Y 拿 1–2kg（全程痛感 ≤ 3/10，若有夾痛先退回第 2 週等長）。</li>
+                  <li><strong class="text-[var(--foreground)]">第 4 週（整合驗收）</strong>：90/90 不扶手轉換、第 30 天重測右側 4 項基準。</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+                <div class="font-bold text-emerald-300">📏 第 1 天 vs 第 30 天 量化驗收（怎麼知道有效？）</div>
+                <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+                  <li><strong class="text-[var(--foreground)]">腳踝背屈</strong>：腳跟貼地膝觸牆，「腳趾距牆」距離增加（目標 ≥ 9–10 cm 且對稱）。</li>
+                  <li><strong class="text-[var(--foreground)]">髖內外旋</strong>：90/90 左右翻換更順，上半身不再大幅後倒。</li>
+                  <li><strong class="text-[var(--foreground)]">胸椎＋肩胛</strong>：背貼牆雙手舉高，下背不拱離牆、不聳肩。</li>
+                  <li><strong class="text-[var(--foreground)]">日常體感</strong>：久站膝後不再緊痠抽筋，隔天無惡化反應。</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      // Bind sub-controls
+      document.querySelectorAll('[data-cjoint]').forEach(b => b.addEventListener('click', () => { st.carsJoint = b.dataset.cjoint; st.carsStep = 0; renderAll(); }));
+      document.querySelectorAll('[data-cstep]').forEach(b => b.addEventListener('click', () => { st.carsStep = Number(b.dataset.cstep); st.carsPlay = false; renderAll(); }));
+      const cp = document.getElementById('toggleCarsPlay');
+      if (cp) cp.addEventListener('click', () => { st.carsPlay = !st.carsPlay; renderAll(); });
+      document.querySelectorAll('[data-piston]').forEach(b => b.addEventListener('click', () => { st.pistonMode = b.dataset.piston; renderAll(); }));
+      const pb = document.getElementById('togglePacerBtn');
+      if (pb) pb.addEventListener('click', () => { st.pacerOn = !st.pacerOn; renderAll(); });
+      document.querySelectorAll('[data-dnstab]').forEach(b => b.addEventListener('click', () => { st.dnsTab = Number(b.dataset.dnstab); renderAll(); }));
+      document.querySelectorAll('[data-kalign]').forEach(b => b.addEventListener('click', () => { st.kneeAlign = b.dataset.kalign; renderAll(); }));
+      document.querySelectorAll('[data-tripod]').forEach(b => b.addEventListener('click', () => { st.tripodMode = b.dataset.tripod; renderAll(); }));
+      document.querySelectorAll('[data-kstep]').forEach(b => b.addEventListener('click', () => { st.kneeReliefStep = Number(b.dataset.kstep); renderAll(); }));
+      document.querySelectorAll('[data-nmove]').forEach(b => b.addEventListener('click', () => { st.neuroMove = Number(b.dataset.nmove); st.neuroPhase = true; renderAll(); }));
+      document.querySelectorAll('[data-mmenu]').forEach(b => b.addEventListener('click', () => { st.monthMenu = b.dataset.mmenu; renderAll(); }));
+    }
+
+    function applyHash() {
+      const h = (location.hash || '').replace('#', '').trim();
+      if (TOPICS.some(t => t.id === h)) st.topic = h;
+    }
+    applyHash();
+    window.addEventListener('hashchange', () => { applyHash(); renderAll(); });
+    renderAll();
+  </script>
+</body>
+</html>
